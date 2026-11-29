@@ -37,6 +37,9 @@ Status values: Not started, In progress, Blocked (say on what), Done (all accept
 
 List anything Claude Code asked that has not been answered yet. Remove it once the answer is in `docs/DECISIONS.md`.
 
+- **PT-18 (D19, needed by F9):** remove "and is recorded in the activity log" (recommended, keeps the rule that the Head's direct deletions are not logged), or keep it and log them?
+- **Number cards on phones (optional, does not block F9):** when an odd number of them fits in two columns, such as 3 with one permission off, there is an empty space beside the last one. This comes from the design's own card grid. Keep it (recommended), or make the last card wider?
+- **Permission changes:** did someone on the team make the two changes on 30 Nov at 00:39? If not, check the radiologists' permissions. Also, can the old test server on port 8010 of this computer be stopped?
 - Figure 5.3 needs `updateClinicalData()` back in `ClinicalRecord`. Needed by F11; this does not block F0.
 - Before the viva: figure 5.4.3 needs `recordActivity()` back, pointing to `ActivityLog`, and the UC-04 text needs to allow approving a rejected request. Neither blocks F4.
 - The user still needs to confirm that the test reset email reached the Gmail inbox (check spam too).
@@ -59,6 +62,23 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-11-30 · Muhammad Yahya (git user) · F8 wrap-up
+
+**Asked:** run `/wrap-up` on this session's work.
+**Done:** checked F8 again, including the gaps left by the first checks. Nothing failed, so no code changed after `c3086d1`. Updated this file only.
+**Verified by Claude Code:** used the same method as the F8 entry below, but copied the temporary tables from the real migrated ones (migration `0014`, with all 13 foreign keys). The shared tables were only read. No emails were sent.
+- **API:** all 22 checks passed. They cover 401, 403 (missing dashboard permission, wrong role, suspended sign-in), invalid sign-in details (422), every number against the database for both roles, only their own patients, each view permission, the start of the week, hard deletes and approving a registration.
+- **Layout:** all 176 checks passed: 16 states at the 3 desktop and 8 mobile sizes. New on mobile: each view permission off, all of them off, RD-02 without Add patient, a failed load, and the Review panel (also with very long text).
+- **Flows:** all 33 checks passed: 16 on desktop, the same 16 on a phone, and signed-out users. They include the numbers on screen against the API. There were no page errors or console warnings.
+- **Compared by eye:** RD-01, RD-02, AD-01 and AD-02 beside their PNGs, and RD-01 on a phone beside `m-dashboard`. They match, except for the differences listed in the F8 entry. AD-02's PNG also shows sidebar counts with nothing pending; the app correctly shows none. Also looked at AD-01 on a phone, and at 6 of the states without a PNG at 390px and 667x375. The other states and sizes only had the automatic checks.
+- **Project rules:** the largest new file is 89 lines. Nothing is outside the scope, and there are no X-ray images, test files, test setup or screenshots.
+- **Not checked:** as in the F8 entry, except that the tables now come from the migrations.
+**Cleanup:** the test servers stopped by themselves, and the scripts and test build were deleted. The shared tables have no test accounts, patients, records, X-rays or change requests. The screenshots were deleted after reporting.
+**Decisions:** none. The new questions are under "Open questions".
+**Plan check:** no change. All 3 F8 boxes stay ticked, using temporary records. F6's last two boxes and F7's first box stay open until F9 to F15.
+**Git:** F8 (`c3086d1`) and this entry (`Update progress log after dashboard checks`) are committed and pushed to main.
+**Next:** get the PT-18 answer, then propose the F9 plan.
 
 ### 2026-11-30 · Muhammad Yahya (git user) · F8
 
