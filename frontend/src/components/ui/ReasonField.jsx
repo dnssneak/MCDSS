@@ -1,7 +1,7 @@
 // Required reason for a decision. The label says who will see it.
 import { useId } from "react";
 
-export default function ReasonField({ audience, value, error, disabled, onChange }) {
+export default function ReasonField({ audience, rows, value, error, disabled, onChange }) {
   const id = useId();
   return (
     <div className="mc-field">
@@ -11,7 +11,7 @@ export default function ReasonField({ audience, value, error, disabled, onChange
       <textarea
         className="mc-textarea"
         id={id}
-        rows={3}
+        rows={rows}
         maxLength={500}
         value={value}
         disabled={disabled}

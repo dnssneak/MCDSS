@@ -11,13 +11,18 @@ import {
 } from "lucide-react";
 import { NavLink } from "react-router";
 import { useAdminCounts } from "../../auth/AdminCounts.jsx";
-import { isHead } from "../../auth/roles.js";
+import { can, isHead } from "../../auth/roles.js";
 import { MEDIUM_ICON } from "../ui/iconProps.js";
 import Logo from "../ui/Logo.jsx";
 
 const CLINICAL = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/patients", label: "Patients", icon: Users },
+  {
+    to: "/patients",
+    label: "Patients",
+    icon: Users,
+    needs: ["VIEW_PATIENTS", "ADD_PATIENTS"],
+  },
 ];
 const ADMINISTRATION = [
   {
@@ -53,13 +58,17 @@ function NavSection({ title, items }) {
   );
 }
 
+// Hides links to pages where the user cannot do anything.
+const isVisible = (user) => (item) =>
+  !item.needs || item.needs.some((action) => can(user, action));
+
 export default function Sidebar({ user, onSignOut }) {
   return (
     <aside className="mc-sidebar" aria-label="Main navigation">
       <div className="mc-sidebar__logo">
         <Logo />
       </div>
-      <NavSection title="Clinical" items={CLINICAL} />
+      <NavSection title="Clinical" items={CLINICAL.filter(isVisible(user))} />
       {isHead(user) && <NavSection title="Administration" items={ADMINISTRATION} />}
       <nav className="mc-nav foot" aria-label="Account">
         <NavItem to="/profile" label="My profile" icon={User} />

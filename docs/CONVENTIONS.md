@@ -62,13 +62,14 @@ backend/
 ├── alembic/versions/         one file per table or change, e.g. 0006_Patient.py
 └── app/
     ├── main.py               creates the app, mounts routers, CORS
-    ├── core/                 config.py (settings from .env), security.py (bcrypt, password rules), tokens.py (JWT), errors.py
+    ├── core/                 config.py (settings from .env), security.py (bcrypt, password rules), tokens.py (JWT), permissions.py (names and groups), local_time.py (Pakistan time), errors.py
     ├── db/                   session.py, base.py
     ├── models/               SQLAlchemy models, following the ERD: app_user.py, patient.py ...
     ├── schemas/              Pydantic request/response models, one file per resource
     ├── api/
     │   ├── deps.py           current_user, require_role, require_permission
     │   ├── session_cookie.py starts and ends sessions
+    │   ├── radiologist_detail.py collects the data for AD-11
     │   └── routes/           auth.py, admin_*.py, patients.py, clinical_records.py, xrays.py, chat.py
     ├── services/             business rules: account_service.py, patient_service.py, xray_validation.py, activity_service.py, assistant_service.py, email_service.py
     ├── llm/                  provider adapter for the Assistant (D1)
@@ -87,7 +88,7 @@ backend/
 - **No internal planning names** in file names, code, comments or anything users see: no "Phase 1", "F0" or "7th semester".
 - **Names** say what things are: `approveRegistration`, `PatientChangeRequest`, `validate_resolution`. SRDS names for domain objects.
 - **Comments** explain why. Each file starts with one or two lines saying what it is for and which UC/SFR/screen it serves. Cite the source of a rule: `# Decision: radiologists cannot edit patients directly (DECISIONS.md)`.
-- **Errors.** The API returns `{ "detail": "...", "code": "..." }` with the right HTTP status. The UI shows the exact messages from the designs.
+- **Errors.** The API returns `{ "detail": "...", "code": "..." }` with the right HTTP status, plus extra values when the screen needs them separately (such as `suspension`). The UI shows the exact messages from the designs.
 - **Security.** Hash passwords with bcrypt. Short-lived access token plus refresh token. Check role, ownership and permission on every protected route. Validate every input with Pydantic. Store uploads privately with random names; the storage location is decided at F12. Never log passwords, tokens or file contents.
 - **Text and dates** follow `docs/design/design-guidelines.md`: sentence case, `27 Nov 2026`, `14:05`, no emoji, no exclamation marks.
 - **Formatting:** keep the style consistent. ESLint, Prettier and ruff are not used.

@@ -1,11 +1,13 @@
-// GL-12 Session about to expire. Runs the idle timer on every signed-in page.
+// GL-12 Session about to expire. Runs the idle timer, and the user check, on every signed-in page.
 import Modal from "../components/ui/Modal.jsx";
 import useAuth from "./useAuth.js";
 import useSessionTimer from "./useSessionTimer.js";
+import useUserRefresh from "./useUserRefresh.js";
 
 export default function SessionWarning() {
   const { signOut } = useAuth();
   const { warning, stay } = useSessionTimer();
+  useUserRefresh();
   if (!warning) return null;
 
   return (

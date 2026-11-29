@@ -10,8 +10,9 @@ from sqlalchemy.orm import Session
 from app.core.errors import AppError
 from app.models import AccountStatus, AppUser, Role
 from app.services.access_service import assign_default_permissions
-from app.services.activity_service import ActivityType, record_activity
+from app.services.activity_service import ActivityType, describe_account, record_activity
 from app.services.dashboard_service import update_pending_registrations
+from app.services.radiologist_service import get_radiologist
 
 # Newest first. A pending request's status_reason holds the time it was sent.
 NEWEST_FIRST = {
@@ -49,10 +50,7 @@ def reject(session: Session, head: AppUser, user_id: uuid.UUID, reason: str) -> 
 def _get_request(
     session: Session, user_id: uuid.UUID, allowed: set[AccountStatus]
 ) -> AppUser:
-    # The lock stops two decisions on the same request at the same moment.
-    user = session.get(AppUser, user_id, with_for_update=True)
-    if user is None or user.role != Role.RADIOLOGIST:
-        raise AppError(404, "NOT_FOUND", "This registration does not exist.")
+    user = get_radiologist(session, user_id, lock=True)
     if user.account_status not in allowed:
         raise AppError(409, "ALREADY_DECIDED", "This registration has already been decided.")
     return user
@@ -62,9 +60,7 @@ def _save_decision(
     session: Session, head: AppUser, user: AppUser, activity_type: ActivityType
 ) -> AppUser:
     """Everything is saved together. If it fails, the account keeps its old status (UC-04)."""
-    record_activity(
-        session, head.user_id, activity_type, f"{user.full_name} ({user.email})"
-    )
+    record_activity(session, head.user_id, activity_type, describe_account(user))
     update_pending_registrations(session)
     session.commit()
     return user

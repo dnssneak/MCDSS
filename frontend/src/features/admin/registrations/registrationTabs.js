@@ -1,4 +1,4 @@
-// What each tab on the Registrations page shows.
+// What each tab on the Registrations page shows, and the message when a decision is not saved.
 import { formatDateTime } from "../../../lib/formatDate.js";
 
 const showDate = (value) => (value ? formatDateTime(new Date(value)) : "Not recorded");
@@ -27,3 +27,12 @@ export const REGISTRATION_TABS = {
     emptyText: "Requests you reject appear here.",
   },
 };
+
+// The AD-16 wording.
+export function getFailure({ full_name: name, account_status: status }, verb) {
+  const { label } = REGISTRATION_TABS[status];
+  return {
+    title: `Could not ${verb} ${name}`,
+    text: `The registration is still ${label}. Check your connection and try again.`,
+  };
+}

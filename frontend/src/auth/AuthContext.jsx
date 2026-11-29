@@ -24,7 +24,8 @@ export function AuthProvider({ children }) {
   const endSession = useCallback((reason, error) => {
     setAccessToken(null);
     clearActivity();
-    setAuth(signedOut(reason, error));
+    // Keeps the first reason, so a late reply cannot replace it.
+    setAuth((current) => (current.status === "signedOut" ? current : signedOut(reason, error)));
   }, []);
 
   // If this request fails, the cookie still expires by itself within 31 minutes.
@@ -40,6 +41,13 @@ export function AuthProvider({ children }) {
     async (email, password) => startSession(await authApi.login(email, password)),
     [startSession],
   );
+
+  // Ignores a reply for another user, or one that arrives after signing out.
+  const updateUser = useCallback((user) => {
+    setAuth((current) =>
+      current.user?.user_id === user.user_id ? { ...current, user } : current,
+    );
+  }, []);
 
   const dismissEnd = useCallback(
     () => setAuth((current) => (current.status === "signedOut" ? signedOut() : current)),
@@ -67,8 +75,8 @@ export function AuthProvider({ children }) {
   }, [startSession, signOut, endSession]);
 
   const value = useMemo(
-    () => ({ ...auth, signIn, signOut, startSession, endSession, dismissEnd }),
-    [auth, signIn, signOut, startSession, endSession, dismissEnd],
+    () => ({ ...auth, signIn, signOut, startSession, endSession, updateUser, dismissEnd }),
+    [auth, signIn, signOut, startSession, endSession, updateUser, dismissEnd],
   );
   return <AuthContext value={value}>{children}</AuthContext>;
 }

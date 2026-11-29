@@ -4,7 +4,15 @@ from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import admin_registrations, auth, dashboard, health, users
+from app.api.routes import (
+    admin_activity,
+    admin_radiologists,
+    admin_registrations,
+    auth,
+    dashboard,
+    health,
+    users,
+)
 from app.core.config import get_settings
 from app.core.errors import AppError, handle_app_error, handle_validation_error
 
@@ -23,3 +31,5 @@ app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(dashboard.router)
 app.include_router(admin_registrations.router)
+app.include_router(admin_radiologists.router)
+app.include_router(admin_activity.router)

@@ -4,6 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
+from app.core.permissions import Action
 from app.core.security import DUMMY_HASH, verify_password
 from app.core.tokens import TokenType, matches_password, read_user_id
 from app.models import AccountStatus, AppUser
@@ -20,7 +21,7 @@ def login(session: Session, email: str, password: str) -> AppUser:
         )
     # Only someone who knows the password learns the account's status.
     _require_approved(user)
-    if not check_permission(session, user.user_id, "ACCESS_DASHBOARD"):
+    if not check_permission(session, user.user_id, Action.ACCESS_DASHBOARD):
         raise AppError(403, "ACCESS_DENIED", "You do not have access to MCDSS.")
     return user
 
@@ -51,12 +52,12 @@ def _require_approved(user: AppUser, status_code: int = 403) -> None:
             "Contact the radiology department for help.",
         )
     if user.account_status == AccountStatus.SUSPENDED:
-        day, reason = get_suspension(user)
+        suspended_at, reason = get_suspension(user)
         raise AppError(
             status_code,
             "ACCOUNT_SUSPENDED",
-            f"The Head Radiologist suspended this account on {day.day} {day:%b %Y}. "
-            f"Reason given: {_sentence(reason)} Contact them to restore access.",
+            "Contact the Head Radiologist to restore access.",
+            suspension={"suspended_at": suspended_at.isoformat(), "reason": reason},
         )
 
 

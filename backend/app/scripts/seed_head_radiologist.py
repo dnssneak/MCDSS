@@ -11,15 +11,9 @@ from sqlalchemy.orm import Session
 from app.core.config import HeadSettings
 from app.core.security import hash_password
 from app.db.session import get_engine
-from app.models import (
-    AccessControl,
-    AccountStatus,
-    AdminDashboard,
-    AppUser,
-    ClinicianDashboard,
-    Permission,
-    Role,
-)
+from app.models import AccountStatus, AdminDashboard, AppUser, ClinicianDashboard, Role
+from app.services.access_service import assign_default_permissions
+from app.services.dashboard_service import update_pending_registrations
 
 
 def seed_head(session: Session, head: HeadSettings) -> bool:
@@ -36,20 +30,18 @@ def seed_head(session: Session, head: HeadSettings) -> bool:
         license_number=head.license_number,
         approved_at=datetime.now(UTC),
     )
-    # Figure 5.4.1 checks a permission at sign-in, and the ERD needs at least one per user.
-    access = AccessControl(
-        role=Role.HEAD_RADIOLOGIST, resource="DASHBOARD", action="ACCESS_DASHBOARD"
-    )
-    session.add_all([user, access])
+    session.add(user)
     session.flush()
+    # Includes ACCESS_DASHBOARD, which figure 5.4.1 checks at sign-in.
+    assign_default_permissions(session, user)
     session.add_all(
         [
-            Permission(user_id=user.user_id, permission_id=access.permission_id, is_allowed=True),
             # A HeadRadiologist is a Radiologist, so they have both dashboards.
             ClinicianDashboard(user_id=user.user_id),
             AdminDashboard(user_id=user.user_id, pending_registrations=0),
         ]
     )
+    update_pending_registrations(session)
     session.commit()
     return True
 

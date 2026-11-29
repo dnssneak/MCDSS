@@ -1,10 +1,12 @@
 // AD-07 Reject registration, and AD-08 when it is done. The applicant sees the reason (AU-05).
 import { useState } from "react";
 import { rejectRegistration } from "../../../api/registrations.js";
+import ConfirmDialog from "../../../components/ui/ConfirmDialog.jsx";
 import ReasonField from "../../../components/ui/ReasonField.jsx";
 import { useToast } from "../../../components/ui/Toast.jsx";
 import useAction from "../../../hooks/useAction.js";
-import DecisionDialog from "./DecisionDialog.jsx";
+import ApplicantBox from "./ApplicantBox.jsx";
+import { getFailure } from "./registrationTabs.js";
 
 export default function RejectDialog({ registration, onCancel, onDone }) {
   const showToast = useToast();
@@ -22,18 +24,19 @@ export default function RejectDialog({ registration, onCancel, onDone }) {
   }
 
   return (
-    <DecisionDialog
-      registration={registration}
+    <ConfirmDialog
       title="Reject this registration?"
-      verb="reject"
       confirm={{ label: "Reject registration", busyLabel: "Rejecting", tone: "danger" }}
       busy={busy}
       error={error}
+      failure={getFailure(registration, "reject")}
       onCancel={onCancel}
       onConfirm={confirmRejection}
     >
+      <ApplicantBox registration={registration} />
       <ReasonField
         audience="applicant"
+        rows={3}
         value={reason}
         error={missing ? "Enter a reason." : undefined}
         disabled={busy}
@@ -42,6 +45,6 @@ export default function RejectDialog({ registration, onCancel, onDone }) {
           setMissing(false);
         }}
       />
-    </DecisionDialog>
+    </ConfirmDialog>
   );
 }

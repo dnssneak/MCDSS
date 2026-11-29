@@ -2,15 +2,24 @@
 
 import uuid
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel
 
-from app.models import Role
+from app.models import AppUser, Role
 
 
 class UserOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
     user_id: uuid.UUID
     full_name: str
     email: str
     role: Role
+    permissions: list[str]  # only the ones that are allowed
+
+    @classmethod
+    def from_user(cls, user: AppUser, permissions: set[str]) -> "UserOut":
+        return cls(
+            user_id=user.user_id,
+            full_name=user.full_name,
+            email=user.email,
+            role=user.role,
+            permissions=sorted(permissions),
+        )

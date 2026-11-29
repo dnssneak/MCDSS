@@ -17,9 +17,9 @@ The team works one person at a time. This file is committed together with the co
 | F2 | Registration and account states | Done | 2026-11-29 |
 | F3 | Password recovery and change password | Done | 2026-11-29 |
 | F4 | Head Radiologist: registrations | Done | 2026-11-29 |
-| F5 | Head Radiologist: radiologists, suspend, reactivate | Not started | |
-| F6 | Head Radiologist: permissions | Not started | |
-| F7 | Activity log | Not started | |
+| F5 | Head Radiologist: radiologists, suspend, reactivate | Done | 2026-11-29 |
+| F6 | Head Radiologist: permissions | Built; check each permission with its feature (F9 to F15) | 2026-11-29 |
+| F7 | Activity log | Built; check each patient action with its feature (F9 to F13) | 2026-11-29 |
 | F8 | Dashboards (Radiologist and Head) | Not started | |
 | F9 | Patients: add, list, search, view | Not started | |
 | F10 | Patient change requests and Head approval | Not started | |
@@ -59,6 +59,59 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-11-29 · Muhammad Yahya (git user) · Larger suspended alert
+
+**Asked:** make the suspended message a large coloured alert, with the title, date and time, and reason on separate lines. Keep migrations `0013` and `0014`. Commit and push everything.
+**Done:**
+- `SuspendedAlert` replaces the small message: a red header, "Date and time", "Reason for suspension", then who to contact. Removed the labelled details that the earlier version added to `Alert`.
+- Suspensions now save the UTC date and time, not just the date, in `status_reason`. The API sends `suspended_at` in place of `suspended_on`. No database or diagram changes. No account was suspended with only a date, so nothing had to be converted.
+- Both migrations are unchanged.
+**Verified by Claude Code:** all 16 checks passed (real API and Supabase, temporary accounts, Playwright with Chromium, separate test servers, no emails sent), with no page errors, console warnings or server errors. The Head suspended a radiologist, who saw the alert both while signed in and when signing in, and could sign in again after being reactivated. The checks also cover the Head's page and dialog, line breaks, a 500-character reason on desktop and phone (with a changed API reply), the unchanged rejected and wrong-password messages, and the fixed layout, including the recovery pages. Looked at the desktop and phone screenshots, and the build works. **Not checked:** the full F1 to F7 checks were not rerun after this change.
+**Cleanup:** deleted the temporary accounts, log entries, scripts and screenshots, and stopped only the test server. The user's accounts and servers were not changed.
+**Decisions:** the suspended alert and keeping both migrations are in `docs/DECISIONS.md`.
+**Plan check:** no change.
+**Git:** committed and pushed to main: `Add radiologist management and activity log`.
+**Next:** start F8 (dashboards) only after the user's go-ahead. The email templates and the rejected message's layout are still undecided.
+
+### 2026-11-29 · Muhammad Yahya (git user) · Fixed layout and suspended message
+
+**Asked:** keep the sidebar and the branding side fixed, and make the suspended message easier to read. Also asked whether migrations `0013` and `0014` are both needed.
+**Done:**
+- The sidebar stays in place while the page scrolls (`screens.css`). The branding side keeps the window's height on the sign-in, register and recovery pages (`auth.css`). Phones keep their own layout.
+- The suspended message shows "Suspended on" and "Reason" on their own lines. The API sends them separately in `suspension`, and `Alert` can show labelled details.
+- Migrations: advised keeping both `0013` and `0014`. The user has not decided, so neither was changed.
+**Verified by Claude Code:** all 22 checks passed (real API and Supabase, temporary accounts, Playwright with Chromium, separate test servers, no emails sent), with no page errors, console warnings or server errors. They cover scrolling, short windows, the sign-out dialog, typing and errors at three window sizes, phones, and long reasons with line breaks. The short-reason screenshot used a changed API reply. Looked at the screenshots, and the build works. **Not checked:** the recovery pages were not opened (they use the same layout), and the earlier API, browser and screen checks were not rerun.
+**Cleanup:** deleted the temporary accounts, scripts and screenshots. The user's accounts and servers were not changed.
+**Decisions:** the fixed layout and the new suspended message are in `docs/DECISIONS.md`.
+**Plan check:** no change.
+**Git:** committed and pushed to main: `Add radiologist management and activity log`.
+**Next:** the user decides about the migrations and the commit. Ask before pushing. Start F8 only after the user's go-ahead.
+
+### 2026-11-29 · Muhammad Yahya (git user) · F5, F6 and F7
+
+**Asked:** commit and push F4, then build F5, F6 and F7, and ask about anything unclear.
+**Done:**
+- Committed and pushed F4 and the migration names (`7ebdb5a`), after searching the staged files for private values and finding none.
+- **Backend:** the radiologist list, details, suspend, reactivate and permissions (`radiologist_service.py`, `access_service.py`); the activity log with filters, pages and CSV export (`activity_log_service.py`); permission checks for routes (`require_permission`); "Last active"; and Pakistan time (`core/local_time.py`).
+- **Frontend:** AD-09 to AD-16, AD-23, AD-24, AD-28 and AD-29 in `features/admin/radiologists/` and `features/admin/activity-log/`. The approve, reject, suspend and reactivate dialogs now share `ConfirmDialog`. Permissions are reloaded on each page, and the sidebar hides Patients when needed. Rejected badges are now grey.
+- **Database:** ran migration `0014` on the shared Supabase database. It added 10 permissions for the Head Radiologist's role and allowed them for the existing Head. No tables changed.
+- Figures followed: 3.5, 5.3, 5.4, 5.4.1, 5.4.3 and 5.4.4 (activity log only), with the approved changes in `docs/DECISIONS.md`.
+**Verified by Claude Code:** (real Supabase, temporary accounts, and separate test servers on ports 8010 and 5199 that saved emails to a file)
+- **F5 to F7 API:** all 96 checks passed. They cover 401 and 403, search and filters, suspending and reactivating, ending sessions, repeated and simultaneous changes, separate permissions that apply straight away, what is and is not logged, whole-day dates in Pakistan time, pages, and a safe CSV. The first run's access token expired after 5 minutes, so the script was changed to renew it. The setup script was checked in memory.
+- **F1 to F4 API again:** all 69 and 59 checks passed. Only frontend code changed after the API checks.
+- **Browser flows (Playwright, Chromium, final code):** all 154 checks passed (65 for F1 to F3, 39 for F4 and 50 for F5 to F7), with no page errors, console warnings or server errors.
+- **Screens:** 69 comparisons with the HTML boards, with the API replies faked. 50 match exactly, 18 differ by 1 to 18 pixels, and AC-04 differs by 156 as before. For F5 to F7, 12 of 19 match exactly, all at desktop size. AD-09 and AD-23 were compared as full pages, AD-14 as its panel, and the rest as matching parts. The comparisons leave out the change request count and the Assistant button. AD-23 used the same record text in both. On AD-11, only single lines of the activity and permissions lists were compared. Suspended and rejected details pages have no design.
+- **Bugs found and fixed:**
+  - On a slow connection, the new permission check's late reply could replace the idle timeout dialog. A browser check caught this. The cause was confirmed with a 4-second delay. After the fix, the timeout and sign-out were checked with 1.5 and 4-second delays.
+  - A long email could spill out of the Account card. Long emails and reasons now wrap, checked with very long examples.
+- **Build:** works.
+- **Not checked:** undoing migration `0014` on the database, browsers other than Chromium, and opening the CSV in Excel. The patient actions and their permissions do not exist yet.
+- **Cleanup:** deleted the temporary records, scripts and screenshots, and stopped only the test servers. The user's servers were not stopped. Apart from migration `0014`, nothing was done to the user's accounts. Their activity log entry is unchanged.
+**Decisions:** "Last active", the Permissions card, separate permissions and the Head Radiologist's permissions are in `docs/DECISIONS.md`. So are the details the user has not confirmed.
+**Plan check:** all F5 criteria are ticked. Two F6 criteria and one F7 criterion stay open until the features they cover are built.
+**Git:** committed and pushed to main: `Add radiologist management and activity log`.
+**Next:** commit when the user agrees, and ask before pushing. Start F8 (dashboards) only after the user's go-ahead. The email templates are still undecided.
 
 ### 2026-11-29 · Muhammad Yahya (git user) · Migration names and settings
 

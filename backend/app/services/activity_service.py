@@ -1,16 +1,39 @@
-"""Writes the activity log (SFR-022): ActivityLog.recordActivity() in the class diagram."""
+"""Writes to the activity log (SFR-022): ActivityLog.recordActivity() in the class diagram."""
 
 import uuid
 from enum import StrEnum
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import ActivityLog
+from app.models import ActivityLog, AppUser
 
 
 class ActivityType(StrEnum):
+    """Everything that is logged, and nothing else (DECISIONS.md)."""
+
+    VIEWED_PATIENT = "VIEWED_PATIENT"
+    ADDED_PATIENT = "ADDED_PATIENT"
+    ADDED_CLINICAL_RECORD = "ADDED_CLINICAL_RECORD"
+    UPLOADED_CHEST_XRAY = "UPLOADED_CHEST_XRAY"
+    VIEWED_CHEST_XRAY = "VIEWED_CHEST_XRAY"
+    SENT_CHANGE_REQUEST = "SENT_CHANGE_REQUEST"
+    APPROVED_CHANGE_REQUEST = "APPROVED_CHANGE_REQUEST"
+    REJECTED_CHANGE_REQUEST = "REJECTED_CHANGE_REQUEST"
     APPROVED_REGISTRATION = "APPROVED_REGISTRATION"
     REJECTED_REGISTRATION = "REJECTED_REGISTRATION"
+    SUSPENDED_ACCOUNT = "SUSPENDED_ACCOUNT"
+    REACTIVATED_ACCOUNT = "REACTIVATED_ACCOUNT"
+    CHANGED_PERMISSIONS = "CHANGED_PERMISSIONS"
+
+    @property
+    def label(self) -> str:
+        """As on AD-23, for example "Uploaded chest X-ray"."""
+        return self.value.replace("_", " ").capitalize().replace("xray", "X-ray")
+
+
+def describe_account(user: AppUser) -> str:
+    return f"{user.full_name} ({user.email})"
 
 
 def record_activity(
@@ -18,3 +41,19 @@ def record_activity(
 ) -> None:
     """Does not commit, so the entry is saved together with the action it describes."""
     session.add(ActivityLog(user_id=user_id, activity_type=activity_type, details=details))
+
+
+def get_decision_maker(
+    session: Session, user: AppUser, activity_type: ActivityType
+) -> str | None:
+    """Who last made this decision about the account. Emails are unique and never change."""
+    return session.scalar(
+        select(AppUser.full_name)
+        .join(ActivityLog, ActivityLog.user_id == AppUser.user_id)
+        .where(
+            ActivityLog.activity_type == activity_type,
+            ActivityLog.details.endswith(f"({user.email})", autoescape=True),
+        )
+        .order_by(ActivityLog.activity_timestamp.desc())
+        .limit(1)
+    )

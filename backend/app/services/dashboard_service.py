@@ -1,11 +1,12 @@
-"""Keeps AdminDashboard.pendingRegistrations correct (SFR-020)."""
+"""Dashboard values saved in the database: pendingRegistrations and lastAccessed."""
 
 import uuid
+from datetime import UTC, datetime
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
-from app.models import AccountStatus, AdminDashboard, AppUser
+from app.models import AccountStatus, AdminDashboard, AppUser, ClinicianDashboard
 
 
 def update_pending_registrations(session: Session) -> None:
@@ -22,6 +23,16 @@ def update_pending_registrations(session: Session) -> None:
     )
     for dashboard in dashboards:
         dashboard.pending_registrations = pending
+
+
+def record_visit(session: Session, user_id: uuid.UUID) -> None:
+    """Saved at each sign-in and dashboard visit, and shown as "Last active" (DECISIONS.md)."""
+    session.execute(
+        update(ClinicianDashboard)
+        .where(ClinicianDashboard.user_id == user_id)
+        .values(last_accessed=datetime.now(UTC))
+    )
+    session.commit()
 
 
 def get_pending_registrations(session: Session, user_id: uuid.UUID) -> int:

@@ -6,7 +6,8 @@ from fastapi import APIRouter, BackgroundTasks, Depends
 
 from app.api.deps import CurrentHead, DbSession, require_head
 from app.models import AccountStatus
-from app.schemas.registration import RegistrationOut, RejectIn
+from app.schemas.reason import ReasonIn
+from app.schemas.registration import RegistrationOut
 from app.services import email_service, registration_service
 
 router = APIRouter(
@@ -33,7 +34,7 @@ def approve(
 @router.post("/{user_id}/reject", status_code=204)
 def reject(
     user_id: uuid.UUID,
-    details: RejectIn,
+    details: ReasonIn,
     head: CurrentHead,
     session: DbSession,
     background: BackgroundTasks,

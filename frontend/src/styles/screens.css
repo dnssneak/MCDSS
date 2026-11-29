@@ -10,7 +10,8 @@
 
 /* App shell: sidebar and top bar */
 .mc-shell { display: grid; grid-template-columns: var(--sidebar-width) 1fr; background: var(--surface); position: relative; min-height: 100vh; }
-.mc-sidebar { background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: var(--space-4) var(--space-3); gap: var(--space-5); min-height: 100%; }
+/* Stays in place while the page scrolls, and scrolls by itself if the window is short */
+.mc-sidebar { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: var(--space-4) var(--space-3); gap: var(--space-5); }
 .mc-nav { display: flex; flex-direction: column; gap: 2px; }
 .mc-nav .overline { padding: 0 var(--space-3) var(--space-1); }
 .mc-nav a, .mc-nav button { display: flex; align-items: center; gap: var(--space-3); height: 36px; padding: 0 var(--space-3); border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font: 500 13px/18px var(--font-sans); position: relative; }

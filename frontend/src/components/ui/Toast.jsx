@@ -27,7 +27,7 @@ export function ToastProvider({ children }) {
             <CircleCheck {...MEDIUM_ICON} className="mc-icon md t-ok" />
             <div className="grow">
               <b>{toast.title}</b>
-              <span className="muted">{toast.text}</span>
+              {toast.text && <span className="muted">{toast.text}</span>}
             </div>
             <button className="x" type="button" aria-label="Dismiss" onClick={() => setToast(null)}>
               <X {...SMALL_ICON} />

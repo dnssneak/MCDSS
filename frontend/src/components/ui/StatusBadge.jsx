@@ -2,7 +2,8 @@
 const STATUSES = {
   PENDING: { tone: "warning", label: "Pending" },
   APPROVED: { tone: "success", label: "Active" },
-  REJECTED: { tone: "error", label: "Rejected" },
+  SUSPENDED: { tone: "error", label: "Suspended" },
+  REJECTED: { tone: "neutral", label: "Rejected" },
 };
 
 export default function StatusBadge({ status }) {

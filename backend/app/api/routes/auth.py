@@ -16,7 +16,13 @@ from app.schemas.auth import (
     ResetTokenIn,
     SessionOut,
 )
-from app.services import account_service, auth_service, email_service, password_service
+from app.services import (
+    account_service,
+    auth_service,
+    dashboard_service,
+    email_service,
+    password_service,
+)
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -24,7 +30,8 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 @router.post("/login")
 def login(details: LoginIn, response: Response, session: DbSession) -> SessionOut:
     user = auth_service.login(session, details.email, details.password)
-    return start_session(response, user)
+    dashboard_service.record_visit(session, user.user_id)
+    return start_session(response, session, user)
 
 
 @router.post("/refresh")
@@ -34,7 +41,7 @@ def refresh(
     refresh_token: Annotated[str | None, Cookie()] = None,
 ) -> SessionOut:
     user = auth_service.get_session_user(session, refresh_token, TokenType.REFRESH)
-    return start_session(response, user)
+    return start_session(response, session, user)
 
 
 @router.post("/logout", status_code=204)

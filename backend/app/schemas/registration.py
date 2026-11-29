@@ -1,15 +1,12 @@
-"""Registration requests, as shown to the Head Radiologist (AD-03, AD-05, AD-07)."""
+"""Registration requests, as shown to the Head Radiologist (AD-03, AD-05)."""
 
 import uuid
 from datetime import datetime
-from typing import Annotated
 
-from pydantic import BaseModel, StringConstraints
+from pydantic import BaseModel
 
 from app.models import AccountStatus, AppUser, Role
 from app.services.status_reason import get_sent_at
-
-Reason = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
 
 
 class RegistrationOut(BaseModel):
@@ -37,7 +34,3 @@ class RegistrationOut(BaseModel):
             approved_at=user.approved_at,
             rejection_reason=user.status_reason if rejected else None,
         )
-
-
-class RejectIn(BaseModel):
-    reason: Reason

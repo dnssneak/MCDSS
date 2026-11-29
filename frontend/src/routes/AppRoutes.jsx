@@ -2,6 +2,9 @@
 import { Navigate, Route, Routes } from "react-router";
 import AppShell from "../components/layout/AppShell.jsx";
 import HeadingPage from "../components/layout/HeadingPage.jsx";
+import ActivityLogPage from "../features/admin/activity-log/ActivityLogPage.jsx";
+import RadiologistDetailPage from "../features/admin/radiologists/RadiologistDetailPage.jsx";
+import RadiologistsPage from "../features/admin/radiologists/RadiologistsPage.jsx";
 import RegistrationsPage from "../features/admin/registrations/RegistrationsPage.jsx";
 import ForgotPasswordPage from "../features/auth/ForgotPasswordPage.jsx";
 import RegisterPage from "../features/auth/RegisterPage.jsx";
@@ -30,9 +33,10 @@ export default function AppRoutes() {
         <Route path="/admin" element={<RequireHead />}>
           <Route element={<AppShell />}>
             <Route path="registrations" element={<RegistrationsPage />} />
-            <Route path="radiologists" element={<HeadingPage title="Radiologists" />} />
+            <Route path="radiologists" element={<RadiologistsPage />} />
+            <Route path="radiologists/:userId" element={<RadiologistDetailPage />} />
             <Route path="change-requests" element={<HeadingPage title="Change requests" />} />
-            <Route path="activity-log" element={<HeadingPage title="Activity log" />} />
+            <Route path="activity-log" element={<ActivityLogPage />} />
           </Route>
         </Route>
       </Route>

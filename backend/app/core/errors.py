@@ -1,4 +1,4 @@
-"""Errors returned by the API, always as {"detail": ..., "code": ...} (CONVENTIONS.md)."""
+"""Errors returned by the API: {"detail": ..., "code": ...}, plus any extra values."""
 
 from fastapi import Request
 from fastapi.exceptions import RequestValidationError
@@ -6,17 +6,18 @@ from fastapi.responses import JSONResponse
 
 
 class AppError(Exception):
-    def __init__(self, status_code: int, code: str, detail: str) -> None:
+    def __init__(self, status_code: int, code: str, detail: str, **extra: object) -> None:
         super().__init__(detail)
         self.status_code = status_code
         self.code = code
         self.detail = detail
+        self.extra = extra
 
 
 async def handle_app_error(_: Request, error: AppError) -> JSONResponse:
     return JSONResponse(
         status_code=error.status_code,
-        content={"detail": error.detail, "code": error.code},
+        content={"detail": error.detail, "code": error.code, **error.extra},
     )
 
 

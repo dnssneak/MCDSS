@@ -57,10 +57,10 @@ REST over HTTPS, JSON. Every protected route checks role, ownership and permissi
 | Auth | `POST /auth/register`, `/auth/login`, `/auth/logout`, `/auth/refresh`, `/auth/forgot-password`, `/auth/reset-password/check`, `/auth/reset-password` | Public |
 | Me | `GET /users/me`, `PATCH /users/me` (fields: D16), `POST /users/me/password` | Signed in |
 | Registrations | `GET /admin/registrations?status=`, `POST /admin/registrations/{id}/approve`, `/reject` | Head |
-| Radiologists | `GET /admin/radiologists?status=&search=`, `GET /admin/radiologists/{id}`, `POST .../suspend`, `.../reactivate`, `GET/PUT .../permissions` | Head |
+| Radiologists | `GET /admin/radiologists?status=&search=`, `GET /admin/radiologists/{id}`, `POST .../suspend`, `.../reactivate`, `PUT .../permissions` (the details include the current ones) | Head |
 | Change requests | `GET /admin/change-requests?status=`, `GET /admin/change-requests/{id}`, `POST .../approve`, `.../reject` | Head |
-| Activity | `GET /admin/activity?user=&action=&from=&to=&page=`, `GET /admin/activity/export.csv` | Head |
-| Dashboards | `GET /dashboard` (role-aware) | Signed in |
+| Activity | `GET /admin/activity?user=&action=&from=&to=&page=`, `GET /admin/activity/options`, `GET /admin/activity/export.csv` | Head |
+| Dashboards | `GET /dashboard` (role-aware), `POST /dashboard/visit` ("Last active") | Signed in |
 | Patients | `POST /patients`, `GET /patients?search=&sort=&page=`, `GET /patients/{id}`, `PATCH /patients/{id}` (Head only), `DELETE /patients/{id}` (Head only), `POST /patients/{id}/update-request`, `POST /patients/{id}/delete-request`, `GET /patients/{id}/history` | Owner or Head |
 | Clinical records | `POST /patients/{id}/clinical-records`, `GET /patients/{id}/clinical-records`, `GET /clinical-records/{id}`, `PATCH /clinical-records/{id}` | Owner or Head |
 | Chest X-rays | `POST /patients/{id}/xrays` (multipart), `GET /patients/{id}/xrays`, `GET /xrays/{id}`, `GET /xrays/{id}/image`, `POST /xrays/{id}/delete-request`, `DELETE /xrays/{id}` (Head only) | Owner or Head |
@@ -144,10 +144,10 @@ UC-04, SFR-017. Screens: AD-03, AD-04, AD-05, AD-06, AD-07, AD-08.
 
 ## F5 Radiologists, suspend, reactivate
 UC-04, SFR-018. Screens: AD-09, AD-10, AD-11, AD-12, AD-13, AD-16, AD-28, AD-29.
-- [ ] List with search and status filter; detail page with account, counts, permissions and recent activity.
-- [ ] Suspend needs a reason, signs the user out at once, keeps their data.
-- [ ] Reactivate restores access with the previous permissions.
-- [ ] A failed update shows AD-16 and keeps the previous status.
+- [x] List with search and status filter; detail page with account, counts, permissions and recent activity.
+- [x] Suspend needs a reason, signs the user out at once, keeps their data.
+- [x] Reactivate restores access with the previous permissions.
+- [x] A failed update shows AD-16 and keeps the previous status.
 
 **Claude Code verifies:**
 - **API:** suspend and reactivate, reason required, a suspended user's token is rejected, search and filters, and a Radiologist gets 403.
@@ -155,12 +155,12 @@ UC-04, SFR-018. Screens: AD-09, AD-10, AD-11, AD-12, AD-13, AD-16, AD-28, AD-29.
 
 ## F6 Permissions
 UC-04, SFR-018, AccessControl. Screens: AD-14, AD-15.
-- [ ] AD-14 shows the permissions grouped as designed (Patients, Clinical records, Chest X-rays, Assistant).
-- [ ] The Assistant is on by default, and the Head can turn it off for one radiologist.
+- [x] AD-14 shows the permissions grouped as designed (Patients, Clinical records, Chest X-rays, Assistant).
+- [x] The Assistant is on by default, and the Head can turn it off for one radiologist.
 - [ ] Saving changes them for that radiologist from their next request; the UI hides actions they lose.
 - [ ] The backend refuses any action whose permission is off (403).
 
-For features not built yet, check that permission when its feature is built.
+For features not built yet, check that permission when its feature is built, and then tick the last two boxes. So far, the API check covers the dashboard, and the sidebar hides Patients.
 
 **Claude Code verifies:**
 - **API:** each available permission (on = allowed, off = 403), and a Radiologist cannot change permissions (403).
@@ -169,11 +169,11 @@ For features not built yet, check that permission when its feature is built.
 ## F7 Activity log
 SFR-019, SFR-022. Screens: AD-23, AD-24. Stored in `activity_log` (D5, `ActivityLog` in SRDS V2).
 - [ ] Logged actions, and nothing else: added patient, viewed patient, added clinical record, uploaded chest X-ray, viewed chest X-ray, sent change request (patient or X-ray), the Head Radiologist's decisions on those requests, and the Head Radiologist's account decisions (approved or rejected registration, suspended or reactivated account, changed permissions).
-- [ ] Sign-in, sign-out, sending a registration, and users changing their own profile or password are not logged, and "Signed in" is left out of AD-11 and AD-23. The log is not stored in `DiagnosisHistory`.
-- [ ] Read-only table, filters by radiologist, action and date, paging, Export CSV.
-- [ ] Empty and no-results states.
+- [x] Sign-in, sign-out, sending a registration, and users changing their own profile or password are not logged, and "Signed in" is left out of AD-11 and AD-23. The log is not stored in `DiagnosisHistory`.
+- [x] Read-only table, filters by radiologist, action and date, paging, Export CSV.
+- [x] Empty and no-results states.
 
-Check each logged action when its feature is built (F9 to F13).
+Check each logged action when its feature is built (F9 to F13), and then tick the first box. So far, all five account decisions are logged.
 
 **Claude Code verifies:**
 - **API:** each available logged action appears once; sign-in, sign-out, sending a registration, and users changing their own profile or password never appear; filters, paging and CSV export work; a Radiologist gets 403.

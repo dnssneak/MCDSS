@@ -3,8 +3,9 @@ import { UserCheck } from "lucide-react";
 import { useCallback, useState } from "react";
 import { getRegistrations } from "../../../api/registrations.js";
 import { useAdminCounts } from "../../../auth/AdminCounts.jsx";
-import Alert from "../../../components/ui/Alert.jsx";
 import EmptyState from "../../../components/ui/EmptyState.jsx";
+import LoadError from "../../../components/ui/LoadError.jsx";
+import TopLoader from "../../../components/ui/TopLoader.jsx";
 import useLoad from "../../../hooks/useLoad.js";
 import RegistrationDrawer from "./RegistrationDrawer.jsx";
 import RegistrationTable from "./RegistrationTable.jsx";
@@ -26,23 +27,10 @@ export default function RegistrationList({ status }) {
 
   return (
     <>
-      {error && (
-        <>
-          <Alert title="Something went wrong">{error.message}</Alert>
-          <div>
-            <button className="mc-btn mc-btn--secondary mc-btn--sm" type="button" onClick={reload}>
-              Try again
-            </button>
-          </div>
-        </>
-      )}
+      {error && <LoadError error={error} onRetry={reload} />}
       {(registrations || loading) && (
         <div className="mc-table-wrap" aria-busy={loading}>
-          {loading && (
-            <div className="toploader">
-              <span />
-            </div>
-          )}
+          {loading && <TopLoader />}
           {registrations?.length > 0 && (
             <RegistrationTable
               registrations={registrations}

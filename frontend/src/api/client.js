@@ -7,11 +7,12 @@ let refreshing = null;
 let onSessionEnded = () => {};
 
 export class ApiError extends Error {
-  constructor(status, { detail, code, fields } = {}) {
+  constructor(status, { detail, code, fields, suspension } = {}) {
     super(detail || "The page did not load because of a problem on our side. Try again in a few minutes.");
     this.status = status;
     this.code = code;
     this.fields = fields;
+    this.suspension = suspension; // only for ACCOUNT_SUSPENDED
   }
 }
 
@@ -23,7 +24,7 @@ export function setSessionEndedHandler(handler) {
   onSessionEnded = handler;
 }
 
-async function send(path, { method = "GET", body } = {}) {
+async function send(path, { method = "GET", body, asFile = false } = {}) {
   let response;
   try {
     response = await fetch(BASE_URL + path, {
@@ -41,6 +42,7 @@ async function send(path, { method = "GET", body } = {}) {
       detail: "MCDSS could not be reached. Check your connection and try again.",
     });
   }
+  if (asFile && response.ok) return response.blob();
   // Empty replies (204) can still be labelled as JSON, so check for content too.
   const text = await response.text();
   const isJson = text && response.headers.get("Content-Type")?.includes("json");
@@ -70,7 +72,8 @@ export async function request(path, options) {
   try {
     return await send(path, options);
   } catch (error) {
-    if (error.status !== 401) throw error;
+    // With no token, the session has already ended, so a late reply must not restart it.
+    if (error.status !== 401 || !accessToken) throw error;
     try {
       await refreshSession();
       return await send(path, options);

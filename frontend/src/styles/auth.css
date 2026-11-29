@@ -1,7 +1,8 @@
 /* Sign in, register and account recovery (AU-01 to AU-17). */
 /* Layout */
 .mc-auth { min-height: 100vh; display: grid; grid-template-columns: minmax(320px, 5fr) 7fr; background: var(--bg); }
-.mc-auth__panel { position: relative; overflow: hidden; background: var(--primary-stronger); color: var(--on-primary); padding: var(--space-10); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-8); }
+/* As tall as the window, so it does not grow when the form gets longer */
+.mc-auth__panel { position: sticky; top: 0; align-self: start; height: 100vh; overflow: hidden; background: var(--primary-stronger); color: var(--on-primary); padding: var(--space-10); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-8); }
 .mc-auth__pattern { position: absolute; right: -60px; bottom: -60px; width: 260px; height: 260px; color: var(--primary-strong); pointer-events: none; }
 .mc-auth__pitch { position: relative; max-width: 380px; display: flex; flex-direction: column; gap: var(--space-4); }
 .mc-auth__pitch h2 { margin: 0; font: 600 28px/36px var(--font-sans); letter-spacing: -0.01em; text-wrap: balance; }
@@ -24,6 +25,15 @@
 .mc-auth__card .field-links { gap: var(--space-4); font-size: 13px; line-height: 20px; }
 .mc-auth__card .mc-dl { border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); }
 
+/* Account suspended */
+.suspended { overflow: hidden; border: 1px solid var(--error); border-radius: var(--radius-md); background: var(--error-tint); color: var(--text); }
+.suspended__head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-5); background: var(--error); color: var(--on-primary); font-size: 16px; line-height: 24px; }
+.suspended__head strong { font-weight: 600; }
+.suspended__body { display: flex; flex-direction: column; gap: var(--space-4); margin: 0; padding: var(--space-4) var(--space-5); }
+.suspended__body dt { font: 500 13px/18px var(--font-sans); color: var(--error-text); }
+.suspended__body dd { margin: var(--space-1) 0 0; font: 500 15px/22px var(--font-sans); overflow-wrap: anywhere; white-space: pre-line; }
+.suspended__foot { margin: 0 var(--space-5); padding: var(--space-3) 0 var(--space-4); border-top: 1px solid var(--error); font-size: 14px; line-height: 22px; }
+
 /* Password strength */
 .strength { display: flex; flex-direction: column; gap: 6px; }
 .strength .bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
@@ -45,6 +55,6 @@
 
 @media (max-width: 900px) {
   .mc-auth { grid-template-columns: 1fr; }
-  .mc-auth__panel { padding: var(--space-6); }
+  .mc-auth__panel { position: relative; align-self: stretch; height: auto; padding: var(--space-6); }
   .mc-auth__pitch, .mc-auth__pattern, .mc-auth__panel::after { display: none; }
 }
