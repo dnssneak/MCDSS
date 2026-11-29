@@ -12,18 +12,66 @@ This file records what the team has decided, and what is still open. Where a dec
 | --- | --- | --- | --- | --- | --- |
 | D1 | Which LLM provider runs the Assistant? | Gemini API (free tier), Groq (free tier), OpenAI, Claude API, a local model | A provider with a free tier (Gemini or Groq), behind one small adapter so it can be swapped. API key in the server `.env` only. | None beyond the Assistant entry below | F15 |
 | D2 | Which chest X-ray formats and limits? | PNG + JPEG only, or PNG + JPEG + DICOM (.dcm, needs pydicom). Size and resolution limits. | The designs show PNG/JPEG, max 10 MB, min 1024 × 1024 px. The earlier plan suggested 10 KB to 20 MB and min 512 × 512 px, plus DICOM. Placeholders until decided. | None (SFR-006 does not fix formats) | F12 |
-| D3 | How does password recovery work? | Email reset link through a free SMTP service (Gmail app password, Brevo), or the Head Radiologist resets passwords | Email reset link. The designs (AU-12 to AU-17) and the approval emails assume email. | None (SFR-003 and `recoverAccount()` already cover it) | F3, F4, F5 |
-| D4 | How is the first Head Radiologist account created? | One-time seed script reading `.env` values, or a manual SQL insert | Seed script from `.env`, since nobody can approve the first admin. | None | F0, F1 |
-| D5 | Where is the activity log stored? | A: use the SRDS `DiagnosisHistory` (the login and register sequence diagrams already call `DiagnosisHistory.recordActivity()`; it has `activityType` and `activityTimestamp`), adding who did it and making the patient link optional. B: a new `ActivityLog` class. | **A**, because it needs the smallest SRDS change: one class gets a user link and an optional patient link, and no sequence diagram changes. B adds a new class and changes every sequence diagram that records activity. | A: small. B: larger | F1, F7 |
-| D6 | How is an approved patient or X-ray deletion done? | Soft delete (hidden, kept with who and when) or hard delete | Soft delete, so approved deletions can still be audited. | None (implementation detail) | F10 |
+| D3 | Which service sends email? (Self-service reset by email link is decided.) | Gmail SMTP with an app password, Brevo | Gmail SMTP: no sending domain needed for a demo. | None | F3, F4, F5 |
+| D20 | What happens to the `recordActivity()` call in figure 5.4.3 (manage radiologists) and to "administrative actions" in SFR-022? The log list does not include the Head's account decisions (approve, reject, suspend, reactivate, permissions). The approved diagram change covers only 5.4.1 and 5.4.2. | A: keep account decisions out of the log, remove the call from 5.4.3, and treat the Head's change request decisions as the administrative actions in SFR-022. B: add the Head's account decisions to the log, so the log list changes | A: it follows the team's log list. **SRDS V2 has already removed the call from 5.4.3** (option A's diagram change); confirm A with the user at F4. | A: done in V2; the SFR-022 text stays. B: would need the call added back, pointing to `ActivityLog` | F4 |
 | D7 | Who builds what? | Proposal split, or another | Yahya: auth, patients, clinical records, Assistant, dashboard UI. Talal: admin portal, approvals, permissions, X-ray upload and validation. | None | Planning |
-| D8 | Session timeout values | Any | Designs show 30 minutes idle with a warning 2 minutes before; placeholders. | None | F1, F16 |
 | D9 | Exact fields of a clinical record | Free text per SRDS (`symptoms`, `medicalHistory`, `smokingStatus`, `vitalSigns`, `labResults`), or the structured form in CL-03 stored inside those same fields | Build CL-03 as designed and store it inside the SRDS fields (vital signs and labs as structured text/JSON), so the SRDS does not change. Fields may change when the AI dataset is chosen in 8th semester. | None if stored in the SRDS fields | F11 |
 | D10 | Valid ranges for vital signs and labs | Any | Propose ranges when building F11 and get approval. | None | F11 |
-| D11 | What happens to `licenseNumber` (Radiologist class and ERD), now that the app has no licence numbers? | Remove the attribute from the two diagrams, or leave the diagrams and keep an unused, empty column | Remove it: two one-line diagram edits, and the system then matches the diagrams exactly. | Small | F0, F2 |
-| K1 | Tooling not named in the SRDS (see `docs/CONVENTIONS.md`) | As proposed, or changes | Confirm once at the first coding session. | None | F0 |
+| D21 | How does editing a clinical record look, and which permission controls it? (Editing itself is decided.) The designs have no edit action or edit screen, and AD-14 has no permission for it. | Ask when building F11 | Add an Edit button to the CL-06 panel that opens the CL-03 form with the saved values, and use the permission for adding clinical records. | None | F11 |
+| D19 | Which designed details need storage that the ERD does not have? Suspension dates, last sign-in, patient and X-ray display IDs, X-ray file details, who reviewed a change request, change requests for chest X-rays (V2's `ChangeRequest` links only to Patient), and the PT-18 text that says a deletion is recorded in the activity log. (SRDS V2 now covers patient change requests with `ChangeRequest`, and rejection and suspension reasons with `Radiologist.statusReason`.) | Ask when building each feature, and only if it cannot work with the ERD | Try existing data first. For X-ray requests, put the X-ray's ID in `ChangeRequest.details`. For the reviewer, use the `ActivityLog` entry for the decision, with the request's ID in its `details`. Neither needs a diagram change. | Ask then | F1, F4, F5, F9, F10, F12, F14 |
+| D16 | Who changes a user's name, and can the phone number be kept? (No email changes: decided.) | Ask when building F14 | SRDS V2 adds `phone` to AppUser, so the phone number can be stored. | Ask at F14 | F14 |
 
 ## Decided
+
+### Team decisions, 29 Nov 2026
+Decided by the team on 29 Nov 2026. These replace any earlier decision they conflict with.
+
+**1. Testing (K1): Claude Code verifies everything itself, and no test files go in the project.**
+- After each task, Claude Code opens every screen and flow it built with Playwright, takes screenshots, and compares them with the PNGs in `docs/design/screens/` (layout, text, spacing, states). It also checks the backend endpoints, including access-denied cases. It fixes and rechecks anything that fails or does not match, then reports the results honestly.
+- The user does not test in the browser and is never given test steps.
+- The project has no test folders, test files, fixtures, test scripts in `package.json` or test runner setup. Temporary scripts and generated X-ray images stay outside the repository and are deleted afterwards. Nothing related to testing is ever committed.
+
+**2. `DiagnosisHistory` is only for diagnoses, and the activity log is only about patient work.**
+- `DiagnosisHistory` stores the diagnoses a radiologist makes for a patient, and nothing else. It is not the activity log.
+- The activity log records only:
+  - adding a patient
+  - viewing a patient
+  - adding a clinical record
+  - uploading a chest X-ray
+  - viewing a chest X-ray
+  - sending a change request for a patient or X-ray
+  - the Head Radiologist's decisions on those requests
+- Sign-in, sign-out, registration and account changes are not logged. Leave out the "Signed in" entries and filter shown on AD-11 and AD-23.
+- The log is stored in the `ActivityLog` table (D5, confirmed by the user on 29 Nov 2026, and now in SRDS V2 figures 5.3 and 5.4). Its entries must remain after a hard delete.
+- **SRDS V2 matches this:** the `recordActivity()` calls are gone from 5.4.1 (login), 5.4.2 (register) and 5.4.3 (manage radiologists), and `DiagnosisHistory` no longer has `activityType` or `activityTimestamp`.
+
+### Answers from 29 Nov 2026
+Decided by the person running the session (git user Muhammad Yahya). These replace any earlier decision they conflict with.
+- **Stack:** Python and FastAPI backend; React frontend styled with plain CSS; hosted Supabase database (Supabase runs PostgreSQL, as in the SRDS). No local PostgreSQL, Docker, ESLint or Prettier.
+- **Plain CSS, no Tailwind** (team, 29 Nov 2026, replaces the earlier Tailwind answer): the frontend uses plain CSS files built on the design tokens and `mc-*` classes. No Tailwind, CSS frameworks, CSS-in-JS, Sass or UI component libraries. No Docker or containers anywhere in the project.
+- **Precedence:** these answers also replace conflicting text in `CLAUDE.md`, `docs/CONVENTIONS.md` and `docs/PHASE-1-PLAN.md`, including the plan's *impl* columns.
+- **First Head Radiologist (D4):** Claude Code adds a dummy Head Radiologist to the database during setup, for development and the demo.
+- **Work with the current diagrams:** no diagram edits now, no tables that are not needed for the ERD, and no implementation columns. Suggest a change only if the app would lose functionality without it.
+- **Ask at the right time:** ask about a feature (X-ray formats, the Assistant provider and so on) when building it, not before.
+- **ERD first:** where the plan and the ERD differ, follow the ERD, and check the diagrams at every stage. For example, `ClinicianDashboard` and `AdminDashboard` get tables.
+- **Deletion (D6):** hard delete.
+- **Duplicate patients:** keep "Save anyway".
+- **Licence number (D11):** keep `licenseNumber` in the diagrams and add the field to the registration form.
+- **Permissions:** the Head Radiologist can allow or deny each permission for each radiologist. This is stored as `isAllowed` on the link between AppUser and AccessControl, not on AccessControl, where it would affect every linked user. The user confirmed `isAllowed` again on 29 Nov 2026. Both `isAllowed` and the `ActivityLog` table are now in SRDS V2 (figures 5.3 and 5.4).
+- **Assistant:** on by default for every radiologist. The Head Radiologist can turn it off for one radiologist.
+- **Account recovery (D3):** users reset their own password by email, without the Head Radiologist. Users cannot change their email address. The email service is chosen at F3.
+- **Session (D8):** the choice was left to Claude Code, which follows the designs: sign out after 30 idle minutes, with a warning 2 minutes before (GL-04, GL-12).
+
+### How Claude Code plans to apply these answers
+These details follow from the answers above, but the user has not confirmed them separately.
+- **Permissions:** `isAllowed` sets allow or deny for each linked permission. A missing link means denied. Every user also has an `ACCESS_DASHBOARD` permission for the check in figure 5.4.1, which meets the ERD minimum of one. Only `APPROVED` accounts can sign in. Method signatures stay as drawn; `updatePermissions(userId)` supplies the user.
+- **Tables:** one `app_user` table for the "is a" hierarchy, the ERD entities, and link tables only for the ERD's many-to-many relationships (in Phase 1, only PERMISSIONS). V2 draws MONITORS as one-to-many, so `diagnosis_history` has an optional `dashboard_id` instead of a link table. Foreign keys represent the ERD's relationships. The weak entities use `(patient_id, xray_id)`, `(patient_id, record_id)` and `(patient_id, history_id)` as keys.
+- **Diagnoses:** each diagnosis belongs to a patient, and the patient's radiologist comes from MANAGES, so there is no user column. Hard-deleting a patient also deletes that patient's diagnoses.
+- **Patient History tab:** in Phase 1, it shows clinical records and X-ray uploads from their own tables.
+- **Checks on shared services:** use clearly named temporary records in Supabase, and afterwards delete only what was created. Replace the LLM and email sender with temporary stand-ins outside the repository.
+- **Setup:** Python 3.12; SQLAlchemy and Alembic with Supabase; JWT and bcrypt in FastAPI instead of Supabase Auth; plain CSS with the design tokens.
+
+### Earlier decisions
 
 Decided by the team on 27 and 28 Nov 2026 unless a date says otherwise. Where these differ from the SRDS, see "SRDS changes" at the end.
 
@@ -47,17 +95,17 @@ Decided by the team on 27 and 28 Nov 2026 unless a date says otherwise. Where th
 - Patient ID is generated on save, shown as `PT-YYYY-NNNNN`.
 - A possible duplicate (same name, age and gender) shows a warning with "Open existing patient" and "Save anyway".
 - A Radiologist cannot update or delete a patient directly: they send an update or deletion request, and the Head Radiologist approves or rejects it. While a request is pending, update and delete are paused for that patient.
-- The Head Radiologist edits and deletes patients directly (still logged).
+- The Head Radiologist edits and deletes patients directly. Deletion is a hard delete, which also deletes the patient's clinical records, chest X-rays and diagnoses. These direct edits and deletions are not on the activity log list, so they are not logged. PT-18 says deletions are logged; that wording is in D19.
 - Deleting a chest X-ray also needs Head Radiologist approval (XR-16).
-- Clinical records cannot be edited or deleted after saving. A new record is added instead.
+- Clinical records can be edited after saving (user, 29 Nov 2026, replaces the earlier "cannot be edited" rule). This follows SFR-005 ("enter and update"). Leave out the CL-01 text "Clinical records cannot be edited after saving. Add a new record to note a change." They still have no delete option of their own, but are deleted with their patient. How editing looks is in D21.
 - No "My change requests" page; the radiologist dashboard card and patient-page banners cover it.
 
 ### Accounts and sessions
-- No licence or PMDC number anywhere in the app (register, admin, profile). What happens to `licenseNumber` in the diagrams is D11.
+- The registration form has a licence number field (29 Nov 2026, replaces the earlier "no licence numbers" decision).
 - Password rules: at least 10 characters, upper and lower case, a number, a symbol. Shown as one small card, one rule per line, ticked when met, plus a strength meter.
 - Forgot password always shows a neutral message ("If this email is registered, a link was sent").
-- Change password lives in My profile. The user's name is changed only by the Head Radiologist; the user can edit their phone number.
-- Session expiry warning before timeout (values in D8).
+- Change password lives in My profile. The user can edit their phone number. Email cannot be changed. Name changes and phone storage are in D16.
+- Session expiry: 30 idle minutes, with a warning 2 minutes before.
 - No "Remember me", no Settings page, no notification bell.
 
 ### Assistant (chatbot)
@@ -84,19 +132,24 @@ The team wants to change the SRDS as little as possible. Everything Phase 1 need
 ### Already covered by the SRDS (no change needed)
 - **Suspend and reactivate:** UC-04 step 5 ("change its access status") and its post-condition ("only approved and active radiologists are permitted"). Statuses go in the existing `accountStatus` attribute.
 - **Who added a patient:** the ERD relationship "Radiologist manages Patient (1:N)" is the `created_by` column.
-- **Who uploaded an X-ray or added a clinical record:** read from the activity entry recorded at that moment (D5), so no new attribute.
+- **Who uploaded an X-ray or added a clinical record:** normally the patient's radiologist (MANAGES). If someone else did it, such as the Head Radiologist, the `ActivityLog` entry shows who.
 - **Head Radiologist doing clinical work:** the class diagram already has HeadRadiologist is-a Radiologist.
-- **Clinical records not editable after saving:** UC-06 has no edit step.
-- **Password recovery, reset tokens, soft delete, display IDs (PT-..., XR-...), file size and checksum columns:** implementation details under existing classes and `recoverAccount()`.
+- **Editing clinical records:** SFR-005 ("enter and update") already covers it. Only the class diagram needs a fix (item 6 below).
+- **Password recovery:** covered by `recoverAccount()`.
 - **UC-03 moved to the 8th semester:** a schedule choice, not a requirement change.
-- **No licence numbers in the UI:** a UI choice; the diagram question is D11.
+- **Licence number on the registration form:** `licenseNumber` is already in the class diagram and ERD, and covers "professional details" in SFR-001 and UC-02.
+- **Head Radiologist to Radiologist generalization:** figure 3.1 already shows it.
 
 ### Changes the SRDS does need
-1. **Patient and X-ray change requests** (team rule: radiologists cannot update or delete directly). UC-05: update and the new delete go to the Head Radiologist for approval. UC-07: delete an X-ray with approval. UC-04: the Head Radiologist approves or rejects these requests. Add one class/entity `ChangeRequest` (target, type, proposed changes, reason, status, requested by, reviewed by) and show it in sequence diagram 5.4.5.
-2. **Assistant chatbot.** One new SFR, one use case "Use Assistant" with an LLM system actor, and the external LLM API box on the deployment diagram (5.2).
-3. **Activity log in `DiagnosisHistory`** (if D5 = A). Add a link to the AppUser who acted and make the Patient link optional (0..1), so sign-ins can be stored. Sequence diagrams stay as they are.
-4. **`licenseNumber` removed** from the Radiologist class and the ERD (if D11 = remove).
+Status after SRDS V2 (29 Nov 2026):
+1. **Patient and X-ray change requests.** *Partly done in V2:* `ChangeRequest` is in figures 5.3 and 5.4 (submitted by a Radiologist, concerns a Patient) and in sequence diagram 5.4.5. X-ray requests and the reviewer can use the V2 tables without a diagram change (recommendation in D19, not confirmed). *Still missing:* the UC-04, UC-05 and UC-07 text (V2's text is the same as V1).
+2. **Assistant chatbot.** *Still missing in V2:* one new SFR, one use case "Use Assistant" with an LLM system actor, and the external LLM API box on the deployment diagram (5.2).
+3. **No activity logging for login or registration.** *Done in V2:* `recordActivity()` is removed from 5.4.1 and 5.4.2 (and from 5.4.3).
+4. **Activity log table.** *Done in V2:* `ActivityLog` is in figures 5.3 and 5.4.
+5. **Allow/deny.** *Done in V2:* `isAllowed` is on the AppUser–AccessControl link in figures 5.3 and 5.4.
+6. **Editing clinical records.** Put `updateClinicalData(): Boolean` back in `ClinicalRecord` in figure 5.3. Claude Code wrongly asked for it to be removed in V2.
+
+V2 also adds `phone` to AppUser and `statusReason` to Radiologist. This list is for when the team updates the SRDS. Nothing new is added to it without the team's approval.
 
 ### Recommended but optional
-- Use case diagram 3.1: one generalization arrow from Head Radiologist to Radiologist, so the diagram shows the Head doing clinical work (the class diagram already does).
 - UC-05: one sentence that a radiologist sees only the patients they added, and the Head Radiologist sees all.

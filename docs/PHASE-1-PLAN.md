@@ -2,7 +2,9 @@
 
 Phase 1 is about 30% of MCDSS: everything except the AI. It must run end to end with the final UI by weeks 14 to 16 of the 7th semester.
 
-**How to use this plan.** Work feature by feature in the order below. Before a feature, read its section, its screens (`docs/SCREENS.md`) and any open decision it depends on (`docs/DECISIONS.md`). A feature is **Done** only when every acceptance criterion is ticked, its automated tests pass, and the manual test has been given to the user. Tick boxes here as you go and record progress in `PROGRESS.md`.
+**How to use this plan.** Work feature by feature in the order below. Before a feature, read its section, its screens (`docs/SCREENS.md`) and any open decision it depends on (`docs/DECISIONS.md`). A feature is **Done** only when every acceptance criterion is ticked, and Claude Code has checked everything in its **Claude Code verifies** line.
+
+**How Claude Code verifies.** For every feature, it opens each screen and flow with Playwright, takes screenshots, and compares them with the PNGs in `docs/design/screens/` (layout, text, spacing, states). It also calls the backend endpoints, including the access-denied cases. It fixes and rechecks anything that fails or does not match, then reports the results honestly. The user does not test in the browser. All testing files stay in a temporary folder outside the repository and are never committed (`docs/CONVENTIONS.md`, section 3). Tick boxes here as you go and record progress in `PROGRESS.md`.
 
 ## Scope
 
@@ -20,24 +22,31 @@ Phase 1 is about 30% of MCDSS: everything except the AI. It must run end to end 
 | Patient history tab (records and uploads) | SFR-021 (Phase 1 part) |
 | Assistant chatbot | Team decision (not in SRDS) |
 
-Not in Phase 1: see `CLAUDE.md` section 7.
+Not in Phase 1: see `CLAUDE.md` section 8.
 
 ## Data model
 
-SRDS ERD names, in snake_case. The model is built to need as few SRDS changes as possible (see "SRDS changes" in `docs/DECISIONS.md`). *Impl* columns are implementation details under existing SRDS classes. *New* items need an SRDS change and are confirmed.
+Use the ERD (figure 5.4, SRDS V2) with snake_case names. There are no implementation columns. `is_allowed`, `activity_log` and `change_request` are in the V2 ERD. Apart from the ERD's entities, the only extra tables are link tables for the ERD's many-to-many relationships. Foreign keys represent the ERD's relationships. `docs/DECISIONS.md` lists the mapping details that still need the user's confirmation.
 
 | Table | Columns | Notes |
 | --- | --- | --- |
-| `app_user` | user_id (UUID), full_name, email (unique), password_hash, account_status, role, approved_at; *impl:* phone, created_at, approved_by, status_reason, status_changed_at, last_login_at | One table for AppUser, Radiologist and HeadRadiologist, with `role` = `RADIOLOGIST` or `HEAD_RADIOLOGIST`. No licence number in the app; the diagram question is D11. |
-| `access_control` | permission_id, role, resource, action, and the AppUser link the ERD already has (M:N) | Role defaults plus per-radiologist grants. Permissions are the ones on AD-14. |
-| `patient` | patient_id, patient_name, age, gender, created_at, created_by (the ERD's "Radiologist manages Patient"); *impl:* patient_code (`PT-YYYY-NNNNN`), deleted_at, deleted_by (D6) | No other patient fields (decision). |
-| `clinical_record` | record_id, patient_id, symptoms, medical_history, smoking_status, vital_signs, lab_results, recorded_at | Field shape: D9. Never edited after save. Who added it comes from the activity entry. |
-| `chest_xray` | xray_id, patient_id, image_path, image_format, uploaded_at, processing_status; *impl:* xray_code (`XR-NNNNN`), original_file_name, file_size, width, height, checksum, deleted_at, deleted_by | `processing_status` = `VALIDATED` in Phase 1. "Uploaded by" comes from the activity entry. |
-| `change_request` *new* | request_id, target_type (`PATIENT`, `CHEST_XRAY`), target_id, type (`UPDATE`, `DELETE`), proposed_changes (JSON), reason, status (`PENDING`, `APPROVED`, `REJECTED`), requested_by, requested_at, reviewed_by, reviewed_at, review_reason | Team approval rule. |
-| `diagnosis_history` (activity log) | history_id, patient_id (optional), activity_type, activity_timestamp, examination_date, diagnosis_summary; *small change:* user_id (who acted), target_type, target_id, details | If D5 = A (recommended). This is where `recordActivity()` writes: sign-ins, views, adds, uploads, requests and Head decisions. It also feeds the patient History tab, "Added by" and "Uploaded by". If D5 = B, a separate `activity_log` table instead. |
-| `password_reset_token` *impl* | token_hash, user_id, expires_at, used_at | Only if D3 = email. |
+| `app_user` | user_id (UUID), full_name, email (unique), phone, password_hash, account_status, role, license_number, approved_at, status_reason | AppUser, Radiologist and HeadRadiologist, with `role` = `RADIOLOGIST` or `HEAD_RADIOLOGIST`. |
+| `access_control` | permission_id, role, resource, action | The permissions on AD-14, plus `ACCESS_DASHBOARD`. |
+| `permissions` | user_id, permission_id, is_allowed | The ERD's PERMISSIONS link. `is_allowed` is the approved allow/deny value; a missing link means denied. |
+| `activity_log` | log_id, activity_type, activity_timestamp, details, user_id, patient_id (optional) | ERD: AppUser RECORDS ActivityLog (1 to many); ActivityLog LOGGED FOR Patient (0..1). For the patient work listed in F7 (D5). Entries remain after a hard delete, so `patient_id` becomes empty when the patient is deleted. |
+| `change_request` | request_id, request_type, details, reason, status, requested_at, review_note, requested_by, patient_id (optional) | ERD: Radiologist SUBMITS ChangeRequest (1 to many); ChangeRequest CONCERNS Patient (0..1). X-ray requests and the reviewer have no links of their own in the ERD (see the D19 recommendation). |
+| `clinician_dashboard` | dashboard_id, last_accessed, user_id | One for each radiologist, including the Head Radiologist. |
+| `admin_dashboard` | dashboard_id, pending_registrations, user_id | One for each Head Radiologist. |
+| `patient` | patient_id, patient_name, age, gender, created_at, created_by | `created_by` is the ERD's "Radiologist manages Patient". |
+| `clinical_record` | patient_id, record_id, symptoms, medical_history, smoking_status, vital_signs, lab_results, recorded_at | Key: `(patient_id, record_id)`. Form fields: D9. Can be edited after saving. |
+| `chest_xray` | patient_id, xray_id, image_path, image_format, uploaded_at, processing_status | Key: `(patient_id, xray_id)`. `processing_status` = `VALIDATED` in Phase 1. |
+| `diagnosis_history` | patient_id, history_id, examination_date, diagnosis_summary, dashboard_id (optional) | Key: `(patient_id, history_id)`. `dashboard_id` is the ERD's MONITORS (AdminDashboard 0..1 to many). Only the diagnoses a radiologist makes for a patient, and nothing else. It is not the activity log, which has its own table. |
 
-No table for Assistant chats (chats are not saved).
+Deletes are hard deletes. Some designed details, including X-ray change requests and the `PT-...` and `XR-...` IDs, have no place in the ERD. Ask about them when building the feature, and only if they cannot work without extra storage (D19).
+
+The Phase 1 patient History tab shows clinical records and X-ray uploads, read from `clinical_record` and `chest_xray`.
+
+There is no table for Assistant chats, because chats are not saved.
 
 ## API
 
@@ -46,14 +55,14 @@ REST over HTTPS, JSON. Every protected route checks role, ownership and permissi
 | Area | Endpoints | Who |
 | --- | --- | --- |
 | Auth | `POST /auth/register`, `/auth/login`, `/auth/logout`, `/auth/refresh`, `/auth/forgot-password`, `/auth/reset-password` | Public |
-| Me | `GET /users/me`, `PATCH /users/me` (phone), `POST /users/me/password` | Signed in |
+| Me | `GET /users/me`, `PATCH /users/me` (fields: D16), `POST /users/me/password` | Signed in |
 | Registrations | `GET /admin/registrations?status=`, `POST /admin/registrations/{id}/approve`, `/reject` | Head |
 | Radiologists | `GET /admin/radiologists?status=&search=`, `GET /admin/radiologists/{id}`, `POST .../suspend`, `.../reactivate`, `GET/PUT .../permissions` | Head |
 | Change requests | `GET /admin/change-requests?status=`, `GET /admin/change-requests/{id}`, `POST .../approve`, `.../reject` | Head |
 | Activity | `GET /admin/activity?user=&action=&from=&to=&page=`, `GET /admin/activity/export.csv` | Head |
 | Dashboards | `GET /dashboard` (role-aware) | Signed in |
 | Patients | `POST /patients`, `GET /patients?search=&sort=&page=`, `GET /patients/{id}`, `PATCH /patients/{id}` (Head only), `DELETE /patients/{id}` (Head only), `POST /patients/{id}/update-request`, `POST /patients/{id}/delete-request`, `GET /patients/{id}/history` | Owner or Head |
-| Clinical records | `POST /patients/{id}/clinical-records`, `GET /patients/{id}/clinical-records`, `GET /clinical-records/{id}` | Owner or Head |
+| Clinical records | `POST /patients/{id}/clinical-records`, `GET /patients/{id}/clinical-records`, `GET /clinical-records/{id}`, `PATCH /clinical-records/{id}` | Owner or Head |
 | Chest X-rays | `POST /patients/{id}/xrays` (multipart), `GET /patients/{id}/xrays`, `GET /xrays/{id}`, `GET /xrays/{id}/image`, `POST /xrays/{id}/delete-request`, `DELETE /xrays/{id}` (Head only) | Owner or Head |
 | Assistant | `POST /assistant/messages` (message + this session's last few turns) | Signed in |
 
@@ -74,59 +83,63 @@ REST over HTTPS, JSON. Every protected route checks role, ownership and permissi
 ---
 
 ## F0 Project setup and tooling
-Depends on: K1, D4.
-- [ ] Repository layout from `docs/CONVENTIONS.md`; `README.md` with install, run and test commands.
-- [ ] PostgreSQL for local work, `.env.example`, settings loaded from `.env`.
-- [ ] Alembic set up; first migration creates the Phase 1 tables above that are already decided.
-- [ ] Design CSS copied into `frontend/src/styles/`, fonts loaded, base layout renders.
-- [ ] Seed script creates the first Head Radiologist from `.env` (if D4 accepted).
-- [ ] Test runners, linters and formatters run with one command each.
+K1 and D4 are decided. Needs the Supabase connection string in `.env`.
+- [ ] Repository layout from `docs/CONVENTIONS.md`; `README.md` with install and run commands.
+- [ ] Supabase database connected, `.env.example`, settings loaded from `.env`.
+- [ ] Alembic set up; first migration creates the tables above.
+- [ ] Plain CSS set up: design tokens and `mc-*` classes in `frontend/src/styles/`, fonts loaded, base layout renders. No Tailwind or other CSS framework, and no Docker.
+- [ ] The dummy Head Radiologist is in the database, with their details read from `.env`.
+- [ ] The project has no test files, test scripts, test dependencies or test runner setup.
 
-**Automated:** a smoke test for `GET /health`; one frontend render test; one Playwright test that opens the sign-in page.
-**Manual:** follow `README.md` on a clean machine; the app starts and shows the sign-in page.
+**Claude Code verifies:** follows `README.md` in a clean copy outside the repository; calls `GET /health`; checks the tables and the dummy Head Radiologist in Supabase; opens the sign-in page with Playwright and compares a screenshot with AU-01.
 
 ## F1 Sign in, sign out, sessions, role routing
-UC-01, SFR-002. Screens: GL-01, AU-01 to AU-07, GL-02, GL-03, GL-04, GL-12, GL-05. Depends on: D5, D8.
+UC-01, SFR-002. Screens: GL-01, AU-01 to AU-07, GL-02, GL-03, GL-04, GL-12, GL-05. The rejection and suspension reason is `Radiologist.statusReason` (SRDS V2); check D19 for the suspension date.
 - [ ] Sign in with email and password; field errors (AU-02) and one combined wrong-credentials message (AU-03).
 - [ ] `PENDING`, `REJECTED` (with reason) and `SUSPENDED` (with date) accounts are refused with AU-04, AU-05, AU-06.
 - [ ] Radiologist lands on RD-01; Head Radiologist lands on AD-01, with the Administration section in the sidebar.
 - [ ] Signed-out users who open a protected URL go to sign-in, then back to that URL.
 - [ ] A Radiologist opening an admin URL sees GL-05 and the API returns 403.
-- [ ] Sign out asks first (GL-03) and clears the session. Idle timeout warns (GL-12) and then signs out (GL-04).
+- [ ] Sign out asks first (GL-03) and clears the session. After 28 idle minutes GL-12 warns the user, and after 30 they are signed out (GL-04).
 - [ ] A suspended user's current session stops working.
-- [ ] Each sign-in is written to the activity log (`recordActivity()`, D5).
+- [ ] Sign-in and sign-out are not written to the activity log or `DiagnosisHistory`.
 
-**Automated:** API tests for each account status, wrong password, token refresh and expiry, 401/403 on protected routes; unit tests for guards; E2E sign in as each role.
-**Manual:** 1. Sign in as the seeded Head Radiologist: the admin dashboard opens. 2. Sign out and confirm. 3. Sign in with a wrong password: one neutral error. 4. Sign in as a pending, a rejected and a suspended user: the matching message each time. 5. As a Radiologist, type an admin URL: Access denied.
+**Claude Code verifies:**
+- **API:** each account status, wrong password, token refresh and expiry, and 401/403 on protected routes; signing in and out writes nothing to `diagnosis_history` or the activity log.
+- **Playwright:** signs in as each role and lands on the right dashboard; signs out; enters a wrong password (one neutral error); tries pending, rejected and suspended accounts (the matching message each time); opens a protected URL while signed out, then returns to it after sign-in; opens an admin URL as a Radiologist (Access denied); checks the idle warning and timeout; compares every screen and state with its PNG.
 
 ## F2 Registration
-UC-02, SFR-001. Screens: AU-08 to AU-11. Depends on: D11.
-- [ ] Register with full name, work email, password, confirm password; no licence field.
+UC-02, SFR-001. Screens: AU-08 to AU-11, plus the licence number field.
+- [ ] Register with full name, work email, licence number, password, confirm password.
 - [ ] Password card ticks each rule; strength meter; mismatch and missing-field errors (AU-09).
 - [ ] An existing email shows AU-10 with links to sign in and forgot password.
 - [ ] Success shows AU-11; the account is `PENDING` and appears in the Head's registrations.
 
-**Automated:** API tests for valid, duplicate email, weak password; unit test for password rules; E2E register then see AU-11.
-**Manual:** register a new radiologist; try to sign in (AU-04); try the same email again (AU-10).
+**Claude Code verifies:**
+- **API:** valid registration, missing fields, duplicate email, and each password rule.
+- **Playwright:** registers a radiologist (AU-11), tries to sign in (AU-04), and tries the same email again (AU-10); checks the password card and errors; compares each screen with its PNG, allowing for the approved licence number field.
 
 ## F3 Password recovery and change password
 SFR-003. Screens: AU-12 to AU-17, AC-01 (password card), AC-03, AC-05. Depends on: D3.
+- [ ] Users reset their own password by email, without Head Radiologist approval.
 - [ ] Forgot password always shows the neutral AU-13 message.
 - [ ] Reset link is single-use and expires; expired or used links show AU-16; success shows AU-17.
 - [ ] Change password in My profile checks the current password and the rules.
 
-**Automated:** API tests for unknown email (same response), token expiry and reuse, change-password errors; email sender faked in tests.
-**Manual:** request a reset, open the link, set a new password, sign in with it; open the same link again (AU-16).
+**Claude Code verifies:**
+- **API:** unknown email (same response), expired and reused links, and change-password errors. A temporary stand-in outside the repository replaces the email sender.
+- **Playwright:** requests a reset, opens the link, sets a new password and signs in with it; opens the same link again (AU-16); changes the password in My profile; compares each screen with its PNG.
 
 ## F4 Registrations (Head Radiologist)
 UC-04, SFR-017. Screens: AD-03, AD-04, AD-05, AD-06, AD-07, AD-08.
 - [ ] Pending, Approved and Rejected tabs.
-- [ ] Approve (AD-06): account becomes `APPROVED` with default permissions; email sent (D3).
+- [ ] Approve (AD-06): account becomes `APPROVED` with the default permissions, including the Assistant; email sent (D3).
 - [ ] Reject (AD-07) needs a reason; the reason appears on the applicant's AU-05.
-- [ ] Decisions are logged and the dashboard counts update.
+- [ ] The dashboard counts update after each decision (account decisions are not on the activity log list; see D20).
 
-**Automated:** API approve/reject, reason required, Radiologist gets 403; E2E register then approve then sign in.
-**Manual:** register a user, approve them as Head, sign in as them; register another, reject with a reason, check the sign-in message shows it.
+**Claude Code verifies:**
+- **API:** approve and reject, reason required, and a Radiologist gets 403.
+- **Playwright:** registers a user, approves them as Head and signs in as them; registers another, rejects them with a reason and checks that sign-in shows it; checks the dashboard counts; compares each screen with its PNG.
 
 ## F5 Radiologists, suspend, reactivate
 UC-04, SFR-018. Screens: AD-09, AD-10, AD-11, AD-12, AD-13, AD-16, AD-28, AD-29.
@@ -135,26 +148,35 @@ UC-04, SFR-018. Screens: AD-09, AD-10, AD-11, AD-12, AD-13, AD-16, AD-28, AD-29.
 - [ ] Reactivate restores access with the previous permissions.
 - [ ] A failed update shows AD-16 and keeps the previous status.
 
-**Automated:** API suspend/reactivate, suspended token rejected, filters; E2E suspend then the user cannot sign in.
-**Manual:** suspend a radiologist while they are signed in elsewhere; their next action sends them to sign-in; reactivate; they can sign in again.
+**Claude Code verifies:**
+- **API:** suspend and reactivate, reason required, a suspended user's token is rejected, search and filters, and a Radiologist gets 403.
+- **Playwright:** suspends a radiologist who is signed in in another browser session (their next action sends them to sign-in, and they cannot sign in again); reactivates them (they can sign in, with the same permissions); forces a failed update (AD-16); compares each screen with its PNG.
 
 ## F6 Permissions
 UC-04, SFR-018, AccessControl. Screens: AD-14, AD-15.
 - [ ] AD-14 shows the permissions grouped as designed (Patients, Clinical records, Chest X-rays, Assistant).
+- [ ] The Assistant is on by default, and the Head can turn it off for one radiologist.
 - [ ] Saving changes them for that radiologist from their next request; the UI hides actions they lose.
 - [ ] The backend refuses any action whose permission is off (403).
 
-**Automated:** API test per permission (on = allowed, off = 403); unit test for permission resolution (role default + user override).
-**Manual:** turn off "Upload chest X-rays" for a radiologist; as them, the upload button is gone and a direct API call fails.
+For features not built yet, check that permission when its feature is built.
+
+**Claude Code verifies:**
+- **API:** each available permission (on = allowed, off = 403), and a Radiologist cannot change permissions (403).
+- **Playwright:** checks that the Assistant permission is on by default; turns permissions off for one radiologist and checks that the matching actions disappear for them but not for others; compares each screen with its PNG. When F12 is built, this includes "Upload chest X-rays": the button is gone and a direct API call gets 403.
 
 ## F7 Activity log
-SFR-019, SFR-022. Screens: AD-23, AD-24. Depends on: D5.
-- [ ] Logged actions: signed in, viewed patient, added patient, added clinical record, uploaded chest X-ray, sent change request, plus all Head decisions.
+SFR-019, SFR-022. Screens: AD-23, AD-24. Stored in `activity_log` (D5, `ActivityLog` in SRDS V2).
+- [ ] Logged actions, and nothing else: added patient, viewed patient, added clinical record, uploaded chest X-ray, viewed chest X-ray, sent change request (patient or X-ray), and the Head Radiologist's decisions on those requests.
+- [ ] Sign-in, sign-out, registration and account changes are not logged, and "Signed in" is left out of AD-11 and AD-23. The log is not stored in `DiagnosisHistory`.
 - [ ] Read-only table, filters by radiologist, action and date, paging, Export CSV.
 - [ ] Empty and no-results states.
 
-**Automated:** each action writes one log row; filters and paging; CSV export; Radiologist gets 403.
-**Manual:** as a radiologist, add a patient and upload an X-ray; as Head, filter the log by that radiologist and see both rows.
+Check each logged action when its feature is built (F9 to F13).
+
+**Claude Code verifies:**
+- **API:** each available logged action appears once; sign-in, sign-out and account changes never appear; filters, paging and CSV export work; a Radiologist gets 403.
+- **Playwright:** performs the available logged actions as a radiologist, then filters the log by that radiologist as Head and finds them; approves and rejects change requests as Head and finds both decisions (once F10 is built); checks the empty and no-results states; compares each screen with its PNG, leaving out any sign-in or account entries shown in the design.
 
 ## F8 Dashboards
 SFR-020, ClinicianDashboard, AdminDashboard. Screens: RD-01, RD-02, AD-01, AD-02.
@@ -162,8 +184,11 @@ SFR-020, ClinicianDashboard, AdminDashboard. Screens: RD-01, RD-02, AD-01, AD-02
 - [ ] AD-01: pending registrations, pending change requests, active radiologists (with suspended count), added this week; waiting-for-decision queue; recent additions by radiologists; radiologist list. AD-02 when nothing is pending.
 - [ ] Numbers come from the API and match the database.
 
-**Automated:** API counts for each role with seeded data; component tests for empty states.
-**Manual:** compare the dashboard numbers with the patients and X-rays you added.
+Check each count again when the feature that supplies it is built.
+
+**Claude Code verifies:**
+- **API:** the available counts for each role match the database; signed-out users get 401; a Radiologist never receives the Head's data.
+- **Playwright:** checks that the dashboard numbers match the API; checks the empty states (RD-02, AD-02); compares each screen with its PNG.
 
 ## F9 Patients: add, list, search, view
 UC-05, SFR-004. Screens: PT-01 to PT-09, PT-15, PT-16, PT-17 to PT-19 (Head edit/delete).
@@ -172,31 +197,36 @@ UC-05, SFR-004. Screens: PT-01 to PT-09, PT-15, PT-16, PT-17 to PT-19 (Head edit
 - [ ] List with search by name or patient ID, sort and paging; Radiologists see only their own; Head sees all with "Added by".
 - [ ] Patient detail with Overview, Clinical records, Chest X-rays and History tabs.
 - [ ] Opening another radiologist's patient shows Access denied (API 403); an unknown ID shows PT-09.
-- [ ] The Head Radiologist can edit and delete directly (PT-17 to PT-19), logged.
+- [ ] The Head Radiologist can edit and delete directly (PT-17 to PT-19). Deletion is a hard delete, which also deletes the patient's clinical records, chest X-rays and diagnoses. These direct edits and deletions are not logged. PT-18 says deletions are logged; that wording is in D19.
 
-**Automated:** API visibility tests (A cannot see B's patient, Head sees both), validation, duplicate detection, search; E2E add patient then find it.
-**Manual:** as Radiologist A add a patient; as Radiologist B search for it (not found); as Head find it with A's name in "Added by".
+**Claude Code verifies:**
+- **API:** Radiologist A cannot open Radiologist B's patient (403), and the Head can open both; signed-out users get 401; a Radiologist cannot edit or delete directly (403); validation, duplicate detection, search, sort and paging work; a hard delete also removes everything listed above.
+- **Playwright:** adds a patient as Radiologist A, searches as Radiologist B (not found), and finds it as Head with A's name in "Added by"; checks the duplicate warning, including "Save anyway"; checks the patient tabs; edits and deletes a patient as Head; compares each screen and state with its PNG.
 
 ## F10 Patient and X-ray change requests
-UC-05 (team approval rule). Screens: PT-10 to PT-14, XR-16, AD-17 to AD-22. Depends on: D6.
+UC-05 (team approval rule). Screens: PT-10 to PT-14, XR-16, AD-17 to AD-22. Patient requests are stored in `change_request` (SRDS V2, sequence 5.4.5). X-ray requests and the reviewer: D19.
 - [ ] Radiologist "Request update" (PT-10) sends the changed fields; "Request deletion" (PT-11) and X-ray deletion (XR-16) need a reason.
 - [ ] While pending, the patient page shows PT-13 and update/delete are disabled.
 - [ ] Head sees requests in AD-17; detail (AD-19) shows old and new values or what will be removed.
-- [ ] Approve applies the change (or deletes per D6); reject needs a reason, shown on PT-14.
+- [ ] Approve applies the change (or hard-deletes the record); reject needs a reason, shown on PT-14.
 - [ ] Radiologists cannot change a patient directly through the API (403).
 
-**Automated:** full request/approve/reject cycle for update, patient delete and X-ray delete; second request while pending refused; direct PATCH by Radiologist refused.
-**Manual:** as a radiologist request an age change; as Head approve it; check the new age. Repeat with a deletion and reject it with a reason; the radiologist sees the reason.
+Check the X-ray deletion flow when F12 and F13 are built.
+
+**Claude Code verifies:**
+- **API:** requesting, approving and rejecting a patient update, patient deletion and X-ray deletion; a second request while one is pending is refused; a Radiologist cannot update or delete directly (403), request changes to another radiologist's patient (403), or approve or reject requests (403).
+- **Playwright:** requests an age change as a radiologist, approves it as Head and checks the new age; requests a deletion, rejects it with a reason and checks that the radiologist sees it; approves a deletion and checks that the record is gone; compares each screen and state with its PNG.
 
 ## F11 Clinical records
-UC-06, SFR-005. Screens: CL-01 to CL-06. Depends on: D9, D10.
+UC-06, SFR-005. Screens: CL-01 to CL-06. Depends on: D9, D10, D21.
 - [ ] Add a record with symptoms, vital signs with units, smoking status, labs, medical history, as CL-03.
 - [ ] Out-of-range or wrongly formatted values show CL-04 with the allowed range.
 - [ ] Records list by date (CL-01), detail panel (CL-06), toast on save (CL-05).
-- [ ] No edit or delete after saving.
+- [ ] Saved records can be edited, with the same validation as adding one (screen and permission: D21). The CL-01 "cannot be edited" text is left out. There is no separate delete option.
 
-**Automated:** API validation of each field, ownership, no update/delete routes; component test for the form.
-**Manual:** add a record with a temperature of 60 °C (error), fix it, save, open the detail.
+**Claude Code verifies:**
+- **API:** validation of each field when adding and editing; saved edits appear when the record is read again; for adding, viewing and editing, another radiologist gets 403 and signed-out users get 401; there is no delete route.
+- **Playwright:** enters a temperature of 60 °C (error), fixes it, saves, opens the record, edits it and checks the new value; checks the list, empty state and toast; compares each screen and state with its PNG.
 
 ## F12 Chest X-ray upload and validation
 UC-07, SFR-006. Screens: XR-03 to XR-11. Depends on: D2.
@@ -206,8 +236,9 @@ UC-07, SFR-006. Screens: XR-03 to XR-11. Depends on: D2.
 - [ ] Backend checks: the user owns the patient and has the permission; extension and real file type (magic bytes) agree; size; decodes fully; minimum resolution; any further checks agreed in D2.
 - [ ] Valid files are stored with a random name outside the web root, `processing_status = VALIDATED`, toast XR-11, logged.
 
-**Automated:** one unit test per rule with fixture files; API upload success and each rejection; storage path not guessable; E2E upload a good file.
-**Manual:** upload each sample from `backend/tests/fixtures/xrays/`: only the valid ones are accepted, each rejection names the problem.
+**Claude Code verifies** (with X-ray images generated in a temporary folder outside the repository, deleted afterwards and never committed):
+- **API:** a valid upload and every rejection rule, with the problem named each time; a failed upload keeps nothing; storage paths cannot be guessed; uploads to another radiologist's patient or with the permission off get 403, and signed-out users get 401.
+- **Playwright:** uploads a valid image and one for each rejection; checks progress, Cancel and the validation steps; compares each screen and state with its PNG.
 
 ## F13 Chest X-ray list and viewer
 UC-07, SFR-008. Screens: XR-01, XR-02, XR-12, XR-13.
@@ -215,16 +246,18 @@ UC-07, SFR-008. Screens: XR-01, XR-02, XR-12, XR-13.
 - [ ] Viewer on the dark background with zoom in, zoom out, fit and full screen; details and validation checks panel.
 - [ ] Image is served only to the owner or Head; load failure shows XR-13 with Retry.
 
-**Automated:** API image access (owner, other radiologist 403, Head); component test for zoom controls.
-**Manual:** open an X-ray, zoom and fit; copy the image URL into another radiologist's session: refused.
+**Claude Code verifies** (with generated images, as in F12):
+- **API:** the owner and Head can open the image, another radiologist gets 403, and signed-out users get 401.
+- **Playwright:** opens an X-ray and checks zoom in, zoom out, fit and full screen; opens the image URL in another radiologist's session (refused); forces a load failure and retries (XR-13); checks the empty state; compares each screen and state with its PNG, except for the placeholder image.
 
 ## F14 My profile
 SFR-003. Screens: AC-01 to AC-05.
-- [ ] Shows name, email, role, member since, last sign-in, status. Phone editable; name not editable by the user.
+- [ ] Shows name, email, role, member since, last sign-in (D19) and status. Email cannot be changed. Name and phone: D16.
 - [ ] Change password card as in F3.
 
-**Automated:** API update phone, cannot change name/email/role through `PATCH /users/me`.
-**Manual:** change your phone number and password; sign in again with the new password.
+**Claude Code verifies:**
+- **API:** email and role cannot be changed through `PATCH /users/me`; name and phone follow D16; signed-out users get 401.
+- **Playwright:** changes the password and signs in with the new one; checks name and phone as decided in D16; compares each screen and state with its PNG.
 
 ## F15 Assistant (chatbot)
 Team decision. Screens: CH-01 to CH-07. Depends on: D1.
@@ -234,8 +267,9 @@ Team decision. Screens: CH-01 to CH-07. Depends on: D1.
 - [ ] Diagnosis or off-topic questions get a polite refusal (CH-05); provider errors show CH-06; over 500 characters shows CH-07.
 - [ ] Key only on the server; per-user rate limit; nothing stored after sign-out.
 
-**Automated:** API with a fake LLM adapter (normal reply, provider error, too long, rate limit); prompt contains the role and no patient fields; component test for the chat states.
-**Manual:** ask "How do I upload a chest X-ray?" (useful steps), "Does this X-ray show pneumonia?" (refusal); sign out and in (conversation is gone).
+**Claude Code verifies** (a temporary stand-in outside the repository replaces the LLM; the report says that real replies were not checked):
+- **API:** normal reply, provider error, message too long and rate limit; the prompt contains the role and no patient data; signed-out users get 401, and users with the Assistant turned off get 403.
+- **Playwright:** asks "How do I upload a chest X-ray?" and "Does this X-ray show pneumonia?", and checks how the reply and the refusal are shown; checks that the conversation is gone after signing out and in; compares each chat state with its PNG.
 
 ## F16 Global states and error pages
 NFR 4.1, 4.2. Screens: GL-01, GL-06 to GL-11, GL-13.
@@ -244,16 +278,15 @@ NFR 4.1, 4.2. Screens: GL-01, GL-06 to GL-11, GL-13.
 - [ ] 404, Access denied and Server error pages as designed (large teal icon on white).
 - [ ] Phone layouts follow the phone boards (m-sign-in, m-dashboard, m-patients).
 
-**Automated:** component tests for each state; E2E for 404 and unsaved changes.
-**Manual:** open a wrong URL; edit a form and navigate away; turn the network off in DevTools.
+**Claude Code verifies** with Playwright: opens a wrong URL; edits a form and navigates away; turns the network off and on; forces slow loading, a failed save and a server error; checks the phone layouts at phone size; compares each screen and state with its PNG. It also checks that the matching API errors return the right status and message.
 
 ## F17 Hardening, demo data, deployment dry run
 NFR 4.2, 4.3.
 - [ ] HTTPS in the deployed setup; secure headers; CORS limited to the frontend origin.
-- [ ] Demo seed: one Head, three radiologists (one pending, one suspended), patients, records, X-rays, requests.
-- [ ] Full test suite green; lint clean; no file over about 250 lines.
+- [ ] Demo seed: one Head, three radiologists (one pending, one suspended), patients, records, X-rays, requests. X-ray images are uploaded through the app and never committed.
+- [ ] Claude Code has verified every feature again, from F0 to F16; no file over about 250 lines.
+- [ ] The repository has no test files, fixtures, test scripts, test dependencies, test runner setup, screenshots or test images.
 - [ ] A written demo script that walks UC-01, UC-02, UC-04, UC-05, UC-06 and UC-07 for the evaluation.
 - [ ] Deployment target agreed with the user (ask) and a dry run done.
 
-**Automated:** full suite.
-**Manual:** run the demo script start to finish on the deployed build.
+**Claude Code verifies:** repeats the checks for F0 to F16, including access-denied cases and comparing every screen with its PNG; runs the demo script from start to finish on the deployed build with Playwright; checks HTTPS, secure headers and CORS; confirms that nothing related to testing is in the repository.

@@ -1251,338 +1251,353 @@ reports.
 
 
                                                                      Figure 5.2: Deployment Diagram of the System
-Software Requirements Specification & Design Description for MCDSS                                                                                                                                                                                                                                                                                                                                                    Page 31
+Software Requirements Specification & Design Description for MCDSS                                                                                                                                                                                                                                                                      Page 31
 
 5.2 Logical Viewpoint
 
 The logical viewpoint offers a structural look of the system. The Class diagram is used here to
 showcase the classes and their interaction with each other representing the structure of the system.
 
+                                                                                                                                                                            Class Diagram
+                                                                                  isAllowed: Boolean
 
-                                                                                                                                                                             «abstract»                                                                                                                                                                                               HeadRadiologist
-   AccessControl                                                                                                                                                             AppUser                                                                          Radiologist
-   -permissionId: UUID                                                                                                                                                                                                                                        -licenseNumber: String
-                                                                                                                                          -userId: UUID
-   -resource: String                                                                                                                                                                                                                                          -approvedAt: DateTime
-                                                                                                                                          -fullName: String                                                                                                                                                                                                                           +viewRegistrations(): List
-   -action: String
-                                                                                                                                          -email: String                                                                                                                                                                                                                              +approveRegistration(userId: UUID): Boolean
-   #role: String                                                                             permissions
-                                                                                                                                          -passwordHash: String                                                                           is a                +register(): Boolean                                                                                                    +rejectRegistration(userId: UUID): Boolean
-                                                                                                                                          -accountStatus: String                                                                                              +createPatient(): Patient                                                                                               +manageRadiologist(userId: UUID): Boolean
-   +checkPermission(userId: UUID, action: String): Boolean                                                                                #role: String                                                                                                       +uploadXRay(): ChestXRay                                                                                                +updatePermissions(userId: UUID): Boolean
-   +assignPermission(role: String, action: String): Boolean                                                                                                                                                                                                   +enterClinicalData(): Boolean                                                       is a                                +monitorActivities(): List
-   +revokePermission(role: String, action: String): Boolean                                                                                                                                                                                                   +requestAnalysis(): AnalysisResult
-                                                                                                                                          +login(email: String, password: String): Boolean                                                                    +reviewReport(): void
-                                                                                                                                          +logout(): void
-                                                                                                                                          +viewProfile(): Map
-                                                                                                                                          +updateProfile(): Boolean
-                                                                                                                                          +recoverAccount(): Boolean
+    AccessControl                                                                                                                          «abstract»                                                    Radiologist                                                                 HeadRadiologist
+                                                                                                                                           AppUser
+    -permissionId: UUID                                                                 permissions                                                                                                     -licenseNumber: String                            is a
+                                                                                                               -userId: UUID                                                                is a
+    -resource: String                                                                                                                                                                                   -approvedAt: DateTime
+    -action: String                                                                                            -fullName: String                                                                        -statusReason: String                                                       +viewRegistrations(): List
+    #role: String                                                                                              -email: String                                                                                                                                                       +approveRegistration(userId: UUID): Boolean
+                                                                                                               -phone: String                                                                           +register(): Boolean                                                        +rejectRegistration(userId: UUID): Boolean
+    +checkPermission(userId: UUID, action: String): Boolean                                                    -passwordHash: String                                                                    +createPatient(): Patient                                                   +manageRadiologist(userId: UUID): Boolean
+    +assignPermission(role: String, action: String): Boolean                                                   -accountStatus: String                                                                   +uploadXRay(): ChestXRay                                                    +updatePermissions(userId: UUID): Boolean
+    +revokePermission(role: String, action: String): Boolean                                                   #role: String                                                                            +enterClinicalData(): Boolean                                               +monitorActivities(): List
+                                                                                                                                                                                                        +requestAnalysis(): AnalysisResult
+                                                                                                               +login(email: String, password: String): Boolean                                         +reviewReport(): void
+                                                                                                               +logout(): void
+                                                                                                               +viewProfile(): Map
+                                                                                                               +updateProfile(): Boolean
+                                                                                                               +recoverAccount(): Boolean
 
-
-
-                                                                                                                                                                                                                                                                                                                                                                                                                      accesses
-                                                                                                                                                                                                                                                                                                        accesses
+                                                                                                                                                                                                                                                                 accesses                                              accesses
+                                                                                                                                                                                                                          submits
 
 
+                                                                                                                                                                       manages
+                                                                      performs
 
 
-                                                                                             Patient
 
-                                                                                             -patientId: UUID                                                                                                                                                                                                                                                                                         AdminDashboard
-                                                                                             -patientName: String                                                                                                                                                                                       ClinicianDashboard
-                                                                                             -age: int                                                                                                                                manages                                                                                                                                                         -dashboardId: UUID
-                                                                                                                                                                                                                                                                                                        -dashboardId: UUID
-                                                                                             -gender: String                                                                                                                                                                                                                                                                                          -pendingRegistrations: int
-                                                                                                                                                                                                                                                                                                        -lastAccessed: DateTime
-                                                                                             -createdAt: DateTime
-                                                                                                                                                                                                                                                                                                                                                                                                      +viewPendingRequests(): List
-                                                                                                                                                                                                                                                                                                        +viewPatients(): List                                                                         +viewRadiologists(): List
-                                                                                             +createProfile(): Boolean                                                                                                                                                                                  +viewRecentAnalyses(): List                                                                   +viewAllReports(): List
-                                                                                             +updateProfile(): Boolean                                                                                                                                                                                  +viewReports(): List                                                                          +viewCompletedAnalyses(): List
-                                                                                             +viewPatient(): Map                                                                                                                                                                                        +openPatientHistory(): List                                                                   +viewDepartmentActivity(): List
-                                                                                             +searchPatient(query: String): List
-                                                                                             +getClinicalRecords(): List
+    ActivityLog                                                                                Patient                                                                                                               ChangeRequest                  ClinicianDashboard                                     AdminDashboard
 
-                                                                                                                                                                                                                                                                                                                                                 has
-
-
-                                                                                       has
-                                                                                                                                                                                                                                                                                                                                                                                                                         monitors
-                                                                                                                                                                                                                                                                                            maintains
-
-                                                               ChestXRay                                                                           ClinicalRecord
-
-                                                               -xrayId: UUID                                                         Contains      -recordId: UUID                                                                                                                                                                                                                                    DiagnosisHistory
-                                                               -imagePath: String                                                                  -symptoms: String
-                                                               -imageFormat: String                                                                -medicalHistory: String                                                                                                                                                                                                                            -historyId: UUID
-                                                               -uploadedAt: DateTime                                                               -smokingStatus: String                                                                                                                                                                                                                             -examinationDate: DateTime
-                                                               -processingStatus: String                                                           -vitalSigns: String                                                                                                                                                                                                                                -diagnosisSummary: String
-                                                                                                                                                   -labResults: String                                                                                                                                                                                                                                -activityType: String
-                                                                                                                                                   -recordedAt: DateTime                                                                                                                                                                                                                              -activityTimestamp: DateTime
-                              image features                   +uploadImage(): Boolean                                                                                                                                                                          used in
-                                                               +validateImage(): Boolean
-                                                               +preprocessImage(): Image                                                                                                                                                                                                                                                                                                              +addDiagnosisRecord(): Boolean
-                                                                                                                                                   +addClinicalData(): Boolean
-                                                               +extractFeatures(): Vector                                                                                                                                                                                                                                                                                                             +viewPastExaminations(): List
-                                                                                                                                                   +updateClinicalData(): Boolean
-                                                               +viewXRay(): Image                                                                                                                                                                                                                                                                                                                     +getDiagnosisTimeline(): List
-                                                                                                                                                   +viewClinicalData(): Map
-                                                               +getPatientScans(): List                                                                                                                                                                                                                                                                                                               +retrievePreviousReports(): List
-                                                                                                                                                   +getClinicalFeatures(): Map
-                                                                                                                                                                                                                                                                                                                                                                                                      +recordActivity(): Boolean
-                                                                                                                                                                                                                                                                                                                                                                                                      +getActivityHistory(): List
+    -logId: UUID                                                                              -patientId: UUID                                                                                                       -requestId: UUID               -dashboardId: UUID                                     -dashboardId: UUID
+    -activityType: String                                                                     -patientName: String                                                           targets                                 -requestType: String           -lastAccessed: DateTime                                -pendingRegistrations: int
+    -activityTimestamp: DateTime                                                              -age: int                                                                                                              -details: String
+    -details: String                                                                          -gender: String                                                                                                        -reason: String                +viewPatients(): List                                  +viewPendingRequests(): List
+                                                                                              -createdAt: DateTime                                                                                                   -status: String                +viewRecentAnalyses(): List                            +viewRadiologists(): List
+                                                                concerns
+    +recordActivity(): Boolean                                                                                                                                                                                       -requestedAt: DateTime         +viewReports(): List                                   +viewAllReports(): List
+    +getActivityHistory(): List                                                               +createProfile(): Boolean                                                                                              -reviewNote: String            +openPatientHistory(): List                            +viewCompletedAnalyses(): List
+                                                                                              +updateProfile(): Boolean                                                                                                                                                                                    +viewDepartmentActivity(): List
+                                                                                              +viewPatient(): Map                                                                                                    +createRequest(): Boolean
+                                                                                              +searchPatient(query: String): List                                                                                    +updateStatus(): Boolean
+                                                                                              +getClinicalRecords(): List
 
 
 
 
-   MultimodalFusion                                                                                                                                                                                                                              AnalysisResult
+                                                                                                                                                                                                                                                                                                                       monitors
 
-   -fusionMethod: String                                                                                                                  analyzed in                                                                                            -analysisId: UUID
-   -modelVersion: String                                                                                                                                                                                                                         -analyzedAt: DateTime
-   #confidenceThreshold: Float                                                                                                                                                                                                                   -modelVersion: String
-                                                                                                                                                produces                                                                                         -analysisStatus: String
-                                                                                                                                                                                                                                                 -predictionScores: Map
-   +extractClinicalFeatures(): Vector
-                                                                                                                                                                                                                                                                                                                                                             tracks
-   +combineFeatures(image: Vector, clinical: Vector): Vector
-   +runPrediction(): Map                                                                                                                  clinical features                                                                                      +startAnalysis(): Boolean
-   +evaluateModel(): Map                                                                                                                                                                                                                         +getPredictions(): Map
-                                                                                                                                                                                                                                                 +getConfidenceScores(): Map                                                               documents
-                                                                                                                                                                                                                                                 +saveResult(): Boolean
-                                                                                                                                                                                                                                                 +viewPreviousResults(): List
+                                                                                                                  Contains
+                                                                has
 
-
-
-                                                                                                                                                                                          contains
-                                                                                                                                                                                                                                                                                                                                                                                                                                         references
-
-                                                                                                                                                                                                                               supports
+                                                                                                                                                                                                                           maintains
 
 
 
 
-                                                                                                                                                                                                                                                                  explains                                                                               ClinicalReport
+    ChestXRay                                                                                  ClinicalRecord                                                                                                                                                                        DiagnosisHistory
 
-   KnowledgeBase                                                                                                 DiseasePrediction                                                          ClinicalRationale                                                                                                                                            -reportId: UUID
-                                                                                                                                                                                                                                                                                VisualExplanation
-                                                                                                                                                                                                                                                                                                                                                         -reportContent: String
-   -knowledgeId: UUID                                                                                            -predictionId: UUID                                                        -rationaleId: UUID                                                                                                                                           -reviewStatus: String
-   -sourceTitle: String                                                                                          -diseaseName: String                                                       -explanationText: String                                                            -explanationId: UUID                                  includes
-                                                                                                                                                                                                                                                                                                                                                         -generatedAt: DateTime
-   -sourceReference: String                                                                                      -confidenceScore: Float                                                    -sourceReferences: List                                                             -heatmapPath: String
-                                                                                                                                                                                                                                                                                                                                                         -reviewedAt: DateTime
-   -documentContent: String                                                                                      -predictedPositive: Boolean                                                -recommendations: List                                                              -explanationMethod: String
-   -updatedAt: DateTime
-                                                                                                                                                                                                                                                                                +generateHeatmap(): Image                                                +generateReport(): Boolean
-                                                                                                                 +getDiseaseName(): String                                                  +retrieveEvidence(query: String): List                                              +highlightRegions(): Image                                               +addReport(): Boolean
-   +addDocument(): Boolean                                                                                       +getConfidence(): Float                                                    +generateRationale(): String                                                        +viewHeatmap(): Image                                                    +viewReport(): Map
-   +updateDocument(): Boolean                                                                                    +getPredictionStatus(): Boolean                                            +getRecommendations(): List                                                         +saveHeatmap(): Boolean                                                  +editReport(): Boolean
-   +retrieveRelevantContent(query: String): List                                                                                                                                            +getReferences(): List                                                                                                                                       +saveReport(): Boolean
-                                                                                                                                                                                                                                                                                                                                                         +exportPDF(): File
+    -xrayId: UUID                                                                             -recordId: UUID                                                                                                                                                                       -historyId: UUID
+    -imagePath: String                                                                        -symptoms: String                                                                                                                                                                     -examinationDate: DateTime
+    -imageFormat: String                                                                      -medicalHistory: String                                                                                                                                                               -diagnosisSummary: String
+    -uploadedAt: DateTime                                                                     -smokingStatus: String
+    -processingStatus: String                                                                 -vitalSigns: String                                                                                                                                                                   +addDiagnosisRecord(): Boolean
+                                                                                              -labResults: String                                                                                                                                                                   +viewPastExaminations(): List
+    +uploadImage(): Boolean                                                                                                                                                                                                                                          has            +getDiagnosisTimeline(): List
+                                                                                              -recordedAt: DateTime
+    +validateImage(): Boolean                                                                                                                                                                                                                                                       +retrievePreviousReports(): List
+    +preprocessImage(): Image                                                                 +addClinicalData(): Boolean
+    +extractFeatures(): Vector                                                                +viewClinicalData(): Map
+    +viewXRay(): Image                                                                        +getClinicalFeatures(): Map
+    +getPatientScans(): List
 
 
 
 
-                                                                                                           retrieves from
-                                                                                                                                                                                                                                                                                                             includes
+                                                                                                                                                                                                                                                                                                   references
+
+   image features                                                                                                                                 used in
+                                                                                                                                                                                                                                           tracks
+                                                                                  analyzed in
 
 
 
 
-                                                                                                                        Figure 5.3: Class Diagram of the System
-Software Requirements Specification & Design Description for MCDSS                                                                                                                                                                               Page 32
+    MultimodalFusion                                                                                                                          AnalysisResult                                                                                                                  ClinicalReport
+
+    -fusionMethod: String                                                                                                                    -analysisId: UUID                                                                                                                -reportId: UUID
+    -modelVersion: String                                                                                   produces                         -analyzedAt: DateTime                                                                     documents                              -reportContent: String
+    #confidenceThreshold: Float                                                                                                              -modelVersion: String                                                                                                            -reviewStatus: String
+                                                                                                                                             -analysisStatus: String                                                                                                          -generatedAt: DateTime
+    +extractClinicalFeatures(): Vector                                                  clinical features
+                                                                                                                                             -predictionScores: Map                                                                                                           -reviewedAt: DateTime
+    +combineFeatures(image: Vector, clinical: Vector): Vector
+    +runPrediction(): Map                                                                                                                    +startAnalysis(): Boolean                                                                                                        +generateReport(): Boolean
+    +evaluateModel(): Map                                                                                                                    +getPredictions(): Map                                                                                                           +addReport(): Boolean
+                                                                                                                                             +getConfidenceScores(): Map                                                                                                      +viewReport(): Map
+                                                                                                                                             +saveResult(): Boolean                                                                                                           +editReport(): Boolean
+                                                                                                                                             +viewPreviousResults(): List                                                                                                     +saveReport(): Boolean
+                                                                                                                                                                                                                                                                              +exportPDF(): File
+
+
+
+
+                                                                                                                                                                                                                                                                                        includes
+
+                                                                                                                                                                                 contains
+                                                                                                                                       supports                                                                                     explains
+
+
+
+
+    KnowledgeBase                                                                              ClinicalRationale                                                                   DiseasePrediction                                                               VisualExplanation
+
+    -knowledgeId: UUID                                                                        -rationaleId: UUID                                                                   -predictionId: UUID                                                             -explanationId: UUID
+    -sourceTitle: String                                               retrieves from         -explanationText: String                                                             -diseaseName: String                                                            -heatmapPath: String
+    -sourceReference: String                                                                  -sourceReferences: List                                                              -confidenceScore: Float                                                         -explanationMethod: String
+    -documentContent: String                                                                  -recommendations: List                                                               -predictedPositive: Boolean
+    -updatedAt: DateTime                                                                                                                                                                                                                                           +generateHeatmap(): Image
+                                                                                              +retrieveEvidence(query: String): List                                               +getDiseaseName(): String                                                       +highlightRegions(): Image
+    +addDocument(): Boolean                                                                   +generateRationale(): String                                                         +getConfidence(): Float                                                         +viewHeatmap(): Image
+    +updateDocument(): Boolean                                                                +getRecommendations(): List                                                          +getPredictionStatus(): Boolean                                                 +saveHeatmap(): Boolean
+    +retrieveRelevantContent(query: String): List                                             +getReferences(): List
+
+
+
+
+                                                                                                                                                                                                                       includes
+
+
+
+
+                                                                                                                          Figure 5.3: Class Diagram of the System
+Software Requirements Specification & Design Description for MCDSS                                                                                                                                                                                                                                      Page 32
 
 5.3 Information Viewpoint
 
 Informational viewpoint of the system is represented using Entity Relation Diagram. Here the ERD
-showcases different entities of MCDSS, their main attributes and relations with each other.
+showcases different entities of MCDSS,Entity
+                                        their  main attributes
+                                             Relationship Diagram and relations with each other.
+                                                                                                                                                                                                                                                       RECORDS
 
 
-                               accountStatus
 
+         accountStatus                                                                                       isAllowed
 
-                        passwordHash
-                                                                                                                                                                                                                    permissionId
-
-                                 userId
-                                                  AppUser                                                                   PERMISSIONS                                               AccessControl                   role
-                                fullName
+           passwordHash
+                                                                                                                                                                                                                        permissionId
+                       userId
+                                                                                                                                                                                                                      role
+                      fullName       AppUser                                                              PERMISSIONS                                                                 AccessControl
                                                                                                                                                                                                                       resource
-                                 email
-                                                                                                                                                                                                                       action
-                                  role
+                        email
+                                                                                                                                                                                                                        action
+                      phone
+
+                      role
+
+
+
+                                       Is a
 
 
 
 
-                                                    Is a
-
-
-                                                                                                                                                                                                               dashboardId
-
-
-                                                                                                                                                                                                               lastAccessed
-                       licenseNumber
-                                                 Radiologist                                                                ACCESSES                                                  ClinicianDashboard
-                        approvedAt
-
-
-
-                                                                                                                                                                                                                    patientId
-
-
-                                                    Is a                                                                                                                                                             patientName
-
-                                                                                                                                                                                                                             age
-                                                                                                                            MANAGES                                                        Patient
-                                                                                                                                                                                                                        gender
-
-                                               HeadRadiologist                                                                                                                                                       createdAt
-
-
-                                                                     MAINTAINS
+                                                                                                                                                                                                                                                                                                                     logId
+        licenseNumber
+                                                                                                                                                                                                                             dashboardId                                                                             activityType
+             approvedAt             Radiologist                                                             ACCESSES                                                               ClinicianDashboard                                                                               ActivityLog
+                                                                                                                                                                                                                             lastAccessed                                                                            activityTimestamp
+         statusReason
+                                                                                                                                                                                                                                                                                                                     details
 
 
 
 
-                                                  ACCESSES
-                                                                                                                                                                                             HAS
-
-                                                                                                                    HAS
-
-                                                                                                                               CONTAINS
-              pendingRegistrations                                                                                                                                                                         xrayId
-                                               AdminDashboard
-                                                                                                                                                                                                             imagePath
-                  dashboardId
-                                                                                                                                                                                          ChestXRay
-                                                                                                                                                                                                             processingStatus
-
-                                                                                                                                                                                                             uploadedAt
-
-                                                                                                                                                                                                           imageFormat
-                                                  MONITORS
-                     activityType                                                                     recordId                                          ANALYZED IN
-                                                                                                                                                                                       IMAGE FEATURES
-
-           diagnosisSummary                                                                       labResults
-
-
-           activityTimestamp                                                                      symptoms                                                                                                      confidenceThreshold
-
-
-                examinationDate                                                                 medicalHistory                                                                                                          fusionMethod
-                                               DiagnosisHistory                                                           ClinicalRecord                          CLINICAL FEATURES    MultimodalFusion
-                                                                                                                                                                                                                             modelVersion
-                    historyId                                                                    recordedAt
-
-
-                                                                                                  vitalSigns
-
-
-                                                                                                smokingStatus
-                                 REFERENCES                                                                                                                                               PRODUCES
-                                                                     TRACKS
-                                                                                                                    USED IN
+                                                                                                                                                                                                     LOGGED FOR
+                                       Is a
+                                                                                                                           MANAGES
 
 
 
+                                                                                                                                                                                                                                    patientId
 
-                reviewStatus
+                                                                                                                                                                                                                               patientName
+                                                                                                SUBMITS
+                                 HeadRadiologist                                                                                                                                                      Patient                 age
 
+                                                                                                                                                                                                                               gender
+                                                                             requestId
+                                                                                                                                                                                                                                 createdAt
+                                                                            requestType
 
-                reportContent
-                                               ClinicalReport          DOCUMENTS                                 AnalysisResult                                                           CONTAINS
-                   reportId
-                                                                                                                                                                      analysisId
+                                                                                  details                                                                 CONCERNS
 
-                 generatedAt                                                                                                                                    analyzedAt
+                                     ACCESSES                                      reason                   ChangeRequest
+                                                                                   status
 
+                                                                            requestedAt
+                                                                                                                                                                                                                                                 HAS
+                                                                            reviewNote
+pendingRegistrations
+                                 AdminDashboard
+         dashboardId
 
-                reviewedAt                                                                                                                                predictionScores                                     predictionId
-
-                                                                                                                                               modelVersion
-                                                                                                                                                                                                                     diseaseName
-
-                                                                          EXPLAINS                                                     analysisStatus
-                                                                                                                                                                                                                             predictedPositive
-                     INCLUDES                        INCLUDES                                                                                                                         DiseasePrediction
-                                                                                                                                                                                                                    confidenceScore
-
-
-                                                                                                                   SUPPORTS
-
-
+                                                           MAINTAINS
 
 
-                                                                                                                                                                                                           documentContent
-                heatmapPath
-                                                                               rationaleId
-                                                                                                                                                                                                              sourceTitle
-             explanationMethod
-                                                 VisualExplanation        sourceReferences                     ClinicalRationale                         RETRIEVES FROM                KnowledgeBase       sourceReference
+                                                                                                                                                                                                                                                                                                   xrayId
 
-                explanationId
-                                                                                                                                                                                                             knowledgeId
-                                                                           recommendations
+                                                                                                                                                                 CONTAINS                                                                                                                       imagePath
 
-                                                                                                                                                                                                                updatedAt
-                                                                              explanationText
+                                     MONITORS                                                                                                                                                                                                                        ChestXRay                  processingStatus
+
+                                                                                                                                                                                                                                                                                                uploadedAt
+
+                                                                                                                                                                                                                                                                                                 imageFormat
+
+
+                                                     HAS
+ diagnosisSummary
+                                                                                                                                                                                                                                                                   IMAGE FEATURES
+    examinationDate              DiagnosisHistory
+                                                                                                           recordId
+          historyId
+                                                                                                          labResults
+
+                                                                                                            symptoms                                                                                                                                                                                  confidenceThreshold
+
+                                                                                                     medicalHistory                ClinicalRecord                                            CLINICAL FEATURES                                                    MultimodalFusion                   fusionMethod
+
+                                                                                                           recordedAt                                                                                                                                                                                 modelVersion
+                                                                       TRACKS
+                                                                                                          vitalSigns
+
+                                                                                                  smokingStatus                                                                                                       ANALYZED IN
+
+
+
+                                   REFERENCES
+
+
+
+                                                                                                                                            USED IN
+
+
+
+                                                                                                                                                                                                                                      PRODUCES
 
 
 
 
-                                                   Figure 5.4: Entity Relationship Diagram of the System
-Software Requirements Specification & Design Description for MCDSS                                                                    Page 33
+      reviewStatus
+                                                                                                                                                                                                                                                                                                            predictionId
+       reportContent
+                                                                                                                                                                                                                                                                                                         diseaseName
+              reportId            ClinicalReport                                    DOCUMENTS                                                             AnalysisResult                                                CONTAINS                                     DiseasePrediction
+                                                                                                                                                                                                                                                                                                            predictedPositive
+         generatedAt
+                                                                                                                                                                                                                                                                                                            confidenceScore
+        reviewedAt                                                                                                                                                                                                analyzedAt
+
+
+                                                                                                                                                                                analysisId
+                                                                                                                                                                                                                   predictionScores
+
+
+
+                                                                                                                                                                 modelVersion
+                                                                                                                                                                                                            analysisStatus
+
+
+
+
+              INCLUDES                                           INCLUDES
+                                                                                                                                                      SUPPORTS
+
+
+
+                                                                                                  EXPLAINS
+
+
+
+
+                                                                                                                                                                                                                                                                                       documentContent
+
+      heatmapPath                                                                                                                                                                                                                                                                      sourceTitle
+
+ explanationMethod               VisualExplanation                                                                                    ClinicalRationale                                         RETRIEVES FROM                                             KnowledgeBase             sourceReference
+
+     explanationId                                                                                                                                                                                                                                                                    knowledgeId
+
+                                                                                                                                                                                                                                                                                       updatedAt
+                                                                                            rationaleId                  sourceReferences             recommendations              explanationText
+
+
+
+
+                                                            Figure 5.4: Entity Relationship Diagram of the System
+Software Requirements Specification & Design Description for MCDSS                                                          Page 33
 
 5.4 Interaction Viewpoint
 
-5.4.1      Sequence Diagram for User Authentication
+5.4.1   Sequence Diagram for User Authentication
 
    Login
 
 
 
 
-                                                                     AppUser                                 AccessControl   DiagnosisHistory
-
-
+                                                                     AppUser                                AccessControl
            Radiologist / Head Radiologist
 
 
 
-                              login(email, password)
+                           login(email, password)
 
-                   alt       [valid credentials and account approved]
+                   alt   [valid credentials and account approved]
 
 
+                                                                          checkPermission(userId, action)
 
-                                                                           checkPermission(userId, action)
+                                                                          access granted
 
-                                                                           access granted
-
-                                                                           recordActivity()
-
-                                                                           activity recorded
-
-                              role-based dashboard
-
+                           role-based dashboard
 
                    [invalid credentials or account pending / rejected]
 
+                           login failed
 
+                           recoverAccount()
 
-                              login failed
-
-                              recoverAccount()
-
-                              recovery link sent
+                           recovery link sent
 
 
 
 
-                                                                     AppUser                                 AccessControl   DiagnosisHistory
+                                                                     AppUser                                AccessControl
 
 
            Radiologist / Head Radiologist
@@ -1590,35 +1605,211 @@ showcases different entities of MCDSS, their main attributes and relations with 
 
 
 
-                                               Figure 5.4.1: Sequence Diagram for Login
-Software Requirements Specification & Design Description for MCDSS      Page 34
+                                  Figure 5.4.1: Sequence Diagram for Login
+Software Requirements Specification & Design Description for MCDSS            Page 34
 5.4.2   Sequence Diagram for Register
+
+
+                   Register
+
+
+
+
+                                                                Radiologist
+                             Radiologist
+
+
+
+                                     register()
+
+                            alt    [valid data and email not registered]
+
+
+                                     pending approval
+
+                            [invalid data or email exists]
+
+                                     registration failed
+
+
+
+
+                                                                Radiologist
+
+
+                             Radiologist
 
 
 
 
                           Figure 5.4.2: Sequence Diagram for Register
-Software Requirements Specification & Design Description for MCDSS          Page 35
+Software Requirements Specification & Design Description for MCDSS                                                         Page 35
 5.4.3   Sequence Diagram for Manage Radiologists
 
-
-
-
-                   Figure 5.4.3: Sequence Diagram for Manage Radiologists
-Software Requirements Specification & Design Description for MCDSS              Page 36
-5.4.4   Sequence Diagram for View Scan & Report History
+   Manage Radiologists
 
 
 
 
-                Figure 5.4.4: Sequence Diagram for View Scan & Report History
-Software Requirements Specification & Design Description for MCDSS          Page 37
+                                                         HeadRadiologist                  AdminDashboard   AccessControl
+          Head Radiologist (Admin)
+
+
+
+                           viewRegistrations()
+
+                                                                  viewPendingRequests()
+
+                                                                  pending requests
+
+                           pending registrations
+
+               alt     [approve]
+
+
+                           approveRegistration(userId)
+
+                                                                  assignPermission(role, action)
+
+                                                                  permission assigned
+
+                [reject]
+
+                           rejectRegistration(userId)
+
+                [change access]
+
+                           updatePermissions(userId)
+
+                                                                  revokePermission(role, action)
+
+                                                                  permission revoked
+
+
+
+                           status updated
+
+
+
+
+                                                         HeadRadiologist                  AdminDashboard   AccessControl
+
+
+          Head Radiologist (Admin)
+
+
+
+
+                           Figure 5.4.3: Sequence Diagram for Manage Radiologists
+Software Requirements Specification & Design Description for MCDSS                                                                            Page 36
+5.4.4       Sequence Diagram for View Scan & Report History
+
+  View Scan & Report History
+
+
+
+
+                                                 AdminDashboard                      DiagnosisHistory   ChestXRay   ClinicalReport   ActivityLog
+         Head Radiologist (Admin)
+
+
+
+                      viewCompletedAnalyses()
+
+                                                         viewPastExaminations()
+
+                                                         past examinations
+
+                                                         retrievePreviousReports()
+
+                                                         previous reports
+
+                                                         getPatientScans()
+
+                                                         patient scans
+
+                                                         viewReport()
+
+                                                         report
+
+                      scan & report history
+
+                      viewDepartmentActivity()
+
+                                                         getActivityHistory()
+
+                                                         activity history
+
+                      activity log
+
+
+
+
+                                                 AdminDashboard                      DiagnosisHistory   ChestXRay   ClinicalReport   ActivityLog
+
+
+         Head Radiologist (Admin)
+
+
+
+
+                              Figure 5.4.4: Sequence Diagram for View Scan & Report History
+Software Requirements Specification & Design Description for MCDSS                                                               Page 37
 5.4.5   Sequence Diagram for Manage Patients
 
+  Manage Patients
 
 
 
-                       Figure 5.4.5: Sequence Diagram for Manage Patients
+
+                                       Radiologist              Patient                       DiagnosisHistory   ChangeRequest
+         Radiologist
+
+
+
+        alt   [add patient]
+
+
+                createPatient()
+
+                                              createProfile()
+
+                                              profile created
+
+                patient added
+
+        [view patient]
+
+                searchPatient(query)
+
+                search results
+
+                viewPatient()
+
+                                                                     getDiagnosisTimeline()
+
+                                                                     diagnosis timeline
+
+                patient details
+
+        [request update / delete]
+
+                createRequest()
+
+                request sent
+
+
+
+
+                                       Radiologist              Patient                       DiagnosisHistory   ChangeRequest
+
+
+         Radiologist
+
+
+
+
+                                    Figure 5.4.5: Sequence Diagram for Manage Patients
 Software Requirements Specification & Design Description for MCDSS          Page 38
 5.4.6   Sequence Diagram for Manage Chest X-Ray
 

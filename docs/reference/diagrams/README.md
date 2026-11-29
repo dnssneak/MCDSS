@@ -1,6 +1,8 @@
-# SRDS V1 diagrams
+# SRDS V2 diagrams
 
-Every diagram in `../MCDSS-SRDS_V1.pdf`, cropped from its page as a PNG so it can be opened directly. The PDF is still the source of truth; "Page" is the number printed on the SRDS page (the PDF viewer shows it 4 pages later).
+Every diagram in `../MCDSS-SRDS_V2.pdf`, cropped from its page as a PNG so it can be opened directly. The PDF is still the source of truth; "Page" is the number printed on the SRDS page (the PDF viewer shows it 4 pages later).
+
+**Changed in V2** (29 Nov 2026): the class diagram (5.3), the ERD (5.4) and sequence diagrams 5.4.1 to 5.4.5. V2 adds `ActivityLog` and `ChangeRequest`, `isAllowed` on the AppUser–AccessControl link, `phone` on AppUser and `statusReason` on Radiologist; it removes `activityType` and `activityTimestamp` from `DiagnosisHistory` and every `recordActivity()` call from 5.4.1 to 5.4.3. Sequence 5.4.4 now reads the activity log from `ActivityLog`, and 5.4.5 adds the update/delete request step (`ChangeRequest.createRequest()`). The class diagram no longer has `ClinicalRecord.updateClinicalData()`; it was removed by mistake and needs to be put back (`docs/DECISIONS.md`). The ERD also changes some multiplicities: MONITORS is now one-to-many (the only one that affects Phase 1 tables), and so are REFERENCES, TRACKS and both INCLUDES; EXPLAINS allows at most one VisualExplanation; and RETRIEVES FROM needs at least one KnowledgeBase. The requirement and use case text, figure numbers and page numbers are the same as V1; all other diagrams are unchanged.
 
 | File | Figure | Page | Phase 1 |
 | --- | --- | --- | --- |

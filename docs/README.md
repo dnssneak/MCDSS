@@ -5,11 +5,11 @@ Everything Claude Code (and the team) needs to build Phase 1. `CLAUDE.md` in the
 | File | What it is |
 | --- | --- |
 | `../PROGRESS.md` | Progress log. Read first, update after every prompt. |
-| `PHASE-1-PLAN.md` | Phase 1 features F0 to F17, data model, API, build order, acceptance criteria, automated and manual tests. |
-| `DECISIONS.md` | Team decisions, open decisions (D1 to D11, K1) that Claude Code must ask about, and the minimal SRDS changes. |
-| `CONVENTIONS.md` | Folder structure, code style, file size limits, testing tools, git. |
+| `PHASE-1-PLAN.md` | Phase 1 features F0 to F17, data model, API, build order, acceptance criteria, and what Claude Code verifies. |
+| `DECISIONS.md` | Team decisions, open decisions that Claude Code must ask about when building the feature, and the minimal SRDS changes. |
+| `CONVENTIONS.md` | Folder structure, code style, file size limits, how Claude Code verifies its work, git. |
 | `SCREENS.md` | Index of the final Phase 1 screen designs, by screen code and feature. |
-| `reference/` | SRDS V1 and the revised proposal (PDF, plus text copies for quick search). |
+| `reference/` | SRDS V2 and the revised proposal (PDF, plus text copies for quick search). |
 | `reference/diagrams/` | Every SRDS diagram as a PNG (use case, package, deployment, class, ERD, sequence, state machine, activity), with an index. |
 | `design/` | Design system v1: `tokens.css`, `tokens.json`, `mcdss-components.css`, `mcdss-screens.css`, `design-guidelines.md`, `implementation.md`. |
 | `design/assets/logo/` | Logo files (SVG and PNG) and `LOGO.md` with usage rules. |

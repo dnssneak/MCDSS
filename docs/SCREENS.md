@@ -6,7 +6,7 @@ The final designs for Phase 1, exported from the team's design canvas on 28 Nov 
 - `html/<board>.html`: the same board as static HTML using the real `mc-*` classes, tokens and copy. Open it in a browser and read its markup to get exact structure, text, icons (inline SVG) and classes. It is a reference, not code to paste: rebuild it as React components.
 - `source/<board>.dc.html`: the original design-canvas files (with props for role and tab), only needed if the static export is unclear.
 
-Screen codes (AU-01, PT-08 ...) are used in the plan, in code comments and in tests. "States" boards hold several small states of one area; each state is labelled with its code inside the board. Items labelled **8th** inside a board (AD-27, CL-07, XR-14) are not built in Phase 1.
+Screen codes (AU-01, PT-08 ...) are used in the plan, in code comments and in verification reports. "States" boards hold several small states of one area; each state is labelled with its code inside the board. Items labelled **8th** inside a board (AD-27, CL-07, XR-14) are not built in Phase 1.
 
 | Board | Codes it shows | Feature |
 | --- | --- | --- |
@@ -64,6 +64,6 @@ Screen codes (AU-01, PT-08 ...) are used in the plan, in code comments and in te
 
 Notes:
 - Sample data in the designs (names, numbers, dates) is placeholder content. Build the layout and copy; fill data from the API.
-- Upload limits (PNG/JPEG, 10 MB, 1024 px) and session times (30 min, 2 min warning) shown in the designs are placeholders until D2 and D8 are decided.
+- Upload limits (PNG/JPEG, 10 MB, 1024 px) shown in the designs are placeholders until D2 is decided. Session times (30 min, 2 min warning) are final.
 - The dark box labelled "Uploaded chest X-ray" in the boards only marks where an uploaded image appears. The app shows real uploads only; never add a sample X-ray image to the frontend.
 - The 8th-semester boards (AI analysis, reports, recommendations, scan & report history, X-ray comparison) are not in this kit. They stay in the design canvas: https://claude.ai/artifact/7xjS6E6jgcP7MAU6CapVDi
