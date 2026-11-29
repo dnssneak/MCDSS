@@ -1,0 +1,65 @@
+// GL-02 Sidebar. Only the Head Radiologist sees the Administration section.
+import {
+  ClipboardCheck,
+  Clock,
+  LayoutDashboard,
+  LogOut,
+  Shield,
+  User,
+  UserCheck,
+  Users,
+} from "lucide-react";
+import { NavLink } from "react-router";
+import { isHead } from "../../auth/roles.js";
+import { MEDIUM_ICON } from "../ui/iconProps.js";
+import Logo from "../ui/Logo.jsx";
+
+const CLINICAL = [
+  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/patients", label: "Patients", icon: Users },
+];
+const ADMINISTRATION = [
+  { to: "/admin/registrations", label: "Registrations", icon: UserCheck },
+  { to: "/admin/radiologists", label: "Radiologists", icon: Shield },
+  { to: "/admin/change-requests", label: "Change requests", icon: ClipboardCheck },
+  { to: "/admin/activity-log", label: "Activity log", icon: Clock },
+];
+
+function NavItem({ to, label, icon: Icon }) {
+  return (
+    <NavLink to={to}>
+      <Icon {...MEDIUM_ICON} />
+      {label}
+    </NavLink>
+  );
+}
+
+function NavSection({ title, items }) {
+  return (
+    <nav className="mc-nav" aria-label={title}>
+      <span className="overline">{title}</span>
+      {items.map((item) => (
+        <NavItem key={item.to} {...item} />
+      ))}
+    </nav>
+  );
+}
+
+export default function Sidebar({ user, onSignOut }) {
+  return (
+    <aside className="mc-sidebar" aria-label="Main navigation">
+      <div className="mc-sidebar__logo">
+        <Logo />
+      </div>
+      <NavSection title="Clinical" items={CLINICAL} />
+      {isHead(user) && <NavSection title="Administration" items={ADMINISTRATION} />}
+      <nav className="mc-nav foot" aria-label="Account">
+        <NavItem to="/profile" label="My profile" icon={User} />
+        <button type="button" onClick={onSignOut}>
+          <LogOut {...MEDIUM_ICON} />
+          Sign out
+        </button>
+      </nav>
+    </aside>
+  );
+}

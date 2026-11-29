@@ -27,7 +27,7 @@ frontend/
 └── src/
     ├── main.jsx              mounts the app
     ├── App.jsx               providers + router
-    ├── routes/               route table and guards (RequireAuth, RequireRole)
+    ├── routes/               route table and guards (RequireAuth, RequireHead)
     ├── api/                  one file per backend resource: auth.js, patients.js, xrays.js ...
     │   └── client.js         fetch wrapper: base URL, token, refresh, error shape
     ├── auth/                 auth context, session timer, useAuth hook
@@ -62,12 +62,13 @@ backend/
 ├── alembic/versions/         one file per table or change, e.g. 0006_create_patient_table.py
 └── app/
     ├── main.py               creates the app, mounts routers, CORS
-    ├── core/                 config.py (settings from .env), security.py (JWT, bcrypt), errors.py
+    ├── core/                 config.py (settings from .env), security.py (bcrypt, password rules), tokens.py (JWT), errors.py
     ├── db/                   session.py, base.py
     ├── models/               SQLAlchemy models, following the ERD: app_user.py, patient.py ...
     ├── schemas/              Pydantic request/response models, one file per resource
     ├── api/
     │   ├── deps.py           current_user, require_role, require_permission
+    │   ├── session_cookie.py starts and ends sessions
     │   └── routes/           auth.py, admin_*.py, patients.py, clinical_records.py, xrays.py, chat.py
     ├── services/             business rules: account_service.py, patient_service.py, xray_validation.py, activity_service.py, assistant_service.py, email_service.py
     ├── llm/                  provider adapter for the Assistant (D1)

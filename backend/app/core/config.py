@@ -13,13 +13,20 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ENV_FILE, extra="ignore")
 
     database_url: SecretStr = Field(min_length=1)
+    jwt_secret: SecretStr = Field(min_length=32)
     frontend_origin: str = "http://localhost:5173"
+    gmail_address: str = ""
+    gmail_app_password: SecretStr = SecretStr("")
 
     @property
     def sqlalchemy_url(self) -> str:
         """Supabase gives a plain postgresql:// URL, but SQLAlchemy must be told to use psycopg 3."""
         _, _, rest = self.database_url.get_secret_value().partition("://")
         return f"postgresql+psycopg://{rest}"
+
+    @property
+    def uses_https(self) -> bool:
+        return self.frontend_origin.startswith("https://")
 
 
 class HeadSettings(BaseSettings):

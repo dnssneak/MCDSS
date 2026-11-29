@@ -17,10 +17,19 @@
 .mc-auth__foot { margin: 0; font-size: 13px; color: var(--text-muted); text-align: center; }
 .mc-auth__divider { height: 1px; background: var(--border); }
 
+/* Messages and links in the card */
+.mc-auth__card .msg { max-width: none; }
+.mc-auth__card .msg b { color: var(--text); font-weight: 500; }
+.mc-auth__card .msg--compact h1 { font-size: 20px; line-height: 28px; }
+.mc-auth__card .field-links { gap: var(--space-4); font-size: 13px; line-height: 20px; }
+.mc-auth__card .mc-dl { border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); }
+
 /* Password strength */
 .strength { display: flex; flex-direction: column; gap: 6px; }
 .strength .bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .strength .bars span { height: 4px; border-radius: var(--radius-full); background: var(--surface-sunken); }
+.strength .bars span.low { background: var(--error); }
+.strength .cap--ok { color: var(--success-text); }
 .strength .bars span.on { background: var(--success); }
 .strength .bars span.mid { background: var(--warning); }
 

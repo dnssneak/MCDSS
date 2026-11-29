@@ -1,0 +1,82 @@
+// Calls the API: adds the access token, refreshes the session when needed and reads errors.
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
+// Kept in memory only, so it is never saved in the browser.
+let accessToken = null;
+let refreshing = null;
+let onSessionEnded = () => {};
+
+export class ApiError extends Error {
+  constructor(status, { detail, code, fields } = {}) {
+    super(detail || "The page did not load because of a problem on our side. Try again in a few minutes.");
+    this.status = status;
+    this.code = code;
+    this.fields = fields;
+  }
+}
+
+export function setAccessToken(token) {
+  accessToken = token;
+}
+
+export function setSessionEndedHandler(handler) {
+  onSessionEnded = handler;
+}
+
+async function send(path, { method = "GET", body } = {}) {
+  let response;
+  try {
+    response = await fetch(BASE_URL + path, {
+      method,
+      credentials: "include", // the refresh token is in a cookie
+      headers: {
+        ...(body && { "Content-Type": "application/json" }),
+        ...(accessToken && { Authorization: `Bearer ${accessToken}` }),
+      },
+      body: body && JSON.stringify(body),
+    });
+  } catch {
+    throw new ApiError(0, {
+      code: "NO_CONNECTION",
+      detail: "MCDSS could not be reached. Check your connection and try again.",
+    });
+  }
+  // Empty replies (204) can still be labelled as JSON, so check for content too.
+  const text = await response.text();
+  const isJson = text && response.headers.get("Content-Type")?.includes("json");
+  const data = isJson ? JSON.parse(text) : null;
+  if (!response.ok) throw new ApiError(response.status, data ?? {});
+  return data;
+}
+
+// Calls made at the same time share one refresh.
+export function refreshSession() {
+  refreshing ??= send("/auth/refresh", { method: "POST" })
+    .then((session) => {
+      accessToken = session.access_token;
+      return session;
+    })
+    .finally(() => {
+      refreshing = null;
+    });
+  return refreshing;
+}
+
+// For pages that do not need the user to be signed in.
+export const publicRequest = send;
+
+// For signed-in pages. If the access token has expired, refreshes the session and tries once more.
+export async function request(path, options) {
+  try {
+    return await send(path, options);
+  } catch (error) {
+    if (error.status !== 401) throw error;
+    try {
+      await refreshSession();
+      return await send(path, options);
+    } catch (retryError) {
+      if (retryError.status === 401) onSessionEnded(retryError);
+      throw retryError;
+    }
+  }
+}

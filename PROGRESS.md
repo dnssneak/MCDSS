@@ -12,10 +12,10 @@ The team works one person at a time. This file is committed together with the co
 
 | # | Phase 1 feature (see docs/PHASE-1-PLAN.md) | Status | Last touched |
 | --- | --- | --- | --- |
-| F0 | Project setup and tooling | Blocked (needs the Supabase connection string and `HEAD_*` values in `.env`) | 2026-11-29 |
-| F1 | Sign in, sign out, sessions, role routing | Not started | |
-| F2 | Registration and account states | Not started | |
-| F3 | Password recovery and change password | Not started | |
+| F0 | Project setup and tooling | Done | 2026-11-29 |
+| F1 | Sign in, sign out, sessions, role routing | Done | 2026-11-29 |
+| F2 | Registration and account states | Done | 2026-11-29 |
+| F3 | Password recovery and change password | Done | 2026-11-29 |
 | F4 | Head Radiologist: registrations | Not started | |
 | F5 | Head Radiologist: radiologists, suspend, reactivate | Not started | |
 | F6 | Head Radiologist: permissions | Not started | |
@@ -39,7 +39,9 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 
 - Figure 5.3 needs `updateClinicalData()` back in `ClinicalRecord`. Needed by F11; this does not block F0.
 - D20: SRDS V2 has removed the `recordActivity()` call from figure 5.4.3. Confirm option A ("administrative actions" in SFR-022) at F4.
-- F0 needs the Supabase connection string and `HEAD_*` values in `.env` (copy `.env.example`). Other open decisions in `docs/DECISIONS.md` are asked when their feature is built.
+- The user still needs to confirm that the test reset email reached the Gmail inbox (check spam too).
+- Everyone needs their own `JWT_SECRET` in `.env`, or the API will not start (see `.env.example`).
+- Other open decisions in `docs/DECISIONS.md` are asked when their feature is built.
 
 ## Log
 
@@ -57,6 +59,75 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-11-29 · Muhammad Yahya (git user) · F0 to F3: full retest
+
+**Asked:** the user has tested the app themselves and asked for everything to be retested.
+**Done:**
+- Found the real Gmail address and app password in `.env.example`, which Git commits. Blanked them there; the same values are still in `.env`. They were never committed, staged or pushed. A search for the main private values (database, JWT, Gmail, and the Head Radiologist's email and password) found none in the files Git could commit or in its history. None of the `.env` values of six or more characters, apart from the public addresses, are in the built frontend.
+- `FRONTEND_ORIGIN` and `VITE_API_URL` are no longer in `.env.example`. The user confirmed that they removed them on purpose. The code has defaults for both.
+- No code changes.
+**Verified by Claude Code:** the test scripts were restored from this session's log. The database checks were rewritten.
+- **Database (real Supabase):** all 14 checks passed: tables, migrations, security settings, delete rules, encryption, the Head Radiologist, clinician dashboards and hard delete (undone afterwards). The public roles were checked for reading only, so the user's own records were not at risk.
+- **API:** all 69 checks passed, with no server errors. `/health` returns 200. The password in `.env` matches the Head Radiologist's saved password. Their sign-in was not tried this time, but it worked in the earlier check.
+- **Browser flows:** all 65 checks passed on the final code, with no page errors, console warnings or server errors.
+- **Screens:** in the full run, 34 of 43 comparisons matched exactly. Seven differed by 1 to 15 pixels and AC-04 by 156, mainly its padlocks, all the same as before. GL-01 differed by 543 pixels because its animation was at a different moment. Of five repeat runs, four matched exactly and one differed by 711 pixels. The limits in the F1, F2 and F3 entry still apply.
+- **Build:** works.
+- **Not checked:** real email (it was not sent again; Gmail accepted one in the entry below), and browsers other than Chromium.
+- **Cleanup:** deleted the temporary records, scripts and screenshots, and stopped only the temporary servers. The pending radiologist account that already existed and the Head Radiologist were not changed.
+**Decisions:** none new.
+**Plan check:** no change. F0 to F3 are done.
+**Git:** committed and pushed to main: `Add sign-in, registration and password reset`.
+**Next:** F4 (the user gave the go-ahead). Before each commit, check that `.env.example` has no real values.
+
+### 2026-11-29 · Muhammad Yahya (git user) · F3: real email check
+
+**Asked:** test Gmail, now that its values are in `.env`. Do not commit.
+**Done:** sent one real reset email to the project's own Gmail address. No code changes.
+**Verified by Claude Code:** all 11 checks passed with the real API, Supabase and Gmail. Gmail accepted the email. Its link was valid and set a new password, and could not be used again. The old password stopped working and the new one signed in. A temporary script kept a copy of the link as it was sent, so the inbox was not opened. **Not checked:** whether the email arrived, or went to spam. The link was used through the API; the browser flow was checked earlier with a stand-in for Gmail. The temporary account and script were deleted, and no private values were shown.
+**Decisions:** none new.
+**Plan check:** all 4 F3 criteria are ticked, so F3 is done.
+**Git:** committed and pushed to main: `Add sign-in, registration and password reset`.
+**Next:** the user checks the inbox. Commit when the user says so, and ask before pushing. Start F4 only after the user's go-ahead.
+
+### 2026-11-29 · Muhammad Yahya (git user) · F1, F2 and F3
+
+**Asked:** build F1, F2 and F3, check everything, and ask about anything unclear.
+**Done:**
+- **Backend:** sign-in, refresh, sign-out, registration, password reset and change password; role checks; `GET /users/me`; and the Head's list of registrations (API only). Main files: `api/routes/`, `services/` and `core/tokens.py`. No database changes.
+- **Frontend:** AU-01 to AU-17, GL-01, GL-03, GL-04, GL-05 and GL-12, the sidebar and top bar, dashboard headings (RD-01 and AD-01), and the change password card (AC-03 to AC-05). F8 adds the rest of the dashboards and F14 the rest of My profile.
+- **Setup:** added PyJWT, and `JWT_SECRET`, `VITE_API_URL` and the Gmail values to `.env.example`. Generated a `JWT_SECRET` in this computer's `.env` without showing it. Vite now reads the root `.env`.
+- Figures followed: 3.2, 3.3, 5.3, 5.4, 5.4.1, 5.4.2 and 5.6.
+**Verified by Claude Code:**
+- **API (real Supabase, temporary accounts):** all 69 checks passed (first reported as 68, a counting mistake). They cover every account status, 401 and 403 cases, invalid, expired and wrong-type tokens, suspending a signed-in user, every password rule, duplicate emails, single-use and expired reset links, signing out other devices, and no log entries. The real Head Radiologist can sign in.
+- **Flows (Playwright, real API):** all 65 checks passed, including returning to the requested page, two tabs, and the 28- and 30-minute limits (by moving the browser's clock), with no page errors, console warnings or server errors. Afterwards, only the GL-05 icon and one line of AU-14 text changed. The flows were not rerun, but both screens were compared again.
+- **Screens:** 43 comparisons with the HTML boards, with the API replies faked. Full pages were compared where a full board exists; otherwise, only the matching parts. 35 match exactly and 7 differ by 1 to 15 pixels. AC-04 differs by 156 pixels, mainly its padlocks. Only AU-01, AU-12, AU-13 and GL-05 were also compared at phone size. The comparisons allow for the approved changes: the licence number, the strength colours and text, the AU-06 reason and no COMSATS text. They also leave out the sidebar counts, which are not built yet. The new screens were not compared with the PNGs pixel by pixel, because text is drawn differently on this computer.
+- **Bugs found and fixed:** a successful password reset showed an error; moving between pages could delay the session refresh; the idle timer did not run on Access denied; and (in development only) the session-ended message was missing when the app was reopened after 30 minutes.
+- **Other problems:** one database connection error while resetting the temporary accounts. The cause is unknown, and the retry worked. Trying to start a second Vite server broke the user's dev server for a short time. It was fixed without stopping it.
+- **Not checked:** sending a real email (a temporary stand-in saved the emails instead), and browsers other than Chromium.
+- **Cleanup:** deleted the temporary records (the checked tables are back to their earlier counts), scripts and screenshots.
+**Decisions:** Gmail SMTP (D3), the suspended message and the strength meter are in "Answers from 29 Nov 2026" in `docs/DECISIONS.md`. Details the user has not confirmed are in the next section of that file.
+**Plan check:** all F1 and F2 criteria are ticked (the Head's registrations screen is F4). F3 has 3 of 4; resetting by a real email is still open.
+**Git:** committed and pushed to main: `Add sign-in, registration and password reset`.
+**Next:** add the Gmail values to `.env`, check a real reset email and finish F3. Commit when the user agrees, and ask before pushing. Start F4 only after the user's go-ahead.
+
+### 2026-11-29 · Muhammad Yahya (git user) · F0 finished: database created
+
+**Asked:** run the migrations, now that `.env` is ready.
+**Done:**
+- Checked `.env` without showing its values, and checked that the `public` schema had no tables.
+- Ran migrations `0001` to `0012` on Supabase and added the Head Radiologist. The team shares this database, so neither step needs to be repeated. From now on, never edit these migrations; add a new one.
+**Verified by Claude Code (on Supabase):**
+- **Tables:** the 11 tables match the models, the delete rules are correct and the connection is encrypted.
+- **Security:** Row Level Security is on for all 12 tables (including `alembic_version`), with no policies. In every table, the database roles Supabase's public API uses (`anon` and `authenticated`) saw no rows and deleted none. Inserting was tried on `access_control` only and refused. Updates and real requests to Supabase's API were not tried.
+- **Head Radiologist:** the details match `.env`, and the password is stored as a bcrypt hash. The account is approved and has the `ACCESS_DASHBOARD` permission and both dashboards. Running the script again changes nothing.
+- **Hard delete:** removes the patient's records, X-rays and diagnoses, but keeps their log entries and requests. Checked in a transaction that was undone, so no temporary records were saved.
+- **API:** `/health` returns 200. The first request took 5.4 s, including connecting to Supabase, and the second took 0.8 s. The 503 case was checked earlier. There are no protected endpoints yet, so there are no 401 or 403 cases to check.
+- **Screens:** none changed. The AU-01 result is in the entry below.
+**Decisions:** none new.
+**Plan check:** all 6 F0 criteria are ticked, so F0 is done.
+**Git:** committed and pushed to main: `Add sign-in, registration and password reset`.
+**Next:** commit when the user agrees, and ask before pushing. Start F1 (sign in, sign out, sessions, role routing) only after the user's go-ahead.
 
 ### 2026-11-29 · Muhammad Yahya (git user) · F0: separate migrations, no university text
 

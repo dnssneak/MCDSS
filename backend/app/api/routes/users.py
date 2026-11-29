@@ -1,0 +1,27 @@
+"""The signed-in user's own account (SFR-003)."""
+
+from fastapi import APIRouter, Response
+
+from app.api.deps import CurrentUser, DbSession
+from app.api.session_cookie import start_session
+from app.schemas.auth import ChangePasswordIn, SessionOut
+from app.schemas.user import UserOut
+from app.services import password_service
+
+router = APIRouter(prefix="/users/me", tags=["users"])
+
+
+@router.get("")
+def read_me(user: CurrentUser) -> UserOut:
+    return UserOut.model_validate(user)
+
+
+@router.post("/password")
+def change_password(
+    details: ChangePasswordIn, response: Response, user: CurrentUser, session: DbSession
+) -> SessionOut:
+    """Ends every older session, then starts a new one so this device stays signed in (AC-01)."""
+    password_service.change_password(
+        session, user, details.current_password, details.new_password
+    )
+    return start_session(response, user)

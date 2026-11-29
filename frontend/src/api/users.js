@@ -1,0 +1,8 @@
+// The signed-in user's own account.
+import { request } from "./client.js";
+
+export const changePassword = (currentPassword, newPassword) =>
+  request("/users/me/password", {
+    method: "POST",
+    body: { current_password: currentPassword, new_password: newPassword },
+  });

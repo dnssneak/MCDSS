@@ -54,7 +54,7 @@ REST over HTTPS, JSON. Every protected route checks role, ownership and permissi
 
 | Area | Endpoints | Who |
 | --- | --- | --- |
-| Auth | `POST /auth/register`, `/auth/login`, `/auth/logout`, `/auth/refresh`, `/auth/forgot-password`, `/auth/reset-password` | Public |
+| Auth | `POST /auth/register`, `/auth/login`, `/auth/logout`, `/auth/refresh`, `/auth/forgot-password`, `/auth/reset-password/check`, `/auth/reset-password` | Public |
 | Me | `GET /users/me`, `PATCH /users/me` (fields: D16), `POST /users/me/password` | Signed in |
 | Registrations | `GET /admin/registrations?status=`, `POST /admin/registrations/{id}/approve`, `/reject` | Head |
 | Radiologists | `GET /admin/radiologists?status=&search=`, `GET /admin/radiologists/{id}`, `POST .../suspend`, `.../reactivate`, `GET/PUT .../permissions` | Head |
@@ -85,24 +85,24 @@ REST over HTTPS, JSON. Every protected route checks role, ownership and permissi
 ## F0 Project setup and tooling
 K1 and D4 are decided. Needs the Supabase connection string in `.env`.
 - [x] Repository layout from `docs/CONVENTIONS.md`; `README.md` with install and run commands.
-- [ ] Supabase database connected, `.env.example`, settings loaded from `.env`.
-- [ ] Alembic set up; the migrations (one file per table) create the tables above.
+- [x] Supabase database connected, `.env.example`, settings loaded from `.env`.
+- [x] Alembic set up; the migrations (one file per table) create the tables above.
 - [x] Plain CSS set up: design tokens and `mc-*` classes in `frontend/src/styles/`, fonts loaded, base layout renders. No Tailwind or other CSS framework, and no Docker.
-- [ ] The dummy Head Radiologist is in the database, with their details read from `.env`.
+- [x] The dummy Head Radiologist is in the database, with their details read from `.env`.
 - [x] The project has no test files, test scripts, test dependencies or test runner setup.
 
 **Claude Code verifies:** follows `README.md` in a clean copy outside the repository; calls `GET /health`; checks the tables and the dummy Head Radiologist in Supabase; opens the sign-in page with Playwright and compares a screenshot with AU-01.
 
 ## F1 Sign in, sign out, sessions, role routing
-UC-01, SFR-002. Screens: GL-01, AU-01 to AU-07, GL-02, GL-03, GL-04, GL-12, GL-05. The rejection and suspension reason is `Radiologist.statusReason` (SRDS V2); check D19 for the suspension date.
-- [ ] Sign in with email and password; field errors (AU-02) and one combined wrong-credentials message (AU-03).
-- [ ] `PENDING`, `REJECTED` (with reason) and `SUSPENDED` (with date) accounts are refused with AU-04, AU-05, AU-06.
-- [ ] Radiologist lands on RD-01; Head Radiologist lands on AD-01, with the Administration section in the sidebar.
-- [ ] Signed-out users who open a protected URL go to sign-in, then back to that URL.
-- [ ] A Radiologist opening an admin URL sees GL-05 and the API returns 403.
-- [ ] Sign out asks first (GL-03) and clears the session. After 28 idle minutes GL-12 warns the user, and after 30 they are signed out (GL-04).
-- [ ] A suspended user's current session stops working.
-- [ ] Sign-in and sign-out are not written to the activity log or `DiagnosisHistory`.
+UC-01, SFR-002. Screens: GL-01, AU-01 to AU-07, GL-02, GL-03, GL-04, GL-12, GL-05. The rejection and suspension reason is `Radiologist.statusReason` (SRDS V2); for a suspension it also holds the date (`docs/DECISIONS.md`).
+- [x] Sign in with email and password; field errors (AU-02) and one combined wrong-credentials message (AU-03).
+- [x] `PENDING`, `REJECTED` (with reason) and `SUSPENDED` (with date) accounts are refused with AU-04, AU-05, AU-06.
+- [x] Radiologist lands on RD-01; Head Radiologist lands on AD-01, with the Administration section in the sidebar.
+- [x] Signed-out users who open a protected URL go to sign-in, then back to that URL.
+- [x] A Radiologist opening an admin URL sees GL-05 and the API returns 403.
+- [x] Sign out asks first (GL-03) and clears the session. After 28 idle minutes GL-12 warns the user, and after 30 they are signed out (GL-04).
+- [x] A suspended user's current session stops working.
+- [x] Sign-in and sign-out are not written to the activity log or `DiagnosisHistory`.
 
 **Claude Code verifies:**
 - **API:** each account status, wrong password, token refresh and expiry, and 401/403 on protected routes; signing in and out writes nothing to `diagnosis_history` or the activity log.
@@ -110,21 +110,21 @@ UC-01, SFR-002. Screens: GL-01, AU-01 to AU-07, GL-02, GL-03, GL-04, GL-12, GL-0
 
 ## F2 Registration
 UC-02, SFR-001. Screens: AU-08 to AU-11, plus the licence number field.
-- [ ] Register with full name, work email, licence number, password, confirm password.
-- [ ] Password card ticks each rule; strength meter; mismatch and missing-field errors (AU-09).
-- [ ] An existing email shows AU-10 with links to sign in and forgot password.
-- [ ] Success shows AU-11; the account is `PENDING` and appears in the Head's registrations.
+- [x] Register with full name, work email, licence number, password, confirm password.
+- [x] Password card ticks each rule; strength meter; mismatch and missing-field errors (AU-09).
+- [x] An existing email shows AU-10 with links to sign in and forgot password.
+- [x] Success shows AU-11; the account is `PENDING` and appears in the Head's registrations (from the API; F4 adds the screen).
 
 **Claude Code verifies:**
 - **API:** valid registration, missing fields, duplicate email, and each password rule.
 - **Playwright:** registers a radiologist (AU-11), tries to sign in (AU-04), and tries the same email again (AU-10); checks the password card and errors; compares each screen with its PNG, allowing for the approved licence number field.
 
 ## F3 Password recovery and change password
-SFR-003. Screens: AU-12 to AU-17, AC-01 (password card), AC-03, AC-05. Depends on: D3.
-- [ ] Users reset their own password by email, without Head Radiologist approval.
-- [ ] Forgot password always shows the neutral AU-13 message.
-- [ ] Reset link is single-use and expires; expired or used links show AU-16; success shows AU-17.
-- [ ] Change password in My profile checks the current password and the rules.
+SFR-003. Screens: AU-12 to AU-17, AC-01 (password card), AC-03, AC-05. Email: Gmail SMTP (D3).
+- [x] Users reset their own password by email, without Head Radiologist approval.
+- [x] Forgot password always shows the neutral AU-13 message.
+- [x] Reset link is single-use and expires; expired or used links show AU-16; success shows AU-17.
+- [x] Change password in My profile checks the current password and the rules.
 
 **Claude Code verifies:**
 - **API:** unknown email (same response), expired and reused links, and change-password errors. A temporary stand-in outside the repository replaces the email sender.

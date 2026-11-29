@@ -1,12 +1,40 @@
 // Route table.
 import { Navigate, Route, Routes } from "react-router";
+import AppShell from "../components/layout/AppShell.jsx";
+import HeadingPage from "../components/layout/HeadingPage.jsx";
+import ForgotPasswordPage from "../features/auth/ForgotPasswordPage.jsx";
+import RegisterPage from "../features/auth/RegisterPage.jsx";
+import ResetPasswordPage from "../features/auth/ResetPasswordPage.jsx";
 import SignInPage from "../features/auth/SignInPage.jsx";
+import DashboardPage from "../features/dashboard/DashboardPage.jsx";
+import ProfilePage from "../features/profile/ProfilePage.jsx";
+import RequireAuth from "./RequireAuth.jsx";
+import RequireHead from "./RequireHead.jsx";
 
 export default function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/sign-in" replace />} />
+      <Route path="/" element={<Navigate to="/dashboard" replace />} />
       <Route path="/sign-in" element={<SignInPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
+
+      <Route element={<RequireAuth />}>
+        <Route element={<AppShell />}>
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/patients" element={<HeadingPage title="Patients" />} />
+          <Route path="/profile" element={<ProfilePage />} />
+        </Route>
+        <Route path="/admin" element={<RequireHead />}>
+          <Route element={<AppShell />}>
+            <Route path="registrations" element={<HeadingPage title="Registrations" />} />
+            <Route path="radiologists" element={<HeadingPage title="Radiologists" />} />
+            <Route path="change-requests" element={<HeadingPage title="Change requests" />} />
+            <Route path="activity-log" element={<HeadingPage title="Activity log" />} />
+          </Route>
+        </Route>
+      </Route>
     </Routes>
   );
 }
