@@ -57,6 +57,7 @@ You are working for the person running this session. **Do not make choices for t
 ## 4. UI must match the design exactly
 
 - The screens in `docs/design/screens/` are **final**. Build each React screen to match its PNG: same layout, text, order, spacing, states and copy.
+- **Never show "COMSATS University Islamabad, Wah Campus" on any screen**, even where a design has it. Keep the rest of the layout as designed, and leave that text out when comparing screenshots.
 - Style the frontend with **plain CSS** only: no Tailwind, CSS frameworks, CSS-in-JS, Sass or UI component libraries. Copy the design tokens (`docs/design/tokens.css`) and the `mc-*` classes (`docs/design/mcdss-components.css`, `docs/design/mcdss-screens.css`) into `frontend/src/styles/` and build on them. Do not hard-code colours, sizes or fonts that exist as tokens.
 - `mcdss-screens.css` grew in rounds during design, so some selectors (for example `.fab`, `.mc-chat__*`) are defined more than once and later rules win. Build the **final** look shown in the PNGs cleanly; do not copy the stacked overrides.
 - Read `docs/design/design-guidelines.md` and `docs/design/implementation.md` before the first UI task (skip the Tailwind section of `implementation.md`: the project uses plain CSS). The screen designs are newer than those two files and `tokens.json`. Where they differ (for example, the solid teal Assistant with gradient bubbles), follow the screens and `docs/DECISIONS.md`. The licence number field on the registration form is an approved addition to the design.
@@ -76,6 +77,8 @@ Full rules: `docs/CONVENTIONS.md`. The short version:
 - **Files stay small: aim for 100 to 200 lines, never more than about 250.** Split by responsibility when a file grows.
 - Follow the folder structure in `docs/CONVENTIONS.md`. One component per file, one router per resource, business rules in services, not in routes or components.
 - Comments explain **why**, not what. Add a short header comment to each module, and comments where the rule comes from a document (for example `# UC-05: radiologists see only their own patients`).
+- **No internal planning names in the code** (file names, code, comments or anything users see): no "Phase 1", "F0" or "7th semester". Use names an examiner will understand.
+- **One migration per table or change**, in its own file and named after what it does (for example `0006_create_patient_table.py`).
 - Enforce permissions on the **backend** (role, ownership and `AccessControl`); the frontend only hides what the user cannot do.
 - No secrets in code or git. Use `.env` (with `.env.example` committed).
 - **No test files in the project folder:** no `tests/` or `e2e/` folders, `*.test.jsx` files, fixtures, test scripts in `package.json`, or test runner setup (including test dependencies). See section 6.

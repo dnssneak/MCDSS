@@ -84,12 +84,12 @@ REST over HTTPS, JSON. Every protected route checks role, ownership and permissi
 
 ## F0 Project setup and tooling
 K1 and D4 are decided. Needs the Supabase connection string in `.env`.
-- [ ] Repository layout from `docs/CONVENTIONS.md`; `README.md` with install and run commands.
+- [x] Repository layout from `docs/CONVENTIONS.md`; `README.md` with install and run commands.
 - [ ] Supabase database connected, `.env.example`, settings loaded from `.env`.
-- [ ] Alembic set up; first migration creates the tables above.
-- [ ] Plain CSS set up: design tokens and `mc-*` classes in `frontend/src/styles/`, fonts loaded, base layout renders. No Tailwind or other CSS framework, and no Docker.
+- [ ] Alembic set up; the migrations (one file per table) create the tables above.
+- [x] Plain CSS set up: design tokens and `mc-*` classes in `frontend/src/styles/`, fonts loaded, base layout renders. No Tailwind or other CSS framework, and no Docker.
 - [ ] The dummy Head Radiologist is in the database, with their details read from `.env`.
-- [ ] The project has no test files, test scripts, test dependencies or test runner setup.
+- [x] The project has no test files, test scripts, test dependencies or test runner setup.
 
 **Claude Code verifies:** follows `README.md` in a clean copy outside the repository; calls `GET /health`; checks the tables and the dummy Head Radiologist in Supabase; opens the sign-in page with Playwright and compares a screenshot with AU-01.
 

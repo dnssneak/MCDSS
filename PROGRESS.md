@@ -12,7 +12,7 @@ The team works one person at a time. This file is committed together with the co
 
 | # | Phase 1 feature (see docs/PHASE-1-PLAN.md) | Status | Last touched |
 | --- | --- | --- | --- |
-| F0 | Project setup and tooling | Not started | |
+| F0 | Project setup and tooling | Blocked (needs the Supabase connection string and `HEAD_*` values in `.env`) | 2026-11-29 |
 | F1 | Sign in, sign out, sessions, role routing | Not started | |
 | F2 | Registration and account states | Not started | |
 | F3 | Password recovery and change password | Not started | |
@@ -39,7 +39,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 
 - Figure 5.3 needs `updateClinicalData()` back in `ClinicalRecord`. Needed by F11; this does not block F0.
 - D20: SRDS V2 has removed the `recordActivity()` call from figure 5.4.3. Confirm option A ("administrative actions" in SFR-022) at F4.
-- F0 needs the user's clear go-ahead and the Supabase connection string. Other open decisions in `docs/DECISIONS.md` are asked when their feature is built.
+- F0 needs the Supabase connection string and `HEAD_*` values in `.env` (copy `.env.example`). Other open decisions in `docs/DECISIONS.md` are asked when their feature is built.
 
 ## Log
 
@@ -58,6 +58,42 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-11-29 · Muhammad Yahya (git user) · F0: separate migrations, no university text
+
+**Asked:** put each migration in its own clearly named file, with no "Phase 1", and remove the COMSATS text from every screen.
+**Done:**
+- Replaced `0001_create_phase_1_tables.py` with one migration for each of the 11 tables, plus `0012_protect_alembic_version_table.py`. The old migration had not been pushed or run from this project (no `.env` yet).
+- Removed "Phase 1", "F0" and "F1" from the code comments.
+- Removed the university text from `AuthLayout` and `auth.css`, keeping the rest of the layout in place. The splash screen is not built yet, so its rule is in the docs.
+- Added both rules to `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/DECISIONS.md` and `docs/SCREENS.md`, and updated the F0 migration criterion in the plan.
+**Verified by Claude Code:**
+- **Migrations:** the generated SQL matches the models and turns on Row Level Security for every table. Each table is created after the tables it uses, and undoing drops them in reverse order. Not run on Supabase.
+- **Screens (Playwright):** with that text hidden in the boards, AU-01 had no pixel differences in the first run. The phone layout differed by 8 pixels in the first run, which could not be reproduced, and by none in the next three. The text is not on the page or in the build, and the build works.
+**Decisions:** both rules are in "Answers from 29 Nov 2026" in `docs/DECISIONS.md`.
+**Plan check:** still 3 of 6 F0 criteria ticked.
+**Git:** committed and pushed to main: `Set up backend, frontend and database migrations`. Combined with the F0 entry below, so the old migration file is not in the pushed history.
+**Next:** finish F0 once `.env` is filled in: run the migrations and seed script, then check the tables, the Head Radiologist and `/health`. Then wait for the go-ahead for F1.
+
+### 2026-11-29 · Muhammad Yahya (git user) · F0
+
+**Asked:** start F0 (example env file, folder structure and the rest of the setup), and record and commit the progress.
+**Done:**
+- Backend (`backend/`): settings from the root `.env`, SSL database connection, error format, `GET /health`, models for the 11 Phase 1 tables, the first Alembic migration (with Row Level Security on) and the Head Radiologist seed script.
+- Frontend (`frontend/`): Vite and React, routes, `Logo`, `AuthLayout` and the AU-01 layout. Signing in, the show-password button, and the register and forgot-password pages come with F1 to F3.
+- CSS (`frontend/src/styles/`): the Phase 1 classes, with stacked overrides merged and 8th-semester and board-only classes left out.
+- `.env.example`, `README.md` and the folder structure. Figures followed: 5.2, 5.3 and 5.4.
+- Corrected the older "Not pushed" notes for `acdfe04`.
+**Verified by Claude Code:**
+- **Screens (Playwright):** AU-01 and `m-sign-in` match their HTML boards with no pixel differences. Both differ slightly from the PNGs, by the same amount as the boards do, because text is drawn differently on this computer. AU-01 loaded with no console or network errors, and submitting the form does not reload the page.
+- **CSS:** all 57 boards look the same with the old and new CSS, at 1280 and 390 px wide (114 comparisons, no pixel differences). Hover and focus states were not compared. Found and fixed a missing splash progress bar and a 2 px spacing error on AU-01.
+- **Backend:** the migration's SQL matches the models, and turns on Row Level Security for every table. On a temporary in-memory database (not Supabase), the seed adds the Head Radiologist only once, and a hard delete removes a patient's records, X-rays and diagnoses but keeps their log entries and requests. `/health` returns 503 when the database cannot be reached, and CORS allows only the frontend. There are no protected endpoints yet, so there are no 401 or 403 cases to check.
+- **README:** the install and frontend build work in a clean copy. The migration and seed commands stop with an error naming `database_url` when it is blank.
+- **Not checked (no `.env` yet):** connecting to Supabase, creating the tables, the Head Radiologist in Supabase, and `/health` returning 200.
+**Decisions:** the user gave the go-ahead for F0. The setup details Claude Code chose are in `docs/DECISIONS.md`, not separately confirmed.
+**Plan check:** F0 has 3 of 6 criteria ticked (layout and README, CSS, no test files). Still open: Supabase connected, migration run, Head Radiologist added.
+**Git:** committed and pushed to main: `Set up backend, frontend and database migrations`. Combined with the entry above.
+**Next:** once `.env` is filled in, run the migration and seed script, check the tables, the Head Radiologist and `/health`, and finish F0. Then wait for the go-ahead for F1.
+
 ### 2026-11-29 · Muhammad Yahya (git user) · Clinical records can be edited
 
 **Asked:** why SFR-004 and SFR-005 were a problem. The user then said that clinical records can be edited.
@@ -68,7 +104,7 @@ Copy this block for each new entry, newest first.
 **Verified by Claude Code:** searched the docs, the clinical record designs and AD-14 for the old rule. There is no code to check.
 **Decisions:** clinical records can be edited after saving (user). D21 is open.
 **Plan check:** no criteria ticked; all F0 criteria are open.
-**Git:** committed: `Update docs and diagrams to SRDS V2`. Not pushed.
+**Git:** committed and pushed to main (`acdfe04`: `Update docs and diagrams to SRDS V2`).
 **Next:** ask the user before pushing. F0 needs a clear go-ahead and the Supabase connection string in `.env`.
 
 ### 2026-11-29 · Muhammad Yahya (git user) · SRDS V2 check
@@ -81,7 +117,7 @@ Copy this block for each new entry, newest first.
 **Verified by Claude Code:** viewed all seven PNGs and compared the V1 and V2 ERDs. The PDF and text copy have the same content (only text extraction differences). Outside the changed diagrams, the V2 text is the same as V1. The PDF pages were not checked as images. There is no code to check.
 **Decisions:** none new. Still open: D16, D19 and D20.
 **Plan check:** no criteria ticked; all F0 criteria are open.
-**Git:** committed: `Update docs and diagrams to SRDS V2`. Not pushed.
+**Git:** committed and pushed to main (`acdfe04`: `Update docs and diagrams to SRDS V2`).
 **Next:** get the user's permission to commit. F0 needs a clear go-ahead and the Supabase connection string in `.env`.
 
 ### 2026-11-29 · Not recorded (heading restored) · SRDS V2 and plain CSS
@@ -96,7 +132,7 @@ Copy this block for each new entry, newest first.
 **Verified by Claude Code:** not applicable (docs only, no code).
 **Decisions:** plain CSS, no Tailwind or Docker (team, 29 Nov 2026). D16, D19 and D20 are still open, with V2 notes.
 **Plan check:** none.
-**Git:** committed: `Update docs and diagrams to SRDS V2`. Not pushed.
+**Git:** committed and pushed to main (`acdfe04`: `Update docs and diagrams to SRDS V2`).
 **Next:** review this entry, commit the docs, then start F0 when the user gives the go-ahead.
 
 ### 2026-11-29 · Muhammad Yahya (git user) · Required SRDS diagram changes
@@ -108,7 +144,7 @@ Copy this block for each new entry, newest first.
 **Verified by Claude Code:** checked the list against the SRDS diagrams. There is no code to check.
 **Decisions:** D5 (`ActivityLog`) and `isAllowed` are confirmed. D20 is open.
 **Plan check:** no criteria ticked; all F0 criteria are open.
-**Git:** committed: `Update docs and diagrams to SRDS V2`. Not pushed.
+**Git:** committed and pushed to main (`acdfe04`: `Update docs and diagrams to SRDS V2`).
 **Next:** wait for the updated diagrams and check them. Wait for the user's permission before committing, and for a clear go-ahead before building F0.
 
 ### 2026-11-29 · Muhammad Yahya (git user) · Activity log rules completed
@@ -122,7 +158,7 @@ Copy this block for each new entry, newest first.
 **Verified by Claude Code:** checked the changed documents for outdated log rules. There is no code to check.
 **Decisions:** see "Team decisions, 29 Nov 2026" in `docs/DECISIONS.md`. D5 and D20 are open.
 **Plan check:** no criteria ticked; all F0 criteria are open.
-**Git:** committed: `Update docs and diagrams to SRDS V2`. Not pushed.
+**Git:** committed and pushed to main (`acdfe04`: `Update docs and diagrams to SRDS V2`).
 **Next:** get the D5 answer. Wait for the user's permission before committing, and for a clear go-ahead before building F0.
 
 ### 2026-11-29 · Muhammad Yahya (git user) · Testing and activity log corrections
@@ -135,7 +171,7 @@ Copy this block for each new entry, newest first.
 **Verified by Claude Code:** searched the project documents for outdated testing and activity log text. There is no code to check.
 **Decisions:** see "Team decisions, 29 Nov 2026" in `docs/DECISIONS.md`. D5 was reopened because the user's message was cut off (completed in the entry above).
 **Plan check:** no criteria ticked; all F0 criteria are open.
-**Git:** committed: `Update docs and diagrams to SRDS V2`. Not pushed.
+**Git:** committed and pushed to main (`acdfe04`: `Update docs and diagrams to SRDS V2`).
 **Next:** get the rest of the user's message (done in the entry above).
 
 ### 2026-11-29 · Muhammad Yahya (git user) · F0 planning
@@ -149,7 +185,7 @@ Copy this block for each new entry, newest first.
 **Verified by Claude Code:** documentation only; there is no code to check.
 **Decisions:** see "Answers from 29 Nov 2026" in `docs/DECISIONS.md`.
 **Plan check:** no criteria ticked; all F0 criteria are open.
-**Git:** committed: `Update docs and diagrams to SRDS V2`. Not pushed.
+**Git:** committed and pushed to main (`acdfe04`: `Update docs and diagrams to SRDS V2`).
 **Next:** wait for the user's clear go-ahead, then build F0.
 
 ### 2026-11-28 · Starter kit added · none

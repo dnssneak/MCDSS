@@ -1,0 +1,41 @@
+/* Sign in, register and account recovery (AU-01 to AU-17). */
+/* Layout */
+.mc-auth { min-height: 100vh; display: grid; grid-template-columns: minmax(320px, 5fr) 7fr; background: var(--bg); }
+.mc-auth__panel { position: relative; overflow: hidden; background: var(--primary-stronger); color: var(--on-primary); padding: var(--space-10); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-8); }
+.mc-auth__pattern { position: absolute; right: -60px; bottom: -60px; width: 260px; height: 260px; color: var(--primary-strong); pointer-events: none; }
+.mc-auth__pitch { position: relative; max-width: 380px; display: flex; flex-direction: column; gap: var(--space-4); }
+.mc-auth__pitch h2 { margin: 0; font: 600 28px/36px var(--font-sans); letter-spacing: -0.01em; text-wrap: balance; }
+.mc-auth__pitch p { margin: 0; color: var(--on-primary-muted); font-size: 14px; line-height: 22px; }
+/* Keeps the pitch where the design has it, now that the footer text is gone */
+.mc-auth__panel::after { content: ""; height: 16px; }
+.mc-auth__side { display: flex; align-items: center; justify-content: center; padding: var(--space-10) var(--space-6); background: var(--bg); flex-direction: column; gap: var(--space-6); }
+.mc-auth__card { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: var(--space-5); }
+.mc-auth__card h1 { margin: 0; font: 600 24px/32px var(--font-sans); letter-spacing: -0.01em; }
+.mc-auth__card .lede { margin: 4px 0 0; font-size: 14px; color: var(--text-muted); }
+.mc-auth__card .mc-input { height: var(--control-lg); }
+.mc-auth__card .between .mc-link { font-size: 13px; }
+.mc-auth__foot { margin: 0; font-size: 13px; color: var(--text-muted); text-align: center; }
+.mc-auth__divider { height: 1px; background: var(--border); }
+
+/* Password strength */
+.strength { display: flex; flex-direction: column; gap: 6px; }
+.strength .bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.strength .bars span { height: 4px; border-radius: var(--radius-full); background: var(--surface-sunken); }
+.strength .bars span.on { background: var(--success); }
+.strength .bars span.mid { background: var(--warning); }
+
+/* Password rules */
+.pwcard { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.pwcard__t { font: 500 12px/16px var(--font-sans); color: var(--text-muted); }
+.pwcard ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 20px; }
+.pwcard li { display: flex; align-items: center; gap: 8px; color: var(--text-muted); }
+.pwcard li.ok { color: var(--text); }
+.pwcard .box { width: 18px; height: 18px; flex: none; border-radius: var(--radius-full); border: 1.5px solid var(--border-strong); display: grid; place-items: center; background: var(--bg); }
+.pwcard li.ok .box { background: var(--success); border-color: var(--success); color: #fff; }
+.pwcard .box .mc-icon { width: 12px; height: 12px; stroke-width: 3; color: #fff; }
+
+@media (max-width: 900px) {
+  .mc-auth { grid-template-columns: 1fr; }
+  .mc-auth__panel { padding: var(--space-6); }
+  .mc-auth__pitch, .mc-auth__pattern, .mc-auth__panel::after { display: none; }
+}

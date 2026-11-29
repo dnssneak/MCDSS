@@ -1,0 +1,52 @@
+/* Splash screen (GL-01), page loader (GL-13) and the animated mark. */
+
+/* Animated mark */
+.amark { position: relative; display: grid; place-items: center; }
+.amark svg { position: relative; overflow: visible; }
+.amark .ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--primary); opacity: 0; animation: am-ring 2.4s ease-out 1.6s infinite; }
+.amark .ring:nth-child(2) { animation-delay: 2.8s; }
+.amark .lungs path, .amark .cross path { stroke-dasharray: 100; stroke-dashoffset: 100; animation: am-draw 1.3s ease-out forwards; }
+.amark .cross path { animation-delay: 0.9s; }
+.amark .lungs { transform-origin: 20px 24px; animation: am-breathe 3.2s ease-in-out 1.8s infinite; }
+.amark--sm .lungs path, .amark--sm .cross path { stroke-dashoffset: 0; animation: none; }
+.amark--sm .lungs { animation: am-breathe 1.6s ease-in-out infinite; }
+.amark--sm .ring { animation-delay: 0s; animation-duration: 1.6s; }
+.amark--sm .ring:nth-child(2) { animation-delay: 0.8s; }
+.fade-up { opacity: 0; animation: fade-up 0.6s ease-out forwards; }
+
+/* Splash */
+.splash3 { position: relative; overflow: hidden; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
+.splash3__dots { position: absolute; inset: 0; background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 24px 24px; opacity: 0.55; pointer-events: none; }
+.splash3__main { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-8); padding: var(--space-10) var(--space-4); text-align: center; }
+.splash3__name b { display: block; font: 600 40px/48px var(--font-sans); letter-spacing: 0.06em; color: var(--text); }
+.splash3__name span { display: block; margin-top: 6px; font: 500 12px/16px var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--primary-strong); }
+.splash3__status { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 13px; color: var(--text-muted); }
+.splash2__load { width: 180px; height: 3px; border-radius: var(--radius-full); background: var(--surface-sunken); overflow: hidden; }
+.splash2__load span { display: block; width: 40%; height: 100%; background: var(--primary); border-radius: inherit; animation: splash-load 1.4s ease-in-out infinite; }
+.splash3__foot { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); padding: var(--space-5) var(--space-6); font-size: 12px; line-height: 16px; color: var(--text-muted); border-top: 1px solid var(--border); background: var(--bg); }
+
+/* Page loader */
+.toploader { position: relative; height: 3px; background: var(--primary-tint); overflow: hidden; }
+.toploader span { position: absolute; top: 0; bottom: 0; width: 35%; background: var(--primary); animation: splash-load 1.2s ease-in-out infinite; }
+.mc-content > .toploader:first-child { margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) 0; }
+.pageload { flex: 1; min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4); text-align: center; padding: var(--space-10) var(--space-4); }
+.pageload b { font: 600 16px/24px var(--font-sans); }
+.pageload p { color: var(--text-muted); font-size: 14px; max-width: 360px; }
+
+@keyframes am-draw { to { stroke-dashoffset: 0; } }
+@keyframes am-breathe { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.06); } }
+@keyframes am-ring { 0% { transform: scale(0.75); opacity: 0.55; } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes splash-load { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+
+@media (max-width: 720px) {
+  .splash3__foot { justify-content: center; text-align: center; }
+  .splash3__name b { font-size: 32px; line-height: 40px; }
+  .mc-content > .toploader:first-child { margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amark .ring { display: none; }
+  .amark .lungs, .amark .lungs path, .amark .cross path { animation: none; stroke-dashoffset: 0; }
+  .fade-up { animation: none; opacity: 1; }
+  .splash2__load span { animation: none; width: 60%; }
+}

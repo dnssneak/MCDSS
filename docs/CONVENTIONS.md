@@ -47,9 +47,10 @@ frontend/
     ├── hooks/                shared hooks (useDebounce, useUnsavedChanges ...)
     ├── lib/                  pure helpers: formatDate, validators, password rules
     ├── assets/logo/          logo SVGs from docs/design/assets/logo (no X-ray images, ever)
-    └── styles/               tokens.css, components.css, screens.css, app.css (plain CSS, no Tailwind)
+    └── styles/               plain CSS, no Tailwind: app.css loads tokens, components, screens, auth, xray, loading and assistant
 ```
 
+- Empty folders hold a `.gitkeep` so that Git keeps them. Delete it when you add the first file.
 - Name screen components after the design: `SignInPage` (AU-01), `PatientDetailPage` (PT-08). Put the screen code in a comment at the top of the file.
 
 ### Backend (FastAPI, Python)
@@ -58,7 +59,7 @@ frontend/
 backend/
 ├── pyproject.toml
 ├── alembic.ini
-├── alembic/versions/         one migration per schema change
+├── alembic/versions/         one file per table or change, e.g. 0006_create_patient_table.py
 └── app/
     ├── main.py               creates the app, mounts routers, CORS
     ├── core/                 config.py (settings from .env), security.py (JWT, bcrypt), errors.py
@@ -81,6 +82,8 @@ backend/
 
 - **Small files.** Aim for 100 to 200 lines; split anything that passes about 250. One React component per file. One router per resource.
 - **Minimal.** Build what the plan asks for, nothing more. No speculative options, wrappers or generic helpers used once. No dead code, commented-out code or leftover `console.log`/`print`.
+- **Migrations:** one file per table or change, numbered in order and named after what it does. A migration that creates a table also turns on its Row Level Security. Once a migration has run on the shared database or been pushed, never edit it; add a new one.
+- **No internal planning names** in file names, code, comments or anything users see: no "Phase 1", "F0" or "7th semester".
 - **Names** say what things are: `approveRegistration`, `PatientChangeRequest`, `validate_resolution`. SRDS names for domain objects.
 - **Comments** explain why. Each file starts with one or two lines saying what it is for and which UC/SFR/screen it serves. Cite the source of a rule: `# Decision: radiologists cannot edit patients directly (DECISIONS.md)`.
 - **Errors.** The API returns `{ "detail": "...", "code": "..." }` with the right HTTP status. The UI shows the exact messages from the designs.

@@ -62,6 +62,10 @@ Decided by the person running the session (git user Muhammad Yahya). These repla
 - **Account recovery (D3):** users reset their own password by email, without the Head Radiologist. Users cannot change their email address. The email service is chosen at F3.
 - **Session (D8):** the choice was left to Claude Code, which follows the designs: sign out after 30 idle minutes, with a warning 2 minutes before (GL-04, GL-12).
 
+- **Migrations:** each table has its own migration file with a clear name.
+- **Names in the code:** no internal planning names such as "Phase 1", because the supervisor and examiners will not know them.
+- **No university text:** "COMSATS University Islamabad, Wah Campus" is not shown on any screen, even where the designs have it (the sign-in, register and recovery pages and the GL-01 splash). The design files stay as they are.
+
 ### How Claude Code plans to apply these answers
 These details follow from the answers above, but the user has not confirmed them separately.
 - **Permissions:** `isAllowed` sets allow or deny for each linked permission. A missing link means denied. Every user also has an `ACCESS_DASHBOARD` permission for the check in figure 5.4.1, which meets the ERD minimum of one. Only `APPROVED` accounts can sign in. Method signatures stay as drawn; `updatePermissions(userId)` supplies the user.
@@ -69,6 +73,11 @@ These details follow from the answers above, but the user has not confirmed them
 - **Diagnoses:** each diagnosis belongs to a patient, and the patient's radiologist comes from MANAGES, so there is no user column. Hard-deleting a patient also deletes that patient's diagnoses.
 - **Patient History tab:** in Phase 1, it shows clinical records and X-ray uploads from their own tables.
 - **Checks on shared services:** use clearly named temporary records in Supabase, and afterwards delete only what was created. Replace the LLM and email sender with temporary stand-ins outside the repository.
+- **F0 setup:** the user told Claude Code to start F0 on 29 Nov 2026. The details it chose:
+  - **Packages:** psycopg 3, pydantic-settings, Uvicorn and Hatchling, besides the stack above. `npm` and `pip` use the official registries.
+  - **Row Level Security:** on for every table, with no policies, so Supabase's public API roles cannot read or change the data. This adds no tables or columns. Only the backend connects to the database, always with SSL.
+  - **Clinical record text fields** can be empty in the database until D9 decides which are required.
+  - **Head Radiologist seed:** adds the user, their `ACCESS_DASHBOARD` permission and both dashboards. It does nothing if a Head Radiologist already exists. The AD-14 permissions are added with F4 and F6.
 - **Setup:** Python 3.12; SQLAlchemy and Alembic with Supabase; JWT and bcrypt in FastAPI instead of Supabase Auth; plain CSS with the design tokens.
 
 ### Earlier decisions

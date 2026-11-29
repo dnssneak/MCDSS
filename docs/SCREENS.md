@@ -64,6 +64,7 @@ Screen codes (AU-01, PT-08 ...) are used in the plan, in code comments and in ve
 
 Notes:
 - Sample data in the designs (names, numbers, dates) is placeholder content. Build the layout and copy; fill data from the API.
+- Leave out "COMSATS University Islamabad, Wah Campus" wherever a design shows it, including GL-01 (`docs/DECISIONS.md`).
 - Upload limits (PNG/JPEG, 10 MB, 1024 px) shown in the designs are placeholders until D2 is decided. Session times (30 min, 2 min warning) are final.
 - The dark box labelled "Uploaded chest X-ray" in the boards only marks where an uploaded image appears. The app shows real uploads only; never add a sample X-ray image to the frontend.
 - The 8th-semester boards (AI analysis, reports, recommendations, scan & report history, X-ray comparison) are not in this kit. They stay in the design canvas: https://claude.ai/artifact/7xjS6E6jgcP7MAU6CapVDi
