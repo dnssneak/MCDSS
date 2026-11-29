@@ -1,7 +1,9 @@
-"""Dashboard numbers for the signed-in user's role (SFR-020)."""
+"""The dashboard for the signed-in user's role (UC-01 step 5, SFR-020)."""
 
 from fastapi import APIRouter, Depends
 
+from app.api.admin_dashboard import build_admin_dashboard
+from app.api.clinician_dashboard import build_clinician_dashboard
 from app.api.deps import CurrentUser, DbSession, require_permission
 from app.core.permissions import Action
 from app.models import Role
@@ -17,10 +19,9 @@ router = APIRouter(
 
 @router.get("")
 def read_dashboard(user: CurrentUser, session: DbSession) -> DashboardOut:
-    if user.role != Role.HEAD_RADIOLOGIST:
-        return DashboardOut(pending_registrations=None)
-    pending = dashboard_service.get_pending_registrations(session, user.user_id)
-    return DashboardOut(pending_registrations=pending)
+    if user.role == Role.HEAD_RADIOLOGIST:
+        return DashboardOut(admin=build_admin_dashboard(session, user))
+    return DashboardOut(clinician=build_clinician_dashboard(session, user))
 
 
 @router.post("/visit", status_code=204)

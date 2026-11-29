@@ -34,7 +34,7 @@ Use the ERD (figure 5.4, SRDS V2) with snake_case names. There are no implementa
 | `access_control` | permission_id, role, resource, action | The permissions on AD-14, plus `ACCESS_DASHBOARD`. |
 | `permissions` | user_id, permission_id, is_allowed | The ERD's PERMISSIONS link. `is_allowed` is the approved allow/deny value; a missing link means denied. |
 | `activity_log` | log_id, activity_type, activity_timestamp, details, user_id, patient_id (optional) | ERD: AppUser RECORDS ActivityLog (1 to many); ActivityLog LOGGED FOR Patient (0..1). For the actions listed in F7 (D5). Entries remain after a hard delete, so `patient_id` becomes empty when the patient is deleted. |
-| `change_request` | request_id, request_type, details, reason, status, requested_at, review_note, requested_by, patient_id (optional) | ERD: Radiologist SUBMITS ChangeRequest (1 to many); ChangeRequest CONCERNS Patient (0..1). X-ray requests and the reviewer have no links of their own in the ERD (see the D19 recommendation). |
+| `change_request` | request_id, request_type, details, reason, status, requested_at, review_note, requested_by, patient_id (optional) | ERD: Radiologist SUBMITS ChangeRequest (1 to many); ChangeRequest CONCERNS Patient (0..1). `details` is JSON text that includes the patient's name (`docs/DECISIONS.md`, 30 Nov 2026). The reviewer has no link of its own in the ERD (see the D19 recommendation). |
 | `clinician_dashboard` | dashboard_id, last_accessed, user_id | One for each radiologist, including the Head Radiologist. |
 | `admin_dashboard` | dashboard_id, pending_registrations, user_id | One for each Head Radiologist. |
 | `patient` | patient_id, patient_name, age, gender, created_at, created_by | `created_by` is the ERD's "Radiologist manages Patient". |
@@ -42,7 +42,7 @@ Use the ERD (figure 5.4, SRDS V2) with snake_case names. There are no implementa
 | `chest_xray` | patient_id, xray_id, image_path, image_format, uploaded_at, processing_status | Key: `(patient_id, xray_id)`. `processing_status` = `VALIDATED` in Phase 1. |
 | `diagnosis_history` | patient_id, history_id, examination_date, diagnosis_summary, dashboard_id (optional) | Key: `(patient_id, history_id)`. `dashboard_id` is the ERD's MONITORS (AdminDashboard 0..1 to many). Only the diagnoses a radiologist makes for a patient, and nothing else. It is not the activity log, which has its own table. |
 
-Deletes are hard deletes. Some designed details, including X-ray change requests and the `PT-...` and `XR-...` IDs, have no place in the ERD. Ask about them when building the feature, and only if they cannot work without extra storage (D19).
+Deletes are hard deletes. The `PT-...` and `XR-...` IDs come from each record's UUID, and X-ray requests keep the X-ray's UUID in `details` (`docs/DECISIONS.md`, 30 Nov 2026). Some other designed details have no place in the ERD. Ask about them when building the feature, and only if they cannot work without extra storage (D19).
 
 The Phase 1 patient History tab shows clinical records and X-ray uploads, read from `clinical_record` and `chest_xray`.
 
@@ -136,7 +136,7 @@ UC-04, SFR-017. Screens: AD-03, AD-04, AD-05, AD-06, AD-07, AD-08.
 - [x] Approve (AD-06): account becomes `APPROVED` with the default permissions, including the Assistant; email sent (D3).
 - [x] Reject (AD-07) needs a reason; the reason appears on the applicant's AU-05.
 - [x] A rejected request can be approved later.
-- [x] Each decision is written to the activity log. The pending count updates in the API, the sidebar and the Pending tab (F8 adds it to the dashboard).
+- [x] Each decision is written to the activity log. The pending count updates in the API, the sidebar, the Pending tab and the dashboard.
 
 **Claude Code verifies:**
 - **API:** approve and reject, reason required, and a Radiologist gets 403.
@@ -160,7 +160,7 @@ UC-04, SFR-018, AccessControl. Screens: AD-14, AD-15.
 - [ ] Saving changes them for that radiologist from their next request; the UI hides actions they lose.
 - [ ] The backend refuses any action whose permission is off (403).
 
-For features not built yet, check that permission when its feature is built, and then tick the last two boxes. So far, the API check covers the dashboard, and the sidebar hides Patients.
+For features not built yet, check that permission when its feature is built, and then tick the last two boxes. So far, the API check covers the dashboard and its patient, clinical record and X-ray data. The sidebar hides Patients, and the dashboard hides Add patient and the cards the radiologist cannot view.
 
 **Claude Code verifies:**
 - **API:** each available permission (on = allowed, off = 403), and a Radiologist cannot change permissions (403).
@@ -181,11 +181,11 @@ Check each logged action when its feature is built (F9 to F13), and then tick th
 
 ## F8 Dashboards
 SFR-020, ClinicianDashboard, AdminDashboard. Screens: RD-01, RD-02, AD-01, AD-02.
-- [ ] RD-01: my patients, chest X-rays and clinical records this week, pending change requests, recent patients, my change requests, recent X-rays. RD-02 when empty.
-- [ ] AD-01: pending registrations, pending change requests, active radiologists (with suspended count), added this week; waiting-for-decision queue; recent additions by radiologists; radiologist list. AD-02 when nothing is pending.
-- [ ] Numbers come from the API and match the database.
+- [x] RD-01: my patients, chest X-rays and clinical records this week, pending change requests, recent patients, my change requests, recent X-rays. RD-02 when empty.
+- [x] AD-01: pending registrations, pending change requests, active radiologists (with suspended count), added this week; waiting-for-decision queue; recent additions by radiologists; radiologist list. AD-02 when nothing is pending.
+- [x] Numbers come from the API and match the database.
 
-Check each count again when the feature that supplies it is built.
+Check each count again when the feature that supplies it is built. So far, the patient, clinical record, X-ray and change request numbers and lists have only been checked with temporary records.
 
 **Claude Code verifies:**
 - **API:** the available counts for each role match the database; signed-out users get 401; a Radiologist never receives the Head's data.

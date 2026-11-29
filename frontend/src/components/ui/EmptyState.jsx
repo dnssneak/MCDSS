@@ -1,7 +1,7 @@
-// Shown instead of a table when there is nothing to list. The button is optional.
+// Shown instead of a table when there is nothing to list. The button or link is optional.
 import { MEDIUM_ICON } from "./iconProps.js";
 
-export default function EmptyState({ icon: Icon, title, action, children }) {
+export default function EmptyState({ icon: Icon, title, action, link, children }) {
   return (
     <div className="mc-empty">
       <Icon {...MEDIUM_ICON} />
@@ -16,6 +16,7 @@ export default function EmptyState({ icon: Icon, title, action, children }) {
           {action.label}
         </button>
       )}
+      {link}
     </div>
   );
 }

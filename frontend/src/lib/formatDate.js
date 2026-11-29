@@ -10,9 +10,19 @@ const formatTime = (date) => `${pad(date.getHours())}:${pad(date.getMinutes())}`
 export const formatDateTime = (date, separator = ", ") =>
   `${formatDate(date)}${separator}${formatTime(date)}`;
 
+// For example "27 Nov".
+export const formatShortDate = (date) => `${date.getDate()} ${getName(date, { month: "short" })}`;
+
 // For example "27 Nov 14:05".
-export const formatShortDateTime = (date) =>
-  `${date.getDate()} ${getName(date, { month: "short" })} ${formatTime(date)}`;
+export const formatShortDateTime = (date, separator = " ") =>
+  `${formatShortDate(date)}${separator}${formatTime(date)}`;
+
+// The time if it was today, otherwise the date. The year is added if it was not this year.
+export function formatRecent(date) {
+  const today = new Date();
+  if (formatDate(date) === formatDate(today)) return formatTime(date);
+  return date.getFullYear() === today.getFullYear() ? formatShortDate(date) : formatDate(date);
+}
 
 export const formatLongDate = (date) =>
   `${getName(date, { weekday: "long" })}, ${formatDate(date)}`;

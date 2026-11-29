@@ -20,7 +20,7 @@ The team works one person at a time. This file is committed together with the co
 | F5 | Head Radiologist: radiologists, suspend, reactivate | Done | 2026-11-29 |
 | F6 | Head Radiologist: permissions | Built; check each permission with its feature (F9 to F15) | 2026-11-29 |
 | F7 | Activity log | Built; check each patient action with its feature (F9 to F13) | 2026-11-29 |
-| F8 | Dashboards (Radiologist and Head) | Not started | |
+| F8 | Dashboards (Radiologist and Head) | Built; check each count and list with its feature (F9 to F13) | 2026-11-30 |
 | F9 | Patients: add, list, search, view | Not started | |
 | F10 | Patient change requests and Head approval | Not started | |
 | F11 | Clinical records | Not started | |
@@ -59,6 +59,35 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-11-30 · Muhammad Yahya (git user) · F8
+
+**Asked:** build both dashboards in full, with options 1A, 2A, 3A and 4A.
+**Done:**
+- **Backend:** `GET /dashboard` returns separate content for each role, built in `api/admin_dashboard.py` and `api/clinician_dashboard.py` with a matching service for each. `change_request_service.py` reads change requests, `schemas/change_request.py` has the format of `details`, and `core/display_ids.py` makes the `PT` and `XR` IDs. No migrations, tables, columns or packages.
+- **Frontend:** RD-01, RD-02, AD-01 and AD-02 in `features/dashboard/`. The sidebar also counts change requests. Review opens the AD-05 panel, and the open request is now in the Registrations page's address. Added `Badge` and `formatCount`. `/patients/<id>` shows only a heading until F9.
+- **Fixed during the checks:** the Head's numbers now use one query (7 statements in total instead of 10), because the sidebar loads them on every page. Small links have larger tap areas on touch screens, and very long names in the top bar no longer make the page scroll sideways.
+**Verified by Claude Code:** used the real app with Supabase's PostgreSQL, but every table was a temporary one that only the test connection could see. The shared tables were only read: to count the existing records and copy the permission list. No emails were sent. Playwright used Chromium, with the clock set to 27 Nov 2026 to match the designs. The final results:
+- **API:** all 44 checks passed. They cover 401; 403 for a missing dashboard permission, a suspended sign-in and a radiologist using admin lists; each role's data; only their own patients; counts against the database; each view permission; week boundaries; hard deletes; a full queue; and the AD-03 and AD-09 lists, which share changed code. Over the internet to Supabase, one load took about 1.5s for the Head and 2.2s for a radiologist.
+- **Layout:** all 96 checks passed: 8 states at the 3 desktop and 8 mobile sizes, including empty cards and very long text, plus a check for the university text. Compared RD-01, RD-02, AD-01 and AD-02 with their PNGs, and RD-01 on a phone with `m-dashboard`, by eye. They match, except for sample values, the Assistant button (F15) and the phone table, which scrolls inside its card. Also looked at a selection of the other states, but not every size.
+- **Flows:** all 30 checks passed: links, the Review panel, approving a registration and the new counts, a failed load and Try again, each view permission, Add patient turned off, admin pages as a radiologist, the phone menu and signed-out users. There were no page errors or console warnings.
+- **Other desktop screens, before and after:** 40 of 45 screenshots were identical, and 5 differed by 1 to 3 faint pixels. Comparing the old build with itself also gave a 2-pixel difference in one screenshot, so this is rendering noise. Sidebar counts were hidden because the new one is expected. The old build was given the pending count in its old place in the API response.
+- **Not checked:** real patients, records, X-rays and change requests, because their features are not built. Also real phones, Safari, Firefox and simultaneous requests (the test API handled one at a time). The full F1 to F7 checks were not rerun. The temporary tables came from the models, not the migrations.
+**Cleanup:** stopped only the two test servers; the temporary tables disappeared with the connection. An earlier session's test server is still running on port 8010 and was left alone. The shared activity log gained two permission changes (30 Nov, 00:39) before this test server existed. They could be from port 8000 or 8010, and were left alone. Deleted the scripts and test builds. `npm init` created a `package.json` in the repository root by mistake; it was removed straight away. The screenshots were deleted after reporting.
+**Decisions:** display IDs, `ChangeRequest.details`, empty cards and view permissions (`docs/DECISIONS.md`, 30 Nov 2026). Smaller details are under "Dashboards (F8)" there.
+**Plan check:** all 3 F8 boxes are ticked, using temporary records. Check each count and list again with F9 to F13. F6's last two boxes and F7's first box stay open.
+**Git:** committed and pushed to main: `Add radiologist and Head dashboards`.
+**Next:** start F9 (patients) after the user's go-ahead. F9 must create the display IDs and write log details as `ID · patient name`. Ask about the PT-18 text (D19) first.
+
+### 2026-11-30 · Muhammad Yahya (git user) · F8 planning
+
+**Asked:** start the session. Then answered the first two F8 questions.
+**Done:** recorded the answers and listed the remaining F8 questions under "Open questions". No code was changed.
+**Verified by Claude Code:** nothing to run. Read the F8 screens, the screens that show IDs and change requests, the existing code and tables, and figures 3.1, 5.3, 5.4, 5.4.1, 5.4.3, 5.4.5, 5.6 and 5.7. Figure 5.6 has no change request states. Did not check the database.
+**Decisions:** build all of F8 now; "this week" means Monday to today in Pakistan time (`docs/DECISIONS.md`).
+**Plan check:** no F8 criteria met yet.
+**Git:** committed and pushed to main: `Add radiologist and Head dashboards`.
+**Next:** get answers to the F8 questions and a clear go-ahead, then build F8.
 
 ### 2026-11-29 · Muhammad Yahya (git user) · Web and mobile
 

@@ -1,5 +1,6 @@
 // AD-03 Registration requests (UC-04, SFR-017).
 import { useState } from "react";
+import { useSearchParams } from "react-router";
 import { useAdminCounts } from "../../../auth/AdminCounts.jsx";
 import PageLayout from "../../../components/layout/PageLayout.jsx";
 import Tabs from "../../../components/ui/Tabs.jsx";
@@ -8,7 +9,14 @@ import { REGISTRATION_TABS } from "./registrationTabs.js";
 
 export default function RegistrationsPage() {
   const [status, setStatus] = useState("PENDING");
+  const [, setSearchParams] = useSearchParams();
   const { pendingRegistrations } = useAdminCounts();
+
+  // Also clears the open request, so it does not open again on another tab.
+  function selectTab(next) {
+    setStatus(next);
+    setSearchParams({}, { replace: true });
+  }
 
   const tabs = Object.entries(REGISTRATION_TABS).map(([id, { label }]) => ({
     id,
@@ -23,7 +31,7 @@ export default function RegistrationsPage() {
           <p>Radiologists waiting for access. Check each applicant before you approve.</p>
         </div>
       </div>
-      <Tabs tabs={tabs} selected={status} onSelect={setStatus} />
+      <Tabs tabs={tabs} selected={status} onSelect={selectTab} />
       {/* The key clears the previous tab's rows. */}
       <RegistrationList key={status} status={status} />
     </PageLayout>

@@ -2,11 +2,16 @@
 
 import uuid
 from datetime import datetime
+from enum import StrEnum
 
 from sqlalchemy import DateTime, ForeignKey, String, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
+
+
+class ProcessingStatus(StrEnum):
+    VALIDATED = "VALIDATED"
 
 
 class ChestXRay(Base):

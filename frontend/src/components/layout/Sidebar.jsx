@@ -33,7 +33,12 @@ const ADMINISTRATION = [
     countName: "pendingRegistrations",
   },
   { to: "/admin/radiologists", label: "Radiologists", icon: Shield },
-  { to: "/admin/change-requests", label: "Change requests", icon: ClipboardCheck },
+  {
+    to: "/admin/change-requests",
+    label: "Change requests",
+    icon: ClipboardCheck,
+    countName: "pendingRequests",
+  },
   { to: "/admin/activity-log", label: "Activity log", icon: Clock },
 ];
 

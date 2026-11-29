@@ -1,6 +1,8 @@
-// One tab of registration requests (AD-03, AD-04), and the panel that opens from it.
+// One tab of registration requests (AD-03, AD-04), and the panel that opens from it. The
+// open request is in the URL, so the dashboard can link straight to it.
 import { UserCheck } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
+import { useSearchParams } from "react-router";
 import { getRegistrations } from "../../../api/registrations.js";
 import { useAdminCounts } from "../../../auth/AdminCounts.jsx";
 import EmptyState from "../../../components/ui/EmptyState.jsx";
@@ -15,12 +17,14 @@ export default function RegistrationList({ status }) {
   const load = useCallback(() => getRegistrations(status), [status]);
   const { data: registrations, error, loading, reload } = useLoad(load);
   const { refreshCounts } = useAdminCounts();
-  const [selected, setSelected] = useState(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedId = searchParams.get("request");
+  const selected = registrations?.find(({ user_id: id }) => id === selectedId);
   const tab = REGISTRATION_TABS[status];
 
   // Reloads every time, in case the request was decided somewhere else.
   function closeDrawer() {
-    setSelected(null);
+    setSearchParams({}, { replace: true });
     reload();
     refreshCounts();
   }
@@ -36,7 +40,9 @@ export default function RegistrationList({ status }) {
               registrations={registrations}
               tab={tab}
               selected={selected}
-              onSelect={setSelected}
+              onSelect={({ user_id: id }) =>
+                setSearchParams({ request: id }, { replace: true })
+              }
             />
           )}
           {registrations?.length === 0 && (

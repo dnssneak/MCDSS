@@ -28,6 +28,7 @@ export default function AppRoutes() {
         <Route element={<AppShell />}>
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/patients" element={<HeadingPage title="Patients" />} />
+          <Route path="/patients/:patientId" element={<HeadingPage title="Patient" />} />
           <Route path="/profile" element={<ProfilePage />} />
         </Route>
         <Route path="/admin" element={<RequireHead />}>

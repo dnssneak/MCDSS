@@ -1,4 +1,6 @@
 // Account status. APPROVED is shown as "Active" (DECISIONS.md).
+import Badge from "./Badge.jsx";
+
 const STATUSES = {
   PENDING: { tone: "warning", label: "Pending" },
   APPROVED: { tone: "success", label: "Active" },
@@ -7,11 +9,5 @@ const STATUSES = {
 };
 
 export default function StatusBadge({ status }) {
-  const { tone, label } = STATUSES[status];
-  return (
-    <span className={`mc-badge mc-badge--${tone}`}>
-      <span className="dot" />
-      {label}
-    </span>
-  );
+  return <Badge {...STATUSES[status]} />;
 }

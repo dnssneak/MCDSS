@@ -3,7 +3,7 @@
 import uuid
 from collections.abc import Sequence
 
-from sqlalchemy import case, func, or_, select
+from sqlalchemy import Select, case, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
@@ -19,21 +19,40 @@ LISTED = (AccountStatus.APPROVED, AccountStatus.SUSPENDED, AccountStatus.REJECTE
 Row = tuple[AppUser, int, ClinicianDashboard | None]
 
 
+PATIENT_COUNT = (
+    select(func.count())
+    .where(Patient.created_by == AppUser.user_id)
+    .correlate(AppUser)
+    .scalar_subquery()
+)
+
+
+def _build_query(*statuses: AccountStatus) -> Select[Row]:
+    """Each radiologist, with their number of patients and their dashboard."""
+    return (
+        select(AppUser, PATIENT_COUNT, ClinicianDashboard)
+        .outerjoin(ClinicianDashboard, ClinicianDashboard.user_id == AppUser.user_id)
+        .where(AppUser.role == Role.RADIOLOGIST, AppUser.account_status.in_(statuses))
+    )
+
+
+def list_by_patients(session: Session, limit: int) -> Sequence[Row]:
+    """Active and suspended radiologists, starting with the most patients (AD-01)."""
+    return session.execute(
+        _build_query(AccountStatus.APPROVED, AccountStatus.SUSPENDED)
+        .order_by(
+            PATIENT_COUNT.desc(),
+            ClinicianDashboard.last_accessed.desc().nulls_last(),
+            AppUser.full_name,
+        )
+        .limit(limit)
+    ).all()
+
+
 def list_radiologists(
     session: Session, status: AccountStatus | None, search: str
 ) -> Sequence[Row]:
-    """Each radiologist, with their number of patients and their dashboard."""
-    patients = (
-        select(func.count())
-        .where(Patient.created_by == AppUser.user_id)
-        .correlate(AppUser)
-        .scalar_subquery()
-    )
-    query = (
-        select(AppUser, patients, ClinicianDashboard)
-        .outerjoin(ClinicianDashboard, ClinicianDashboard.user_id == AppUser.user_id)
-        .where(AppUser.role == Role.RADIOLOGIST, AppUser.account_status.in_(LISTED))
-    )
+    query = _build_query(*LISTED)
     if status:
         query = query.where(AppUser.account_status == status)
     if search:

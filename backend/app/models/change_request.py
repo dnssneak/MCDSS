@@ -2,6 +2,7 @@
 
 import uuid
 from datetime import datetime
+from enum import StrEnum
 
 from sqlalchemy import DateTime, ForeignKey, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column
@@ -9,11 +10,24 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.db.base import Base
 
 
+class RequestType(StrEnum):
+    UPDATE_PATIENT = "UPDATE_PATIENT"
+    DELETE_PATIENT = "DELETE_PATIENT"
+    DELETE_CHEST_XRAY = "DELETE_CHEST_XRAY"
+
+
+class RequestStatus(StrEnum):
+    PENDING = "PENDING"
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
+
+
 class ChangeRequest(Base):
     __tablename__ = "change_request"
 
     request_id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     request_type: Mapped[str] = mapped_column(String)
+    # JSON text: ChangeRequestDetails in schemas/change_request.py.
     details: Mapped[str] = mapped_column(Text)
     reason: Mapped[str | None] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String)

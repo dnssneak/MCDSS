@@ -3,9 +3,14 @@
 
 /* Long emails, names and reasons wrap instead of spilling out */
 body { overflow-wrap: break-word; }
-.phead .id, .phead .id > div, .mc-pagehead > div, .drawer__head .grow, .toast .grow, .timeline li > span { min-width: 0; }
-.phead h1, .drawer__head h2, .mc-modal__head h2, .mc-empty h3, .msg p, .lede, .toast .grow, .timeline li > span { overflow-wrap: anywhere; }
+.phead .id, .phead .id > div, .mc-pagehead > div, .drawer__head .grow, .toast .grow, .timeline li > span, .mc-queue__item > div { min-width: 0; }
+.phead h1, .drawer__head h2, .mc-modal__head h2, .mc-empty h3, .msg p, .lede, .toast .grow, .timeline li > span, .mc-queue__item > div { overflow-wrap: anywhere; }
 .mc-empty h3 { max-width: 100%; }
+
+/* The top bar has one line, so a very long name ends with "..." */
+.mc-user, .mc-user .who { min-width: 0; }
+.mc-user .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mc-user .mc-avatar { flex: none; }
 
 /* Dialogs taller than the window scroll from their top. Short ones stay centred. */
 .modal-page { place-items: start; overflow-y: auto; }
@@ -26,6 +31,8 @@ dialog.menu-page { position: fixed; inset: 0; width: 100%; height: 100%; max-wid
   .mc-input, .mc-select, .mc-textarea { font-size: 16px; }
   /* A larger area to tap, without moving anything */
   .back, .mc-auth .mc-link { padding-block: var(--space-2); margin-block: calc(-1 * var(--space-2)); }
+  .mc-metric a.s { padding-block: var(--space-1); margin-block: calc(-1 * var(--space-1)); }
+  .mc-table .name a { padding-block: var(--space-1); }
   .mc-check { padding-block: 5px; margin-block: -5px; }
   .toast .x { padding: 10px; margin: -8px -8px -8px auto; }
 }

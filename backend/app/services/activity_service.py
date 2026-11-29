@@ -36,6 +36,12 @@ def describe_account(user: AppUser) -> str:
     return f"{user.full_name} ({user.email})"
 
 
+def split_record(details: str) -> tuple[str, str]:
+    """Patient work is logged as "ID · patient name" (AD-23). IDs never contain " · "."""
+    display_id, _, patient_name = details.partition(" · ")
+    return display_id, patient_name
+
+
 def record_activity(
     session: Session, user_id: uuid.UUID, activity_type: ActivityType, details: str
 ) -> None:

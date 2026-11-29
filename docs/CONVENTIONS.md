@@ -62,7 +62,7 @@ backend/
 ├── alembic/versions/         one file per table or change, e.g. 0006_Patient.py
 └── app/
     ├── main.py               creates the app, mounts routers, CORS
-    ├── core/                 config.py (settings from .env), security.py (bcrypt, password rules), tokens.py (JWT), permissions.py (names and groups), local_time.py (Pakistan time), errors.py
+    ├── core/                 config.py (settings from .env), security.py (bcrypt, password rules), tokens.py (JWT), permissions.py (names and groups), local_time.py (Pakistan time), display_ids.py (PT and XR IDs), errors.py
     ├── db/                   session.py, base.py
     ├── models/               SQLAlchemy models, following the ERD: app_user.py, patient.py ...
     ├── schemas/              Pydantic request/response models, one file per resource
@@ -70,6 +70,8 @@ backend/
     │   ├── deps.py           current_user, require_role, require_permission
     │   ├── session_cookie.py starts and ends sessions
     │   ├── radiologist_detail.py collects the data for AD-11
+    │   ├── admin_dashboard.py    collects the data for AD-01
+    │   ├── clinician_dashboard.py collects the data for RD-01
     │   └── routes/           auth.py, admin_*.py, patients.py, clinical_records.py, xrays.py, chat.py
     ├── services/             business rules: account_service.py, patient_service.py, xray_validation.py, activity_service.py, assistant_service.py, email_service.py
     ├── llm/                  provider adapter for the Assistant (D1)

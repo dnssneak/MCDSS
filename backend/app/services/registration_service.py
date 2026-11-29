@@ -21,13 +21,15 @@ NEWEST_FIRST = {
 }
 
 
-def list_registrations(session: Session, status: AccountStatus) -> Sequence[AppUser]:
+def list_registrations(
+    session: Session, status: AccountStatus, limit: int | None = None
+) -> Sequence[AppUser]:
     query = select(AppUser).where(
         AppUser.role == Role.RADIOLOGIST, AppUser.account_status == status
     )
     if status in NEWEST_FIRST:
         query = query.order_by(NEWEST_FIRST[status])
-    return session.scalars(query.order_by(AppUser.full_name)).all()
+    return session.scalars(query.order_by(AppUser.full_name).limit(limit)).all()
 
 
 def approve(session: Session, head: AppUser, user_id: uuid.UUID) -> AppUser:

@@ -1,4 +1,4 @@
-"""Dashboard values saved in the database: pendingRegistrations and lastAccessed."""
+"""Saves the dashboard values: pendingRegistrations and lastAccessed."""
 
 import uuid
 from datetime import UTC, datetime
@@ -33,9 +33,3 @@ def record_visit(session: Session, user_id: uuid.UUID) -> None:
         .values(last_accessed=datetime.now(UTC))
     )
     session.commit()
-
-
-def get_pending_registrations(session: Session, user_id: uuid.UUID) -> int:
-    return session.scalars(
-        select(AdminDashboard.pending_registrations).where(AdminDashboard.user_id == user_id)
-    ).one()

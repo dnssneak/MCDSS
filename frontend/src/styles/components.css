@@ -89,9 +89,11 @@
 /* Card / panel / metric */
 .mc-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); min-width: 0; }
 .mc-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--border); }
-.mc-card__head h3 { margin: 0; font: 600 15px/22px var(--font-sans); }
+.mc-card__head h3, .mc-toolbar h3 { margin: 0; font: 600 15px/22px var(--font-sans); }
 .mc-card__body { padding: var(--space-5); }
 .mc-card__foot { display: flex; justify-content: flex-end; padding: var(--space-4) var(--space-5); border-top: 1px solid var(--border); background: var(--surface); border-radius: 0 0 var(--radius-md) var(--radius-md); }
+.mc-card__empty { padding: var(--space-4) var(--space-5); font-size: 13px; line-height: 20px; color: var(--text-muted); }
+.mc-table-wrap .mc-card__empty { padding-inline: var(--space-4); }
 .mc-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-4); }
 .mc-metric { padding: var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: var(--space-1); }
 .mc-metric .k { font: 500 13px/18px var(--font-sans); color: var(--text-muted); }
@@ -122,6 +124,8 @@
 .mc-table tbody tr[aria-selected="true"] { background: var(--primary-tint); box-shadow: inset 2px 0 0 var(--primary); }
 .mc-table .id { font: 400 13px/20px var(--font-mono); color: var(--text-muted); }
 .mc-table .name { font-weight: 500; color: var(--text); }
+.mc-table .name a { color: inherit; text-decoration: none; }
+.mc-table .name a:hover { text-decoration: underline; }
 .mc-table .actions { text-align: right; white-space: nowrap; }
 .mc-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
 
@@ -165,6 +169,7 @@ dialog.modal-page, dialog.drawer-page { width: 100%; height: 100%; max-width: no
 .mc-queue__item { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2) var(--space-4); padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--border); align-items: center; }
 .mc-queue__item:last-child { border-bottom: 0; }
 .mc-queue__item .who { font: 500 14px/22px var(--font-sans); }
+.mc-queue__item .who .mc-badge { margin-left: 6px; }
 .mc-queue__item .what { font-size: 13px; line-height: 20px; color: var(--text-muted); }
 .mc-queue__item .what .mono { color: var(--text); }
 .mc-diff { grid-column: 1 / -1; display: grid; grid-template-columns: 120px 1fr 1fr; gap: 2px var(--space-3); font-size: 12px; line-height: 18px; padding: var(--space-2) var(--space-3); background: var(--surface); border-radius: var(--radius-sm); }
