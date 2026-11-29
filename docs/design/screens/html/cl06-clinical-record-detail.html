@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-06 Clinical record detail</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/mcdss-components.css">
+<link rel="stylesheet" href="../css/mcdss-screens.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+
+
+<div class="mc-shell" style="font-family: var(--font-sans); color: var(--text)">
+
+
+<aside class="mc-sidebar" aria-label="Main navigation" style="width: 240px; min-height: 100vh; box-sizing: border-box; font-family: var(--font-sans)">
+<div style="padding: 4px 8px 8px">
+
+<span class="logo" style="font-family: var(--font-sans)">
+<svg width="32" height="32" viewBox="0 0 40 40" role="img" aria-label="MCDSS logo">
+<rect width="40" height="40" rx="10" fill="#057A7A"></rect>
+<g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 7v12"></path>
+<path d="M15 11.5h10"></path>
+<path d="M20 19l-3.2 3M20 19l3.2 3"></path>
+<path d="M16.8 18.6C12.6 18.4 9.5 23 9.5 28.2c0 3 1.4 4.6 3.7 4.6c2.4 0 3.6-1.5 3.6-4.2z"></path>
+<path d="M23.2 18.6c4.2-.2 7.3 4.4 7.3 9.6c0 3-1.4 4.6-3.7 4.6c-2.4 0-3.6-1.5-3.6-4.2z"></path>
+</g>
+</svg>
+
+<span class="wm"><b>MCDSS</b><span>Clinical Decision Support</span></span>
+
+</span>
+</div>
+<nav class="mc-nav">
+<span class="overline" style="color: var(--text-muted); text-transform: uppercase">Clinical</span>
+
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"></path></svg>Dashboard</a>
+
+<a href="#" aria-current="page"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Patients</a>
+
+</nav>
+
+<nav class="mc-nav foot">
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8"></path></svg>My profile</a>
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5l-5-5M21 12H9"></path></svg>Sign out</a>
+</nav>
+</aside>
+
+<div class="mc-main">
+
+
+<header class="mc-topbar" style="font-family: var(--font-sans)">
+<button class="mc-btn mc-btn--secondary mc-btn--icon menu-btn" type="button" aria-label="Open menu"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+<span class="crumbs"><span class="lead-crumb">Patients / </span><b>Ayesha Khan</b></span>
+<div class="mc-user">
+<span class="who" style="text-align: right"><span style="font-weight: 500">Dr Sana Malik</span><span class="role">Radiologist</span></span>
+<span class="mc-avatar" aria-hidden="true">SM</span>
+</div>
+</header>
+
+<main class="mc-content">
+
+
+<div class="stack-4" style="font-family: var(--font-sans); color: var(--text)">
+<a class="back" href="pt01-patients.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l-7-7l7-7M19 12H5"></path></svg>Patients</a>
+<div class="phead">
+<div class="id"><span class="av">AK</span><div><h1>Ayesha Khan</h1><div class="meta"><span class="mono">PT-2026-00148</span><span>46 years</span><span>Female</span><span>Added 27 Nov 2026 by Dr Sana Malik</span></div></div></div>
+
+
+<div class="mc-row"><a class="mc-btn mc-btn--secondary" href="pt10-request-update.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.17 6.81a2.83 2.83 0 0 0-4-4L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4"></path></svg>Request update</a><button class="mc-btn mc-btn--secondary" type="button" style="color: var(--error-text)"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Request deletion</button></div>
+
+</div>
+<div class="mc-tabs" role="tablist">
+<button role="tab" type="button" aria-selected="false">Overview</button><button role="tab" type="button" aria-selected="true">Clinical records (2)</button><button role="tab" type="button" aria-selected="false">Chest X-rays (2)</button><button role="tab" type="button" aria-selected="false">History</button>
+</div>
+</div>
+
+</main>
+</div>
+<div class="scrim" aria-hidden="true"></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cr">
+<div class="drawer__head"><div class="grow"><span class="ov">Clinical record · <span class="mono" style="text-transform: none">CR-00291</span></span><h2 id="cr">27 Nov 2026, 13:58</h2><span class="cap">Added by Dr Sana Malik</span></div><button class="mc-btn mc-btn--ghost mc-btn--icon" type="button" aria-label="Close"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div>
+<div class="drawer__body">
+<section class="stack-2"><h3 class="ov">Vital signs</h3>
+<dl class="mc-dl"><dt>Temperature</dt><dd class="num">38.6 °C</dd><dt>Heart rate</dt><dd class="num">104 bpm</dd><dt>Blood pressure</dt><dd class="num">118/76 mmHg</dd><dt>Respiratory rate</dt><dd class="num">24 /min</dd><dt>SpO₂</dt><dd class="num">93 %</dd></dl></section>
+<section class="stack-2"><h3 class="ov">Symptoms</h3><p class="small">Productive cough for 5 days, fever, right-sided chest pain on breathing.</p></section>
+<section class="stack-2"><h3 class="ov">Smoking status</h3><p class="small">Never smoked</p></section>
+<section class="stack-2"><h3 class="ov">Lab results</h3><dl class="mc-dl"><dt>WBC</dt><dd class="num">14.2 ×10⁹/L</dd><dt>CRP</dt><dd class="num">86 mg/L</dd></dl></section>
+<section class="stack-2"><h3 class="ov">Medical history</h3><p class="small">Type 2 diabetes for 6 years, on metformin. No previous TB. No known drug allergies.</p></section>
+</div>
+<div class="drawer__foot"><button class="mc-btn mc-btn--secondary" type="button">Close</button></div>
+</aside>
+</div>
+
+</body>
+</html>

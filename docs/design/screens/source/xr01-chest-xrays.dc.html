@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>XR-01 Chest X-rays</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="mc-shell" style="font-family: var(--font-sans); color: var(--text)">
+<dc-import name="Sidebar" role="radiologist" active="patients" hint-size="240px,100%"></dc-import>
+<div class="mc-main">
+<dc-import name="Topbar" section="Patients" page="Ayesha Khan" hint-size="100%,56px"></dc-import>
+<main class="mc-content">
+<dc-import name="PatientHead" tab="xrays" hint-size="100%,170px"></dc-import>
+<div class="between"><h3 style="font: 600 15px/22px var(--font-sans)">Chest X-rays</h3><a class="mc-btn mc-btn--primary mc-btn--sm" href="xr03-upload.dc.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5l-5 5M12 3v12"></path></svg>Upload chest X-ray</a></div>
+<div class="thumbgrid">
+<a class="xcard" href="xr12-viewer.dc.html"><div class="img"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230B1214'/%3E%3Ctext x='256' y='262' fill='%239FB0B5' font-family='IBM Plex Sans,sans-serif' font-size='22' text-anchor='middle'%3EUploaded chest X-ray%3C/text%3E%3C/svg%3E" alt="Chest X-ray XR-00311"></div><div class="body"><div class="between"><span class="mono" style="font-weight: 500">XR-00311</span><span class="mc-badge mc-badge--success"><span class="dot"></span>Validated</span></div><span class="muted">27 Nov 2026, 14:05 · Dr Sana Malik</span><span class="mono cap">ayesha_khan_pa.png · 3.8 MB</span></div></a>
+<a class="xcard" href="xr12-viewer.dc.html"><div class="img"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230B1214'/%3E%3Ctext x='256' y='262' fill='%239FB0B5' font-family='IBM Plex Sans,sans-serif' font-size='22' text-anchor='middle'%3EUploaded chest X-ray%3C/text%3E%3C/svg%3E" alt="Chest X-ray XR-00198"></div><div class="body"><div class="between"><span class="mono" style="font-weight: 500">XR-00198</span><span class="mc-badge mc-badge--success"><span class="dot"></span>Validated</span></div><span class="muted">14 Aug 2026, 10:11 · Dr Nadia Iqbal</span><span class="mono cap">ak_routine_0814.jpg · 2.1 MB</span></div></a>
+</div>
+</main>
+</div>
+<a class="fab" href="ch02-assistant.dc.html" aria-label="Open assistant" title="Assistant"><svg class="mc-icon bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5h6a5 5 0 0 1 5 5v1.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-1.5a5 5 0 0 1 5-5zM12 7.5V5.2M12 1.6v3M10.5 3.1h3M2 12.5v2M22 12.5v2M10 16.2c1.2.8 2.8.8 4 0"></path><path class="eyes" d="M9.5 11.6v1.6M14.5 11.6v1.6" stroke-width="2.4"></path></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":950}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PT-08 Patient detail</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/mcdss-components.css">
+<link rel="stylesheet" href="../css/mcdss-screens.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+
+
+<div class="mc-shell" style="font-family: var(--font-sans); color: var(--text)">
+
+
+<aside class="mc-sidebar" aria-label="Main navigation" style="width: 240px; min-height: 100vh; box-sizing: border-box; font-family: var(--font-sans)">
+<div style="padding: 4px 8px 8px">
+
+<span class="logo" style="font-family: var(--font-sans)">
+<svg width="32" height="32" viewBox="0 0 40 40" role="img" aria-label="MCDSS logo">
+<rect width="40" height="40" rx="10" fill="#057A7A"></rect>
+<g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 7v12"></path>
+<path d="M15 11.5h10"></path>
+<path d="M20 19l-3.2 3M20 19l3.2 3"></path>
+<path d="M16.8 18.6C12.6 18.4 9.5 23 9.5 28.2c0 3 1.4 4.6 3.7 4.6c2.4 0 3.6-1.5 3.6-4.2z"></path>
+<path d="M23.2 18.6c4.2-.2 7.3 4.4 7.3 9.6c0 3-1.4 4.6-3.7 4.6c-2.4 0-3.6-1.5-3.6-4.2z"></path>
+</g>
+</svg>
+
+<span class="wm"><b>MCDSS</b><span>Clinical Decision Support</span></span>
+
+</span>
+</div>
+<nav class="mc-nav">
+<span class="overline" style="color: var(--text-muted); text-transform: uppercase">Clinical</span>
+
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"></path></svg>Dashboard</a>
+
+<a href="#" aria-current="page"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Patients</a>
+
+</nav>
+
+<nav class="mc-nav foot">
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8"></path></svg>My profile</a>
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5l-5-5M21 12H9"></path></svg>Sign out</a>
+</nav>
+</aside>
+
+<div class="mc-main">
+
+
+<header class="mc-topbar" style="font-family: var(--font-sans)">
+<button class="mc-btn mc-btn--secondary mc-btn--icon menu-btn" type="button" aria-label="Open menu"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+<span class="crumbs"><span class="lead-crumb">Patients / </span><b>Ayesha Khan</b></span>
+<div class="mc-user">
+<span class="who" style="text-align: right"><span style="font-weight: 500">Dr Sana Malik</span><span class="role">Radiologist</span></span>
+<span class="mc-avatar" aria-hidden="true">SM</span>
+</div>
+</header>
+
+<main class="mc-content">
+
+
+<div class="stack-4" style="font-family: var(--font-sans); color: var(--text)">
+<a class="back" href="pt01-patients.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l-7-7l7-7M19 12H5"></path></svg>Patients</a>
+<div class="phead">
+<div class="id"><span class="av">AK</span><div><h1>Ayesha Khan</h1><div class="meta"><span class="mono">PT-2026-00148</span><span>46 years</span><span>Female</span><span>Added 27 Nov 2026 by Dr Sana Malik</span></div></div></div>
+
+
+<div class="mc-row"><a class="mc-btn mc-btn--secondary" href="pt10-request-update.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.17 6.81a2.83 2.83 0 0 0-4-4L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4"></path></svg>Request update</a><button class="mc-btn mc-btn--secondary" type="button" style="color: var(--error-text)"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Request deletion</button></div>
+
+</div>
+<div class="mc-tabs" role="tablist">
+<button role="tab" type="button" aria-selected="true">Overview</button><button role="tab" type="button" aria-selected="false">Clinical records (2)</button><button role="tab" type="button" aria-selected="false">Chest X-rays (2)</button><button role="tab" type="button" aria-selected="false">History</button>
+</div>
+</div>
+
+<div class="split">
+<div class="stack-6">
+<div class="mc-card">
+<div class="mc-card__head"><h3>Latest clinical record</h3><span class="cap">27 Nov 2026, 13:58</span></div>
+<div class="mc-card__body stack-4">
+<div class="cols3">
+<div><span class="cap">Temperature</span><div class="num" style="font-size: 18px; line-height: 26px; font-weight: 500">38.6 <span class="cap">°C</span></div></div>
+<div><span class="cap">Heart rate</span><div class="num" style="font-size: 18px; line-height: 26px; font-weight: 500">104 <span class="cap">bpm</span></div></div>
+<div><span class="cap">Blood pressure</span><div class="num" style="font-size: 18px; line-height: 26px; font-weight: 500">118/76 <span class="cap">mmHg</span></div></div>
+<div><span class="cap">Respiratory rate</span><div class="num" style="font-size: 18px; line-height: 26px; font-weight: 500">24 <span class="cap">/min</span></div></div>
+<div><span class="cap">SpO₂</span><div class="num" style="font-size: 18px; line-height: 26px; font-weight: 500">93 <span class="cap">%</span></div></div>
+<div><span class="cap">Smoking status</span><div style="font-size: 15px; line-height: 26px; font-weight: 500">Never smoked</div></div>
+</div>
+<dl class="mc-dl"><dt>Symptoms</dt><dd>Productive cough for 5 days, fever, right-sided chest pain on breathing</dd><dt>Lab results</dt><dd>WBC 14.2 ×10⁹/L, CRP 86 mg/L</dd></dl>
+<a class="mc-btn mc-btn--ghost mc-btn--sm" href="cl01-clinical-records.html" style="align-self: flex-start">All clinical records</a>
+</div>
+</div>
+<div class="mc-card">
+<div class="mc-card__head"><h3>Latest chest X-ray</h3><span class="mc-badge mc-badge--success"><span class="dot"></span>Validated</span></div>
+<div class="mc-card__body" style="display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 20px; align-items: start">
+<div style="background: var(--viewer-bg); border-radius: 8px; overflow: hidden; aspect-ratio: 1 / 1"><img class="xr" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230B1214'/%3E%3Ctext x='256' y='262' fill='%239FB0B5' font-family='IBM Plex Sans,sans-serif' font-size='22' text-anchor='middle'%3EUploaded chest X-ray%3C/text%3E%3C/svg%3E" alt="Chest X-ray XR-00311 thumbnail"></div>
+<div class="stack-2"><dl class="mc-dl"><dt>X-ray ID</dt><dd class="mono">XR-00311</dd><dt>File</dt><dd class="mono">ayesha_khan_pa.png · 3.8 MB</dd><dt>Uploaded</dt><dd>27 Nov 2026, 14:05</dd></dl>
+<a class="mc-btn mc-btn--secondary mc-btn--sm" href="xr12-viewer.html" style="align-self: flex-start">Open viewer</a></div>
+</div>
+</div>
+</div>
+<div class="stack-6">
+<div class="mc-card"><div class="mc-card__head"><h3>Add to this patient</h3></div><div class="mc-card__body stack-2">
+<a class="mc-btn mc-btn--secondary mc-btn--block" href="cl03-add-clinical-record.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"></path></svg>Add clinical record</a>
+<a class="mc-btn mc-btn--secondary mc-btn--block" href="xr03-upload.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5l-5 5M12 3v12"></path></svg>Upload chest X-ray</a>
+</div></div>
+<div class="mc-card"><div class="mc-card__head"><h3>Patient details</h3></div><div class="mc-card__body"><dl class="mc-dl"><dt>Name</dt><dd>Ayesha Khan</dd><dt>Patient ID</dt><dd class="mono">PT-2026-00148</dd><dt>Age</dt><dd>46 years</dd><dt>Gender</dt><dd>Female</dd><dt>Added by</dt><dd>Dr Sana Malik</dd><dt>Added</dt><dd>27 Nov 2026, 13:58</dd></dl></div></div>
+</div>
+</div>
+</main>
+</div>
+<a class="fab" href="ch02-assistant.html" aria-label="Open assistant" title="Assistant"><svg class="mc-icon bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5h6a5 5 0 0 1 5 5v1.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-1.5a5 5 0 0 1 5-5zM12 7.5V5.2M12 1.6v3M10.5 3.1h3M2 12.5v2M22 12.5v2M10 16.2c1.2.8 2.8.8 4 0"></path><path class="eyes" d="M9.5 11.6v1.6M14.5 11.6v1.6" stroke-width="2.4"></path></svg></a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" style="font-family: var(--font-sans); color: var(--text)">
+<div class="sheet__head"><span class="ov">UC-01 exceptions</span><h1>Sign in states</h1><p>Shown inside the sign-in card (AU-01). Alerts sit above the fields; field errors sit under the field.</p></div>
+<div class="cells">
+
+<div class="cell"><div class="tag"><code>AU-02</code>Field errors</div>
+<div class="frame">
+<div class="mc-field"><label class="mc-label" for="e2">Email</label><input class="mc-input" id="e2" type="email" value="sana.malik@" aria-invalid="true"><span class="mc-error">Enter a full email address, for example name@hospital.pk.</span></div>
+<div class="mc-field"><label class="mc-label" for="p2">Password</label><input class="mc-input" id="p2" type="password" aria-invalid="true"><span class="mc-error">Enter your password.</span></div>
+<button class="mc-btn mc-btn--primary mc-btn--block mc-btn--lg" type="button">Sign in</button>
+</div></div>
+
+<div class="cell"><div class="tag"><code>AU-03</code>Wrong email or password</div>
+<div class="frame">
+<div class="mc-alert mc-alert--error" role="alert"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 8v4M12 16h.01"></path></svg><div><strong>Email or password is incorrect</strong><p>Check both and try again, or reset your password.</p></div></div>
+<div class="mc-field"><label class="mc-label" for="e3">Email</label><input class="mc-input" id="e3" type="email" value="sana.malik@hospital.pk"></div>
+<div class="mc-field"><label class="mc-label" for="p3">Password</label><input class="mc-input" id="p3" type="password"></div>
+<button class="mc-btn mc-btn--primary mc-btn--block mc-btn--lg" type="button">Sign in</button>
+</div></div>
+
+<div class="cell"><div class="tag"><code>AU-04</code>Account awaiting approval</div>
+<div class="frame">
+<div class="mc-alert mc-alert--warning" role="alert"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 6v6l4 2"></path></svg><div><strong>Your registration is awaiting approval</strong><p>The Head Radiologist has not reviewed your request yet. You will receive an email when it is approved.</p></div></div>
+<div class="mc-field"><label class="mc-label" for="e4">Email</label><input class="mc-input" id="e4" type="email" value="bilal.ahmed@hospital.pk"></div>
+<div class="mc-field"><label class="mc-label" for="p4">Password</label><input class="mc-input" id="p4" type="password"></div>
+<button class="mc-btn mc-btn--primary mc-btn--block mc-btn--lg" type="button">Sign in</button>
+</div></div>
+
+<div class="cell"><div class="tag"><code>AU-05</code>Registration rejected</div>
+<div class="frame">
+<div class="mc-alert mc-alert--error" role="alert"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 8v4M12 16h.01"></path></svg><div><strong>Your registration was not approved</strong><p>Reason given: Could not confirm that you work in the radiology department. Contact the radiology department for help.</p></div></div>
+<div class="mc-field"><label class="mc-label" for="e5">Email</label><input class="mc-input" id="e5" type="email" value="kamran.ali@hospital.pk"></div>
+<div class="mc-field"><label class="mc-label" for="p5">Password</label><input class="mc-input" id="p5" type="password"></div>
+<button class="mc-btn mc-btn--primary mc-btn--block mc-btn--lg" type="button">Sign in</button>
+</div></div>
+
+<div class="cell"><div class="tag"><code>AU-06</code>Account suspended</div>
+<div class="frame">
+<div class="mc-alert mc-alert--error" role="alert"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M4.9 4.9l14.2 14.2"></path></svg><div><strong>Your account is suspended</strong><p>The Head Radiologist suspended this account on 24 Nov 2026. Contact them to restore access.</p></div></div>
+<div class="mc-field"><label class="mc-label" for="e6">Email</label><input class="mc-input" id="e6" type="email" value="hamza.qureshi@hospital.pk"></div>
+<div class="mc-field"><label class="mc-label" for="p6">Password</label><input class="mc-input" id="p6" type="password"></div>
+<button class="mc-btn mc-btn--primary mc-btn--block mc-btn--lg" type="button">Sign in</button>
+</div></div>
+
+<div class="cell"><div class="tag"><code>AU-07</code>Signing in</div>
+<div class="frame">
+<div class="mc-field"><label class="mc-label" for="e7">Email</label><input class="mc-input" id="e7" type="email" value="sana.malik@hospital.pk" disabled></div>
+<div class="mc-field"><label class="mc-label" for="p7">Password</label><input class="mc-input" id="p7" type="password" value="password1" disabled></div>
+<button class="mc-btn mc-btn--primary mc-btn--block mc-btn--lg" type="button" aria-busy="true"><span class="mc-spinner" aria-hidden="true"></span>Signing in</button>
+</div></div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1150}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

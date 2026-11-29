@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin dialogs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/mcdss-components.css">
+<link rel="stylesheet" href="../css/mcdss-screens.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+
+
+<div class="sheet" style="font-family: var(--font-sans); color: var(--text)">
+<div class="sheet__head"><span class="ov">UC-04, change requests</span><h1>Admin dialogs</h1><p>Each dialog names the person or patient it affects. Shown centred over the page with the scrim.</p></div>
+<div class="cells cells--wide">
+
+<div class="cell"><div class="tag"><code>AD-06</code>Approve registration</div>
+<div class="frame frame--scrim"><div class="mc-modal" role="dialog" aria-modal="true" aria-labelledby="m1">
+<div class="mc-modal__head"><h2 id="m1">Approve this registration?</h2></div>
+<div class="mc-modal__body"><div class="who-box"><b>Dr Bilal Ahmed</b><span class="muted">bilal.ahmed@hospital.pk</span></div><p>They can sign in straight away with the default radiologist permissions. An email with your decision is sent to them.</p></div>
+<div class="mc-modal__foot"><button class="mc-btn mc-btn--secondary" type="button">Cancel</button><button class="mc-btn mc-btn--primary" type="button">Approve registration</button></div>
+</div></div></div>
+
+<div class="cell"><div class="tag"><code>AD-07</code>Reject registration</div>
+<div class="frame frame--scrim"><div class="mc-modal" role="dialog" aria-modal="true" aria-labelledby="m2">
+<div class="mc-modal__head"><h2 id="m2">Reject this registration?</h2></div>
+<div class="mc-modal__body"><div class="who-box"><b>Dr Mehwish Riaz</b><span class="muted">mehwish.riaz@hospital.pk</span></div>
+<div class="mc-field"><label class="mc-label" for="r2">Reason <span class="req">(shown to the applicant)</span></label><textarea class="mc-textarea" id="r2" rows="3">Could not confirm that you work in the radiology department.</textarea></div></div>
+<div class="mc-modal__foot"><button class="mc-btn mc-btn--secondary" type="button">Cancel</button><button class="mc-btn mc-btn--danger" type="button">Reject registration</button></div>
+</div></div></div>
+
+<div class="cell"><div class="tag"><code>AD-12</code>Suspend account</div>
+<div class="frame frame--scrim"><div class="mc-modal" role="dialog" aria-modal="true" aria-labelledby="m3">
+<div class="mc-modal__head"><h2 id="m3">Suspend Dr Hamza Qureshi?</h2></div>
+<div class="mc-modal__body"><p>They are signed out at once and cannot sign in until you reactivate the account. Their 16 patients and all records stay as they are.</p>
+<div class="mc-field"><label class="mc-label" for="r3">Reason <span class="req">(shown to the radiologist)</span></label><textarea class="mc-textarea" id="r3" rows="2">Pending review of uploads made on 22 Nov.</textarea></div></div>
+<div class="mc-modal__foot"><button class="mc-btn mc-btn--secondary" type="button">Cancel</button><button class="mc-btn mc-btn--danger" type="button">Suspend account</button></div>
+</div></div></div>
+
+<div class="cell"><div class="tag"><code>AD-28</code>Reactivate account</div>
+<div class="frame frame--scrim"><div class="mc-modal" role="dialog" aria-modal="true" aria-labelledby="m4">
+<div class="mc-modal__head"><h2 id="m4">Reactivate Dr Hamza Qureshi?</h2></div>
+<div class="mc-modal__body"><div class="who-box"><b>Dr Hamza Qureshi</b><span>Suspended 24 Nov 2026 by Dr Farah Siddiqui</span></div><p>They can sign in again with the permissions they had before.</p></div>
+<div class="mc-modal__foot"><button class="mc-btn mc-btn--secondary" type="button">Cancel</button><button class="mc-btn mc-btn--primary" type="button">Reactivate account</button></div>
+</div></div></div>
+
+<div class="cell"><div class="tag"><code>AD-20</code>Approve change request (deletion)</div>
+<div class="frame frame--scrim"><div class="mc-modal" role="dialog" aria-modal="true" aria-labelledby="m5">
+<div class="mc-modal__head"><h2 id="m5">Delete Zainab Ali?</h2></div>
+<div class="mc-modal__body"><div class="who-box"><b>Zainab Ali</b><span class="mono">PT-2026-00142</span><span class="muted">Requested by Dr Nadia Iqbal: duplicate of PT-2026-00139</span></div><p>This removes the patient, 1 clinical record and 1 chest X-ray. It cannot be undone.</p></div>
+<div class="mc-modal__foot"><button class="mc-btn mc-btn--secondary" type="button">Cancel</button><button class="mc-btn mc-btn--danger" type="button">Approve and delete</button></div>
+</div></div></div>
+
+<div class="cell"><div class="tag"><code>AD-21</code>Reject change request</div>
+<div class="frame frame--scrim"><div class="mc-modal" role="dialog" aria-modal="true" aria-labelledby="m6">
+<div class="mc-modal__head"><h2 id="m6">Reject this request?</h2></div>
+<div class="mc-modal__body"><div class="who-box"><b>Update Tariq Mehmood</b><span class="muted">Requested by Dr Sana Malik</span></div>
+<div class="mc-field"><label class="mc-label" for="r6">Reason <span class="req">(shown to the radiologist)</span></label><textarea class="mc-textarea" id="r6" rows="3">Please attach the CNIC number in the clinical notes first.</textarea></div><p class="small muted">The patient record stays as it is.</p></div>
+<div class="mc-modal__foot"><button class="mc-btn mc-btn--secondary" type="button">Cancel</button><button class="mc-btn mc-btn--danger" type="button">Reject request</button></div>
+</div></div></div>
+
+</div>
+</div>
+
+</body>
+</html>

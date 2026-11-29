@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patient states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" style="font-family: var(--font-sans); color: var(--text)">
+<div class="sheet__head"><span class="ov">UC-05</span><h1>Patient states</h1><p>Empty states, form errors, banners on the patient page, dialogs and toasts.</p></div>
+
+<h2 class="group">Empty and not found</h2>
+<div class="cells">
+<div class="cell"><div class="tag"><code>PT-02</code>No patients yet</div><div class="frame frame--flush"><div class="mc-empty"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg><h3>No patients yet</h3><p>Patients you add appear here.</p><a class="mc-btn mc-btn--primary mc-btn--sm" href="pt04-add-patient.dc.html">Add patient</a></div></div></div>
+<div class="cell"><div class="tag"><code>PT-03</code>No search results</div><div class="frame frame--flush"><div class="mc-empty"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3a8 8 0 1 0 0 16a8 8 0 1 0 0-16M21 21l-4.3-4.3"></path></svg><h3>No patients match "Rashid"</h3><p>Search by full name or patient ID, for example PT-2026-00148.</p><button class="mc-btn mc-btn--secondary mc-btn--sm" type="button">Clear search</button></div></div></div>
+<div class="cell"><div class="tag"><code>PT-09</code>Patient not found</div><div class="frame frame--flush"><div class="mc-empty"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 8v4M12 16h.01"></path></svg><h3>Patient not found</h3><p>No patient has the ID PT-2026-00099, or it was deleted.</p><a class="mc-btn mc-btn--secondary mc-btn--sm" href="pt01-patients.dc.html">Back to patients</a></div></div></div>
+<div class="cell"><div class="tag"><code>PT-16</code>No history yet</div><div class="frame frame--flush"><div class="mc-empty"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9a9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l4 2"></path></svg><h3>No history yet</h3><p>Clinical records and chest X-rays for this patient will be listed here by date.</p><div class="mc-row"><a class="mc-btn mc-btn--secondary mc-btn--sm" href="cl03-add-clinical-record.dc.html">Add clinical record</a><a class="mc-btn mc-btn--secondary mc-btn--sm" href="xr03-upload.dc.html">Upload chest X-ray</a></div></div></div></div>
+</div>
+
+<h2 class="group">Form errors</h2>
+<div class="cells">
+<div class="cell"><div class="tag"><code>PT-05</code>Add patient: field errors</div><div class="frame">
+<div class="mc-field"><label class="mc-label" for="a1">Patient name</label><input class="mc-input" id="a1" type="text" aria-invalid="true"><span class="mc-error">Enter the patient's name.</span></div>
+<div class="mc-field"><label class="mc-label" for="a2">Age</label><div class="mc-affix"><input class="mc-input" id="a2" type="number" value="146" aria-invalid="true"><span class="unit">years</span></div><span class="mc-error">Age must be between 0 and 120 years.</span></div>
+<div class="mc-field"><span class="mc-label">Gender</span><div class="mc-row" style="gap: 20px"><label class="mc-check"><input type="radio" name="g1">Female</label><label class="mc-check"><input type="radio" name="g1">Male</label><label class="mc-check"><input type="radio" name="g1">Other</label></div><span class="mc-error">Choose a gender.</span></div>
+</div></div>
+<div class="cell"><div class="tag"><code>PT-06</code>Possible duplicate patient</div><div class="frame">
+<div class="mc-alert mc-alert--warning" role="alert"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"></path></svg><div><strong>A patient with these details already exists</strong><p>Ayesha Khan, 46, Female · <span class="mono">PT-2026-00148</span>, added 27 Nov 2026. Open that record, or save anyway if this is a different person.</p></div></div>
+<div class="mc-row" style="justify-content: flex-end"><a class="mc-btn mc-btn--secondary" href="pt08-patient-detail.dc.html">Open existing patient</a><button class="mc-btn mc-btn--primary" type="button">Save anyway</button></div>
+</div></div>
+</div>
+
+<h2 class="group">Banners on the patient page</h2>
+<div class="cells cells--wide">
+<div class="cell"><div class="tag"><code>PT-13</code>Change awaiting approval</div><div class="frame frame--flush">
+<div class="banner banner--warning" style="border-bottom: 0"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 6v6l4 2"></path></svg><span class="grow"><b>Update awaiting approval.</b> You asked to change age from 54 to 55 on 26 Nov, 16:40. Update and deletion are paused until the Head Radiologist decides.</span></div>
+</div></div>
+<div class="cell"><div class="tag"><code>PT-14</code>Change request rejected</div><div class="frame frame--flush">
+<div class="banner banner--error" style="border-bottom: 0"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 8v4M12 16h.01"></path></svg><span class="grow"><b>Update rejected</b> by Dr Farah Siddiqui on 27 Nov, 09:14. Reason: Please attach the CNIC number in the clinical notes first.</span><button class="mc-btn mc-btn--ghost mc-btn--sm" type="button">Dismiss</button></div>
+</div></div>
+</div>
+
+<h2 class="group">Dialogs</h2>
+<div class="cells cells--wide">
+<div class="cell"><div class="tag"><code>PT-11</code>Request patient deletion</div>
+<div class="frame frame--scrim"><div class="mc-modal" role="dialog" aria-modal="true" aria-labelledby="d1">
+<div class="mc-modal__head"><h2 id="d1">Request deletion of Zainab Ali?</h2></div>
+<div class="mc-modal__body"><div class="who-box"><b>Zainab Ali</b><span class="mono">PT-2026-00142</span><span class="muted">1 clinical record, 1 chest X-ray</span></div>
+<div class="mc-field"><label class="mc-label" for="r1">Reason <span class="req">(required)</span></label><textarea class="mc-textarea" id="r1" rows="3">Duplicate of PT-2026-00139, added twice at registration.</textarea></div>
+<p class="small muted">Nothing is deleted until the Head Radiologist approves.</p></div>
+<div class="mc-modal__foot"><button class="mc-btn mc-btn--secondary" type="button">Cancel</button><button class="mc-btn mc-btn--danger" type="button">Send deletion request</button></div>
+</div></div></div>
+<div class="cell"><div class="tag"><code>PT-18</code>Delete patient (Head Radiologist)</div>
+<div class="frame frame--scrim"><div class="mc-modal" role="dialog" aria-modal="true" aria-labelledby="d2">
+<div class="mc-modal__head"><h2 id="d2">Delete Zainab Ali?</h2></div>
+<div class="mc-modal__body"><div class="who-box"><b>Zainab Ali</b><span class="mono">PT-2026-00142</span><span class="muted">Added by Dr Nadia Iqbal · 1 clinical record, 1 chest X-ray</span></div><p>The patient and all their records are removed. This cannot be undone and is recorded in the activity log.</p></div>
+<div class="mc-modal__foot"><button class="mc-btn mc-btn--secondary" type="button">Cancel</button><button class="mc-btn mc-btn--danger" type="button">Delete patient</button></div>
+</div></div></div>
+</div>
+
+<h2 class="group">Toasts</h2>
+<div class="cells">
+<div class="cell"><div class="tag"><code>PT-07</code>Patient added</div><div class="toast" role="status"><svg class="mc-icon md t-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M9 12l2 2l4-4"></path></svg><div class="grow"><b>Ayesha Khan added</b><span class="muted">Patient ID <span class="mono">PT-2026-00148</span></span></div><button class="x" type="button" aria-label="Dismiss"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div></div>
+<div class="cell"><div class="tag"><code>PT-12</code>Change request sent</div><div class="toast" role="status"><svg class="mc-icon md t-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M9 12l2 2l4-4"></path></svg><div class="grow"><b>Request sent to the Head Radiologist</b><span class="muted">The record changes after they approve.</span></div><button class="x" type="button" aria-label="Dismiss"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div></div>
+<div class="cell"><div class="tag"><code>PT-19</code>Patient updated (Head Radiologist)</div><div class="toast" role="status"><svg class="mc-icon md t-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M9 12l2 2l4-4"></path></svg><div class="grow"><b>Ayesha Khan updated</b></div><button class="x" type="button" aria-label="Dismiss"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1750}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

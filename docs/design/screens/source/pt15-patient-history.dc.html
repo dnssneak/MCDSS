@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PT-15 Patient history</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="mc-shell" style="font-family: var(--font-sans); color: var(--text)">
+<dc-import name="Sidebar" role="radiologist" active="patients" hint-size="240px,100%"></dc-import>
+<div class="mc-main">
+<dc-import name="Topbar" section="Patients" page="Ayesha Khan" hint-size="100%,56px"></dc-import>
+<main class="mc-content">
+<dc-import name="PatientHead" tab="history" hint-size="100%,170px"></dc-import>
+<div class="mc-card">
+<div class="mc-toolbar"><h3 style="font: 600 15px/22px var(--font-sans)">History</h3><span class="grow"></span><select class="mc-select" aria-label="Show" style="width: 200px"><option>All events</option><option>Clinical records</option><option>Chest X-rays</option><option>Record changes</option></select></div>
+<ul class="timeline">
+<li><time>27 Nov 2026 14:05</time><span class="ic"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 7a2 2 0 1 0 0 4a2 2 0 1 0 0-4M21 15l-3.09-3.09a2 2 0 0 0-2.82 0L6 21"></path></svg></span><span><b>Chest X-ray uploaded</b> <span class="mono">XR-00311</span>, validated · Dr Sana Malik</span></li>
+<li><time>27 Nov 2026 13:58</time><span class="ic"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"></path></svg></span><span><b>Clinical record added</b> Temp 38.6 °C, HR 104 bpm, SpO₂ 93 % · Dr Sana Malik</span></li>
+<li><time>27 Nov 2026 13:52</time><span class="ic"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></span><span><b>Patient added</b> <span class="mono">PT-2026-00148</span> · Dr Sana Malik</span></li>
+<li><time>14 Aug 2026 10:11</time><span class="ic"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 7a2 2 0 1 0 0 4a2 2 0 1 0 0-4M21 15l-3.09-3.09a2 2 0 0 0-2.82 0L6 21"></path></svg></span><span><b>Chest X-ray uploaded</b> <span class="mono">XR-00198</span>, validated · Dr Nadia Iqbal</span></li>
+<li><time>14 Aug 2026 10:02</time><span class="ic"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"></path></svg></span><span><b>Clinical record added</b> Routine pre-employment check, no symptoms · Dr Nadia Iqbal</span></li>
+</ul>
+</div>
+</main>
+</div>
+<a class="fab" href="ch02-assistant.dc.html" aria-label="Open assistant" title="Assistant"><svg class="mc-icon bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5h6a5 5 0 0 1 5 5v1.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-1.5a5 5 0 0 1 5-5zM12 7.5V5.2M12 1.6v3M10.5 3.1h3M2 12.5v2M22 12.5v2M10 16.2c1.2.8 2.8.8 4 0"></path><path class="eyes" d="M9.5 11.6v1.6M14.5 11.6v1.6" stroke-width="2.4"></path></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1050}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

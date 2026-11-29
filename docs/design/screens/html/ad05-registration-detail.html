@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AD-05 Registration request detail</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/mcdss-components.css">
+<link rel="stylesheet" href="../css/mcdss-screens.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+
+
+<div class="mc-shell" style="font-family: var(--font-sans); color: var(--text)">
+
+
+<aside class="mc-sidebar" aria-label="Main navigation" style="width: 240px; min-height: 100vh; box-sizing: border-box; font-family: var(--font-sans)">
+<div style="padding: 4px 8px 8px">
+
+<span class="logo" style="font-family: var(--font-sans)">
+<svg width="32" height="32" viewBox="0 0 40 40" role="img" aria-label="MCDSS logo">
+<rect width="40" height="40" rx="10" fill="#057A7A"></rect>
+<g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 7v12"></path>
+<path d="M15 11.5h10"></path>
+<path d="M20 19l-3.2 3M20 19l3.2 3"></path>
+<path d="M16.8 18.6C12.6 18.4 9.5 23 9.5 28.2c0 3 1.4 4.6 3.7 4.6c2.4 0 3.6-1.5 3.6-4.2z"></path>
+<path d="M23.2 18.6c4.2-.2 7.3 4.4 7.3 9.6c0 3-1.4 4.6-3.7 4.6c-2.4 0-3.6-1.5-3.6-4.2z"></path>
+</g>
+</svg>
+
+<span class="wm"><b>MCDSS</b><span>Clinical Decision Support</span></span>
+
+</span>
+</div>
+<nav class="mc-nav">
+<span class="overline" style="color: var(--text-muted); text-transform: uppercase">Clinical</span>
+
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"></path></svg>Dashboard</a>
+
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Patients</a>
+
+</nav>
+
+<nav class="mc-nav">
+<span class="overline" style="color: var(--text-muted); text-transform: uppercase">Administration</span>
+
+<a href="#" aria-current="page"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8M16 11l2 2l4-4"></path></svg>Registrations<span class="count">2</span></a>
+
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>Radiologists</a>
+
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2l4-4"></path></svg>Change requests<span class="count">3</span></a>
+
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 6v6l4 2"></path></svg>Activity log</a>
+
+</nav>
+
+<nav class="mc-nav foot">
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8"></path></svg>My profile</a>
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5l-5-5M21 12H9"></path></svg>Sign out</a>
+</nav>
+</aside>
+
+<div class="mc-main">
+
+
+<header class="mc-topbar" style="font-family: var(--font-sans)">
+<button class="mc-btn mc-btn--secondary mc-btn--icon menu-btn" type="button" aria-label="Open menu"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+<span class="crumbs"><span class="lead-crumb">Administration / </span><b>Registrations</b></span>
+<div class="mc-user">
+<span class="who" style="text-align: right"><span style="font-weight: 500">Dr Farah Siddiqui</span><span class="role">Head Radiologist</span></span>
+<span class="mc-avatar" aria-hidden="true">FS</span>
+</div>
+</header>
+
+<main class="mc-content">
+<div class="mc-pagehead"><div><h1>Registration requests</h1><p>Radiologists waiting for access. Check each applicant before you approve.</p></div></div>
+<div class="mc-table-wrap">
+<table class="mc-table">
+<thead><tr><th>Applicant</th><th>Sent</th><th>Status</th></tr></thead>
+<tbody>
+<tr aria-selected="true"><td class="name">Dr Bilal Ahmed</td><td>27 Nov 2026, 14:05</td><td><span class="mc-badge mc-badge--warning"><span class="dot"></span>Pending</span></td></tr>
+<tr><td class="name">Dr Mehwish Riaz</td><td>26 Nov 2026, 09:31</td><td><span class="mc-badge mc-badge--warning"><span class="dot"></span>Pending</span></td></tr>
+</tbody></table>
+</div>
+</main>
+</div>
+<div class="scrim" aria-hidden="true"></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dt">
+<div class="drawer__head"><div class="grow"><span class="ov">Registration request</span><h2 id="dt">Dr Bilal Ahmed</h2></div><button class="mc-btn mc-btn--ghost mc-btn--icon" type="button" aria-label="Close"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div>
+<div class="drawer__body">
+<span class="mc-badge mc-badge--warning" style="align-self: flex-start"><span class="dot"></span>Pending</span>
+<dl class="mc-dl">
+<dt>Full name</dt><dd>Dr Bilal Ahmed</dd>
+<dt>Work email</dt><dd>bilal.ahmed@hospital.pk</dd>
+
+<dt>Requested role</dt><dd>Radiologist</dd>
+<dt>Sent</dt><dd>27 Nov 2026, 14:05</dd>
+</dl>
+<div class="mc-alert mc-alert--info"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 16v-4M12 8h.01"></path></svg><div><p>Approving gives this person access with the default radiologist permissions. You can change them later. They will receive an email with your decision.</p></div></div>
+</div>
+<div class="drawer__foot"><button class="mc-btn mc-btn--secondary" type="button">Reject</button><button class="mc-btn mc-btn--primary" type="button">Approve registration</button></div>
+</aside>
+</div>
+
+</body>
+</html>

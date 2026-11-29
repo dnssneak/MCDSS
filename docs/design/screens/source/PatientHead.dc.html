@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patient header and tabs</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="stack-4" style="font-family: var(--font-sans); color: var(--text)">
+<a class="back" href="pt01-patients.dc.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l-7-7l7-7M19 12H5"></path></svg>Patients</a>
+<div class="phead">
+<div class="id"><span class="av">AK</span><div><h1>Ayesha Khan</h1><div class="meta"><span class="mono">PT-2026-00148</span><span>46 years</span><span>Female</span><span>Added 27 Nov 2026 by Dr Sana Malik</span></div></div></div>
+<sc-if value="{{isHead}}" hint-placeholder-val="{{ false }}">
+<div class="mc-row"><a class="mc-btn mc-btn--secondary" href="pt17-edit-patient.dc.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.17 6.81a2.83 2.83 0 0 0-4-4L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4"></path></svg>Edit patient</a><button class="mc-btn mc-btn--secondary" type="button" style="color: var(--error-text)"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Delete patient</button></div>
+</sc-if>
+<sc-if value="{{isRad}}" hint-placeholder-val="{{ true }}">
+<div class="mc-row"><a class="mc-btn mc-btn--secondary" href="pt10-request-update.dc.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.17 6.81a2.83 2.83 0 0 0-4-4L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4"></path></svg>Request update</a><button class="mc-btn mc-btn--secondary" type="button" style="color: var(--error-text)"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Request deletion</button></div>
+</sc-if>
+</div>
+<div class="mc-tabs" role="tablist">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" type="button" aria-selected="{{t.sel}}">{{t.label}}</button></sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tab":{"editor":"enum","options":["overview","clinical","xrays","history","analyses","reports"],"default":"overview"},"role":{"editor":"enum","options":["radiologist","head"],"default":"radiologist"},"sem8":{"editor":"boolean","default":false},"$preview":{"width":1040,"height":200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tab = this.props.tab ?? 'overview';
+    const role = this.props.role ?? 'radiologist';
+    const list = [['overview', 'Overview'], ['clinical', 'Clinical records (2)'], ['xrays', 'Chest X-rays (2)'], ['history', 'History']];
+    if (this.props.sem8) { list.push(['analyses', 'Analyses (1)']); list.push(['reports', 'Reports (1)']); }
+    return {
+      tabs: list.map(([k, label]) => ({ label, sel: k === tab ? 'true' : 'false' })),
+      isHead: role === 'head',
+      isRad: role !== 'head'
+    };
+  }
+}
+</script>
+</body>
+</html>

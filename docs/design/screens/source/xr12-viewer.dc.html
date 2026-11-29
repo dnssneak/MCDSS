@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>XR-12 Chest X-ray viewer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="mc-shell" style="font-family: var(--font-sans); color: var(--text)">
+<dc-import name="Sidebar" role="radiologist" active="patients" hint-size="240px,100%"></dc-import>
+<div class="mc-main">
+<dc-import name="Topbar" section="Ayesha Khan" page="XR-00311" hint-size="100%,56px"></dc-import>
+<main class="mc-content">
+<a class="back" href="xr01-chest-xrays.dc.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l-7-7l7-7M19 12H5"></path></svg>Ayesha Khan · Chest X-rays</a>
+<div class="mc-pagehead"><div><h1>Chest X-ray <span class="mono" style="font-size: 22px; font-weight: 500">XR-00311</span></h1><p>Ayesha Khan · <span class="mono">PT-2026-00148</span> · uploaded 27 Nov 2026, 14:05</p></div><span class="mc-badge mc-badge--success"><span class="dot"></span>Validated</span></div>
+<div class="split">
+<div class="mc-viewer">
+<div class="viewer-tools">
+<button type="button"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3a8 8 0 1 0 0 16a8 8 0 1 0 0-16M21 21l-4.3-4.3M11 8v6M8 11h6"></path></svg>Zoom in</button>
+<button type="button"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3a8 8 0 1 0 0 16a8 8 0 1 0 0-16M21 21l-4.3-4.3M8 11h6"></path></svg>Zoom out</button>
+<button type="button" aria-pressed="true">Fit</button>
+<button type="button"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"></path></svg>Full screen</button>
+<span class="zoom">Fit · 38%</span>
+</div>
+<div class="mc-viewer__img"><img class="xr" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230B1214'/%3E%3Ctext x='256' y='262' fill='%239FB0B5' font-family='IBM Plex Sans,sans-serif' font-size='22' text-anchor='middle'%3EUploaded chest X-ray%3C/text%3E%3C/svg%3E" alt="Chest X-ray XR-00311 of Ayesha Khan"></div>
+<div class="mc-viewer__meta"><span><b>Ayesha Khan</b> · PT-2026-00148</span><span>XR-00311 · 27 Nov 2026 14:05</span></div>
+</div>
+<div class="stack-6">
+<div class="mc-card"><div class="mc-card__head"><h3>Image details</h3></div><div class="mc-card__body"><dl class="mc-dl">
+<dt>X-ray ID</dt><dd class="mono">XR-00311</dd>
+<dt>File</dt><dd class="mono" style="overflow-wrap: anywhere">ayesha_khan_pa.png</dd>
+<dt>Format</dt><dd>PNG</dd>
+<dt>Dimensions</dt><dd class="mono">2048 × 2048 px</dd>
+<dt>Size</dt><dd>3.8 MB</dd>
+<dt>Uploaded by</dt><dd>Dr Sana Malik</dd>
+<dt>Status</dt><dd><span class="mc-badge mc-badge--success"><span class="dot"></span>Validated</span></dd>
+</dl></div></div>
+<div class="mc-card"><div class="mc-card__head"><h3>Validation checks</h3></div><div class="mc-card__body">
+<ul class="mc-checks" style="font-size: 13px; line-height: 20px; gap: 6px">
+<li class="ok"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>PNG format accepted</li>
+<li class="ok"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>File opens correctly</li>
+<li class="ok"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>3.8 MB, under the 10 MB limit</li>
+<li class="ok"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>2048 × 2048 px, above 1024 × 1024 px</li>
+</ul></div></div>
+<button class="mc-btn mc-btn--secondary" type="button" style="color: var(--error-text); align-self: flex-start"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Request deletion</button>
+</div>
+</div>
+</main>
+</div>
+<a class="fab" href="ch02-assistant.dc.html" aria-label="Open assistant" title="Assistant"><svg class="mc-icon bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5h6a5 5 0 0 1 5 5v1.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-1.5a5 5 0 0 1 5-5zM12 7.5V5.2M12 1.6v3M10.5 3.1h3M2 12.5v2M22 12.5v2M10 16.2c1.2.8 2.8.8 4 0"></path><path class="eyes" d="M9.5 11.6v1.6M14.5 11.6v1.6" stroke-width="2.4"></path></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1050}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

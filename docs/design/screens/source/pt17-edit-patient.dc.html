@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PT-17 Edit patient (Head Radiologist)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="mc-shell" style="font-family: var(--font-sans); color: var(--text)">
+<dc-import name="Sidebar" role="head" active="patients" hint-size="240px,100%"></dc-import>
+<div class="mc-main">
+<dc-import name="Topbar" section="Patients" page="Ayesha Khan" user="Dr Farah Siddiqui" role="Head Radiologist" initials="FS" hint-size="100%,56px"></dc-import>
+<main class="mc-content">
+<a class="back" href="pt08-patient-detail.dc.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l-7-7l7-7M19 12H5"></path></svg>Ayesha Khan</a>
+<div class="formwrap">
+<div class="mc-pagehead"><div><h1>Edit patient</h1><p>Ayesha Khan · <span class="mono">PT-2026-00148</span> · added by Dr Sana Malik</p></div></div>
+<div class="mc-alert mc-alert--info"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 16v-4M12 8h.01"></path></svg><div><p>As Head Radiologist your changes save straight away. They are recorded in the activity log.</p></div></div>
+<form class="mc-card" action="#">
+<div class="mc-card__body stack-4">
+<div class="mc-field"><label class="mc-label" for="pn">Patient name</label><input class="mc-input" id="pn" type="text" value="Ayesha Khan"></div>
+<div class="mc-form-grid">
+<div class="mc-field"><label class="mc-label" for="age">Age</label><div class="mc-affix"><input class="mc-input" id="age" type="number" value="46"><span class="unit">years</span></div></div>
+<fieldset class="mc-fieldset" style="gap: 8px"><legend class="mc-label" style="font: 500 13px/18px var(--font-sans); margin-bottom: 6px">Gender</legend>
+<div class="mc-row" style="gap: 20px; height: 36px"><label class="mc-check"><input type="radio" name="g" checked>Female</label><label class="mc-check"><input type="radio" name="g">Male</label><label class="mc-check"><input type="radio" name="g">Other</label></div></fieldset>
+</div>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 8px; padding: 16px 20px; border-top: 1px solid var(--border); background: var(--surface); border-radius: 0 0 12px 12px"><a class="mc-btn mc-btn--secondary" href="pt08-patient-detail.dc.html">Cancel</a><button class="mc-btn mc-btn--primary" type="button">Save changes</button></div>
+</form>
+</div>
+</main>
+</div>
+<a class="fab" href="ch02-assistant.dc.html" aria-label="Open assistant" title="Assistant"><svg class="mc-icon bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5h6a5 5 0 0 1 5 5v1.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-1.5a5 5 0 0 1 5-5zM12 7.5V5.2M12 1.6v3M10.5 3.1h3M2 12.5v2M22 12.5v2M10 16.2c1.2.8 2.8.8 4 0"></path><path class="eyes" d="M9.5 11.6v1.6M14.5 11.6v1.6" stroke-width="2.4"></path></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1050}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

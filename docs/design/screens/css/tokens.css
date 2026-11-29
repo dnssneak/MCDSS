@@ -1,0 +1,75 @@
+/* MCDSS — generated from tokens.json */
+:root, [data-theme="light"] {
+  --primary: #069494;
+  --primary-strong: #057A7A;
+  --primary-stronger: #046C6C;
+  --primary-tint: #E6F4F4;
+  --on-primary: #FFFFFF;
+  --on-primary-muted: #D2ECEC;
+  --bg: #FFFFFF;
+  --surface: #F7FAFA;
+  --surface-sunken: #F0F4F5;
+  --text: #1F2A2E;
+  --text-muted: #5B6B70;
+  --text-disabled: #8FA3A8;
+  --border: #D9E3E5;
+  --border-strong: #7E8F94;
+  --success: #16A34A;
+  --success-text: #15803D;
+  --success-tint: #F0FDF4;
+  --warning: #D97706;
+  --warning-text: #B45309;
+  --warning-tint: #FFFBEB;
+  --error: #DC2626;
+  --error-text: #B91C1C;
+  --error-tint: #FEF2F2;
+  --info: #0284C7;
+  --info-text: #0369A1;
+  --info-tint: #F0F9FF;
+  --viewer-bg: #0B1214;
+  --viewer-text: #E6EEF0;
+  --viewer-muted: #9FB0B5;
+  --viewer-line: rgba(230, 238, 240, 0.12);
+  --overlay: rgba(31, 42, 46, 0.48);
+  --shadow-sm: 0 1px 2px rgba(16, 24, 28, 0.06);
+  --shadow-md: 0 4px 12px rgba(16, 24, 28, 0.08);
+  --shadow-lg: 0 12px 32px rgba(16, 24, 28, 0.16);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --control-sm: 32px;
+  --control-md: 36px;
+  --control-lg: 44px;
+  --topbar-height: 56px;
+  --sidebar-width: 240px;
+  --chat-width: 380px;
+  --content-max: 1280px;
+  --form-max: 720px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+.page-title { font-family: var(--font-sans); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
+.section-title { font-family: var(--font-sans); font-size: 18px; line-height: 26px; font-weight: 600; }
+.subsection-title { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 600; }
+.body { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 400; }
+.body-sm { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 500; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 400; }
+.overline { font-family: var(--font-sans); font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; }
+.metric { font-family: var(--font-sans); font-size: 28px; line-height: 34px; font-weight: 500; }
+.mono { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 400; }

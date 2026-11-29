@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Register states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" style="font-family: var(--font-sans); color: var(--text)">
+<div class="sheet__head"><span class="ov">UC-02 exceptions</span><h1>Register states</h1><p>Shown inside the register card (AU-08). The request is not sent until every error is fixed.</p></div>
+<div class="cells">
+<div class="cell"><div class="tag"><code>AU-09</code>Field errors</div>
+<div class="frame">
+<div class="mc-alert mc-alert--error" role="alert"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 8v4M12 16h.01"></path></svg><div><strong>Fix 3 fields to send your request</strong></div></div>
+<div class="mc-field"><label class="mc-label" for="n9">Full name</label><input class="mc-input" id="n9" type="text" aria-invalid="true"><span class="mc-error">Enter your full name.</span></div>
+<div class="mc-field"><label class="mc-label" for="p9">Password</label><input class="mc-input" id="p9" type="password" value="radio" aria-invalid="true">
+<div class="strength"><div class="bars"><span class="mid" style="background: var(--error)"></span><span></span><span></span><span></span></div><span class="cap">Strength: weak.</span></div>
+<div class="pwcard"><span class="pwcard__t">Password must have</span><ul><li><span class="box"></span>At least 10 characters</li><li><span class="box"></span>Upper and lower case</li><li><span class="box"></span>A number</li><li><span class="box"></span>A symbol</li></ul></div></div>
+<div class="mc-field"><label class="mc-label" for="c9">Confirm password</label><input class="mc-input" id="c9" type="password" value="radio1" aria-invalid="true"><span class="mc-error">Passwords do not match.</span></div>
+</div></div>
+
+<div class="cell"><div class="tag"><code>AU-10</code>Email already registered</div>
+<div class="frame">
+<div class="mc-field"><label class="mc-label" for="e10">Work email</label><input class="mc-input" id="e10" type="email" value="sana.malik@hospital.pk" aria-invalid="true"><span class="mc-error">An account already uses this email.</span><div class="mc-row" style="gap: 16px; font-size: 13px; line-height: 20px"><a class="mc-link" href="au01-sign-in.dc.html">Sign in instead</a><a class="mc-link" href="au12-forgot-password.dc.html">Reset password</a></div></div>
+<button class="mc-btn mc-btn--primary mc-btn--lg mc-btn--block" type="button">Send registration request</button>
+</div></div>
+
+<div class="cell"><div class="tag"><code>AU-08</code>Sending request</div>
+<div class="frame">
+<div class="mc-field"><label class="mc-label" for="e11">Work email</label><input class="mc-input" id="e11" type="email" value="bilal.ahmed@hospital.pk" disabled></div>
+<button class="mc-btn mc-btn--primary mc-btn--lg mc-btn--block" type="button" aria-busy="true"><span class="mc-spinner" aria-hidden="true"></span>Sending request</button>
+</div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

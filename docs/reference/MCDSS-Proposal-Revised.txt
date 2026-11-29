@@ -1,0 +1,231 @@
+                                 FYP Proposal Submission Form – FA’22 & onwards
+
+
+                                 DO NOT SUBMIT HANDWRITTEN FORM                                              FYP/CUI/CS-WAH/015
+
+
+
+
+ * Project Title:
+ (150 characters)
+                                                              Multimodal Clinical Decision Support System with Chest X-Ray Diagnosis, Patient
+                                                                                     Data Fusion and Visual Explanation
+
+________________________________________________________________________________________________________________________________________________________________________
+
+
+ * Which real world problem                                 Our system addresses challenges faced by radiology departments by combining chest X-ray
+ shall be solved by this FYP?                               analysis with relevant patient information, including age, symptoms, vital signs and medical
+                                                            history. Image only classifiers may overlook important clinical context, which can affect the
+                                                            interpretation of their predictions. Radiologists also need an organized way to manage patient
+ (800 characters)                                           records, review previous diagnoses and handle diagnostic workflows efficiently. The
+                                                            proposed system provides AI assisted chest X-ray assessment, visual heatmaps and
+                                                            guideline supported explanations. It also maintains patient history and diagnosis records and
+                                                            provides a dedicated admin portal through which the head radiologist can approve radiologist
+                                                            registrations and manage access permissions. These features aim to support clinical review,
+                                                            improve record management and organize departmental workflows.
+
+
+
+________________________________________________________________________________________________________________________________________________________________________
+
+
+
+ Detail of Project Members:                                       1: CIIT/FA23-BAI-020/WAH                    Muhammad Yahya Tamimy
+
+                                                                  2: CIIT/FA23-BAI-031/WAH                    Talal Ahmed Tarar
+
+
+
+
+ Supervised By:                                                Ms Maha Rasheed
+
+
+________________________________________________________________________________________________________________________________________________________________________
+
+ Project Streams:                                            ☒Web-based FYPs                                     ☐Desktop Applications
+
+                                                             ☐Mobile Apps FYPs                                   ☐Game-based FYPs
+
+                                                             ☐Hardware-based
+
+
+________________________________________________________________________________________________________________________________________________________________________
+
+
+ * Project Description:                                   Note: Login/logout and authentication/authorization shall be the default
+ (3000 characters)                                        functionalities of Web/Gaming/Mobile/Desktop FYPs.
+                                                          (a) What is the overall working/summary of this FYP? (1000 characters)
+
+
+                                                           The proposed system is a multimodal clinical decision support platform that assists
+                                                           clinicians in analyzing chest X-rays by combining medical imaging with relevant patient
+                                                           information, such as age, vital signs, symptoms, medical history, smoking status, and
+                                                           available laboratory results. A clinician can securely log into the web application, access
+                                                           patient records, upload a chest X-ray, and review the available clinical data. The system
+                                                           analyzes both sources of information to identify potential conditions such as pneumonia,
+                                                           pleural effusion, and cardiomegaly. Candidate models include DenseNet-121, Vision
+                                                           Transformer (ViT-B/16), and MedCLIP for image analysis, alongside approaches such as
+                                                           XGBoost for structured clinical data, depending on dataset suitability and evaluation. The
+                                                           system provides visual heatmaps highlighting image regions influencing predictions and a
+                                                           structured, guideline supported rationale retrieved from relevant medical knowledge. It
+                                                           also maintains patient history and previous diagnoses, while a dedicated admin portal
+                                                           enables the head radiologist to approve or reject radiologist registrations and manage
+                                                           their access permissions.
+(b) Write name and detail of each module in your FYP.
+
+
+
+
+(c) Member-wise
+  The                Module
+      project is divided into Information
+                              the following modules, with each module responsible for a
+ specific part of the overall system workflow:
+
+ 1. Authentication and Clinician Access Module
+ Manages secure registration, login, logout and role-based access, ensuring that
+ only authorized users can access protected system functions and patient records.
+
+ 2. Radiology Head Admin Portal
+ Allows the head radiologist to approve or reject new radiologist registrations,
+ manage radiologist accounts and permissions, and oversee departmental access.
+
+ 3.Patient Management and Longitudinal History Module:
+ Maintains patient profiles, clinical information, previous examinations, diagnosis
+ history and associated reports, enabling authorized radiologists to review earlier
+ records.
+
+ 4. Chest X-Ray Analysis Module
+ Handles X-ray upload, preprocessing and AI based analysis to identify supported
+ chest conditions and produce prediction scores.
+
+ 5. Multimodal Data Fusion Module
+ Combines X-ray features with available structured patient information to generate
+ context-aware assessments instead of relying solely on image based predictions.
+
+ 6. Visual Explanation Module
+ Generates heatmaps to highlight image regions influencing predictions, helping
+ radiologists review the basis of the AI-generated assessment.
+
+ 7. Clinical Knowledge and Rationale Module
+ Retrieves relevant medical information and clinical guidelines from a curated
+ knowledge base to provide supporting explanations for the system's findings.
+
+ 8. Clinical Results and Reporting Module
+ Presents predicted conditions, confidence scores, visual explanations and
+ supporting rationale in structured reports linked to the relevant patient record.
+
+ 9. Clinician Web Dashboard Module
+ Provides a unified interface for patient management, X-ray uploads, clinical data
+ entry, diagnosis history, results review and reporting, with features based on user
+ roles.
+
+
+
+
+1: Which module shall be developed by student-1?
+(500 characters)
+
+ Student 1, Muhammad Yahya Tamimy, will develop the Authentication and Clinician
+ Access Module, Patient Management and History Module, Clinical Knowledge and
+ Rationale Module, Clinical Results and Reporting Module, and Clinician Web Dashboard
+ Module. Responsibilities include authentication, patient record and diagnosis history
+ management, database development, medical knowledge integration, report generation,
+ and web interface development.
+
+
+
+2: Which module shall be developed by student-2?
+(500 characters)
+
+  Student 2, Talal Ahmed Tarar, will develop the Radiology Head Admin Portal, Chest X-
+  Ray Analysis Module, Multimodal Data Fusion Module, and Visual Explanation Module.
+  Responsibilities include radiologist registration approval and access management, X-ray
+  preprocessing and AI model development, integration of image and clinical features,
+  model evaluation, and generation of visual heatmaps to explain the system's findings.
+                                                            (d) Were similar FYPs already developed on the same topic in your
+                                                            department?
+                                                                  Yes            No
+
+
+                                                            (d-1) Copy name(s) of latest one or two similar FYPs from RMS student console
+                                                            and paste below. (150 characters)
+                                                              MedScan AI: AI-Based X-ray Fracture Detection System with Voice-Assisted Reporting
+
+
+
+                                                            (d-2) Mention below the three (3) new, but main, functionalities you are
+                                                            adding to this FYP. (600 characters)
+
+                                                             1. Radiology Head Admin Portal: Enables the head radiologist to approve or reject
+                                                             radiologist registrations and manage their accounts and access permissions.
+
+
+
+                                                             2. Patient History and Diagnosis Tracking: Maintains patient profiles, previous
+                                                             examinations, diagnoses and reports for review across multiple visits.
+
+
+
+                                                             3. Context Aware Multimodal Diagnosis: Combines chest X-ray features with patient
+                                                             clinical information, visual heatmaps and retrieved medical rationale. Its contribution will
+                                                             be evaluated against an image-only baseline.
+
+
+       ___________________________________________________________________________________________________________________________________________________________________
+                                                                                                                                                                        __
+
+
+
+     Development Environment:
+                                                             Tool(s) : Python, PyTorch, OpenCV, FastAPI, React, Hugging Face Transformers,
+-   Tools (e.g.Dot Net platform, Android Studio,             LangChain
+-    Xcode, Swift, Ionic, Xamarin, PhpStorm
+-   /Php Laravel, WordPress, Maya, Unity 3D,
+                                                             DBMS : PostgreSQL
+-    Photoshop, MATLAB, ns-2, Python,
+-   Java EE, Java ME, NetBeans, Java Script,
+-    Node.js, Angular.js, JSON, OpenCV)                      Platform : Web Based (Accessible from any web browser)
+-   DBMS (e.g. SQL Server, MySQL, SQLite,
+-    Oracle, Teradata)
+-   Platform (e.g. Windows, Linux)
+  Evaluation Criteria for 7th Semester:
+  (Week 14 - 16)
+
+
+
+1. SRDS (Functional & Non-functional requirements, Use case diagram, Sequence
+diagram, Class diagram, Entity relationship diagram / Detailed hardware
+configuration)
+
+2. Implementation of ONE major use case (>=30% FYP work), which does not
+includelogin/logout.
+
+3. Interface with complete functionality of major use case / In case of hardware,
+provideconfiguration of major use case functionality.
+
+
+
+
+  Evaluation Criteria for Internal 8th Viva:
+  (Week 12 & 13)
+
+
+
+ 1. Implementation of all use cases (>=90% FYP work)
+
+ 2.     Project in running and working form as per Use case, Class and Sequence
+ diagrams asmentioned in SRDS
+
+ 3. Initial FYP report
+
+ 4. Deployment
+    - Web: Your website must be online on any free/paid hosting service
+    - Mobile App: Your app must be in APK/iOS form so that it can be installed
+    - Gamimg: Your game must be in executable form so that it can be installed
+   -    Desktop Application: Your application must be in executable form so that it
+ can beinstalled
+   -    Hardware: Your final product must be in proper casing and should give look
+ and feelof sellable item
+

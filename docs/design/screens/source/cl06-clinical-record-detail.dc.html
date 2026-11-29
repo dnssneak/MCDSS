@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CL-06 Clinical record detail</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="mc-shell" style="font-family: var(--font-sans); color: var(--text)">
+<dc-import name="Sidebar" role="radiologist" active="patients" hint-size="240px,100%"></dc-import>
+<div class="mc-main">
+<dc-import name="Topbar" section="Patients" page="Ayesha Khan" hint-size="100%,56px"></dc-import>
+<main class="mc-content">
+<dc-import name="PatientHead" tab="clinical" hint-size="100%,170px"></dc-import>
+</main>
+</div>
+<div class="scrim" aria-hidden="true"></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cr">
+<div class="drawer__head"><div class="grow"><span class="ov">Clinical record · <span class="mono" style="text-transform: none">CR-00291</span></span><h2 id="cr">27 Nov 2026, 13:58</h2><span class="cap">Added by Dr Sana Malik</span></div><button class="mc-btn mc-btn--ghost mc-btn--icon" type="button" aria-label="Close"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div>
+<div class="drawer__body">
+<section class="stack-2"><h3 class="ov">Vital signs</h3>
+<dl class="mc-dl"><dt>Temperature</dt><dd class="num">38.6 °C</dd><dt>Heart rate</dt><dd class="num">104 bpm</dd><dt>Blood pressure</dt><dd class="num">118/76 mmHg</dd><dt>Respiratory rate</dt><dd class="num">24 /min</dd><dt>SpO₂</dt><dd class="num">93 %</dd></dl></section>
+<section class="stack-2"><h3 class="ov">Symptoms</h3><p class="small">Productive cough for 5 days, fever, right-sided chest pain on breathing.</p></section>
+<section class="stack-2"><h3 class="ov">Smoking status</h3><p class="small">Never smoked</p></section>
+<section class="stack-2"><h3 class="ov">Lab results</h3><dl class="mc-dl"><dt>WBC</dt><dd class="num">14.2 ×10⁹/L</dd><dt>CRP</dt><dd class="num">86 mg/L</dd></dl></section>
+<section class="stack-2"><h3 class="ov">Medical history</h3><p class="small">Type 2 diabetes for 6 years, on metformin. No previous TB. No known drug allergies.</p></section>
+</div>
+<div class="drawer__foot"><button class="mc-btn mc-btn--secondary" type="button">Close</button></div>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":950}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

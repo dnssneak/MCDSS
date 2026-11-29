@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clinical record states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" style="font-family: var(--font-sans); color: var(--text)">
+<div class="sheet__head"><span class="ov">UC-06</span><h1>Clinical record states</h1><p>Invalid values block saving. Each message gives the accepted range and unit.</p></div>
+<div class="cells">
+<div class="cell"><div class="tag"><code>CL-02</code>No clinical records</div><div class="frame frame--flush"><div class="mc-empty"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"></path></svg><h3>No clinical records</h3><p>Record symptoms, vital signs and history for Ayesha Khan.</p><a class="mc-btn mc-btn--primary mc-btn--sm" href="cl03-add-clinical-record.dc.html">Add clinical record</a></div></div></div>
+
+<div class="cell"><div class="tag"><code>CL-04</code>Invalid values</div><div class="frame">
+<div class="mc-alert mc-alert--error" role="alert"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 8v4M12 16h.01"></path></svg><div><strong>Fix 3 values to save</strong></div></div>
+<div class="mc-field"><label class="mc-label" for="v1">Temperature</label><div class="mc-affix"><input class="mc-input" id="v1" value="386" aria-invalid="true"><span class="unit">°C</span></div><span class="mc-error">Enter a temperature between 30.0 and 45.0 °C.</span></div>
+<div class="mc-field"><label class="mc-label" for="v2">Blood pressure</label><div class="mc-affix"><input class="mc-input" id="v2" value="118-76" aria-invalid="true"><span class="unit">mmHg</span></div><span class="mc-error">Write blood pressure as systolic/diastolic, for example 118/76.</span></div>
+<div class="mc-field"><label class="mc-label" for="v3">SpO₂</label><div class="mc-affix"><input class="mc-input" id="v3" value="193" aria-invalid="true"><span class="unit">%</span></div><span class="mc-error">SpO₂ must be between 50 and 100 %.</span></div>
+</div></div>
+
+<div class="cell"><div class="tag"><code>CL-05</code>Clinical record saved</div><div class="toast" role="status"><svg class="mc-icon md t-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M9 12l2 2l4-4"></path></svg><div class="grow"><b>Clinical record saved</b><span class="muted">For Ayesha Khan, <span class="mono">CR-00291</span></span></div><button class="x" type="button" aria-label="Dismiss"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div></div>
+
+<div class="cell"><div class="tag"><code>CL-03</code>Saving</div><div class="frame"><div class="mc-row" style="justify-content: flex-end"><button class="mc-btn mc-btn--secondary" type="button" disabled>Cancel</button><button class="mc-btn mc-btn--primary" type="button" aria-busy="true"><span class="mc-spinner" aria-hidden="true"></span>Saving</button></div></div></div>
+
+<div class="cell"><div class="tag"><code>CL-07</code>Stored, analysis deferred <span class="s8">8th</span></div><div class="frame frame--flush"><div class="banner banner--warning" style="border-bottom: 0"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"></path></svg><span class="grow"><b>Clinical record saved.</b> The analysis service is not available, so analysis will run when it is back.</span></div></div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

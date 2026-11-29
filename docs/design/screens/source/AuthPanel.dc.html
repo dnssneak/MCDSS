@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auth brand panel</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<aside class="mc-auth__panel" style="min-height: 100%; height: 100%; box-sizing: border-box; font-family: var(--font-sans)">
+<dc-import name="Logo" tone="reverse" size="{{s32}}" hint-size="220px,32px"></dc-import>
+<div class="mc-auth__pitch">
+<h2>Chest X-ray and clinical data, reviewed together.</h2>
+<p>For radiologists and the Head Radiologist. Access is approved by your department.</p>
+</div>
+<svg class="mc-auth__pattern" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v12"></path><path d="M15 11.5h10"></path><path d="M20 19l-3.2 3M20 19l3.2 3"></path><path d="M16.8 18.6C12.6 18.4 9.5 23 9.5 28.2c0 3 1.4 4.6 3.7 4.6c2.4 0 3.6-1.5 3.6-4.2z"></path><path d="M23.2 18.6c4.2-.2 7.3 4.4 7.3 9.6c0 3-1.4 4.6-3.7 4.6c-2.4 0-3.6-1.5-3.6-4.2z"></path></g></svg>
+<p class="mc-auth__legal">COMSATS University Islamabad, Wah Campus</p>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":520,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() { return { s32: 32 }; }
+}
+</script>
+</body>
+</html>

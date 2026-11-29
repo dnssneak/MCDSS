@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" style="font-family: var(--font-sans); color: var(--text)">
+<div class="sheet__head"><span class="ov">Head Radiologist</span><h1>Admin empty states, toasts and alerts</h1><p>Empty states replace the table body. Toasts appear top right for 5 seconds; error alerts stay until dismissed.</p></div>
+
+<h2 class="group">Empty states</h2>
+<div class="cells">
+<div class="cell"><div class="tag"><code>AD-04</code>No pending registrations</div><div class="frame frame--flush"><div class="mc-empty"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8M16 11l2 2l4-4"></path></svg><h3>No pending registrations</h3><p>New requests from radiologists appear here.</p></div></div></div>
+<div class="cell"><div class="tag"><code>AD-10</code>No radiologists match</div><div class="frame frame--flush"><div class="mc-empty"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3a8 8 0 1 0 0 16a8 8 0 1 0 0-16M21 21l-4.3-4.3"></path></svg><h3>No radiologists match "Kashif"</h3><p>Check the spelling or clear the status filter.</p><button class="mc-btn mc-btn--secondary mc-btn--sm" type="button">Clear filters</button></div></div></div>
+<div class="cell"><div class="tag"><code>AD-18</code>No pending change requests</div><div class="frame frame--flush"><div class="mc-empty"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2l4-4"></path></svg><h3>No pending change requests</h3><p>Patient and chest X-ray change requests appear here.</p></div></div></div>
+<div class="cell"><div class="tag"><code>AD-24</code>Activity log: no results</div><div class="frame frame--flush"><div class="mc-empty"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 6v6l4 2"></path></svg><h3>No activity in this range</h3><p>Dr Hina Shah has no recorded actions between 20 Nov and 27 Nov 2026.</p><button class="mc-btn mc-btn--secondary mc-btn--sm" type="button">Clear filters</button></div></div></div>
+<div class="cell"><div class="tag"><code>AD-27</code>Scan &amp; report history: no matches <span class="s8">8th</span></div><div class="frame frame--flush"><div class="mc-empty"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9a9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l4 2"></path></svg><h3>No examinations match these filters</h3><p>Try a wider date range or another radiologist.</p><button class="mc-btn mc-btn--secondary mc-btn--sm" type="button">Clear filters</button></div></div></div>
+</div>
+
+<h2 class="group">Toasts</h2>
+<div class="cells">
+<div class="cell"><div class="tag"><code>AD-08</code>Registration approved</div><div class="toast" role="status"><svg class="mc-icon md t-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M9 12l2 2l4-4"></path></svg><div class="grow"><b>Dr Bilal Ahmed approved</b><span class="muted">They have been emailed and can sign in now.</span></div><button class="x" type="button" aria-label="Dismiss"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div></div>
+<div class="cell"><div class="tag"><code>AD-08</code>Registration rejected</div><div class="toast" role="status"><svg class="mc-icon md t-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M9 12l2 2l4-4"></path></svg><div class="grow"><b>Registration rejected</b><span class="muted">Dr Mehwish Riaz has been emailed the reason.</span></div><button class="x" type="button" aria-label="Dismiss"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div></div>
+<div class="cell"><div class="tag"><code>AD-13</code>Account suspended</div><div class="toast" role="status"><svg class="mc-icon md t-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M9 12l2 2l4-4"></path></svg><div class="grow"><b>Dr Hamza Qureshi suspended</b><span class="muted">They have been signed out.</span></div><button class="x" type="button" aria-label="Dismiss"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div></div>
+<div class="cell"><div class="tag"><code>AD-29</code>Account reactivated</div><div class="toast" role="status"><svg class="mc-icon md t-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M9 12l2 2l4-4"></path></svg><div class="grow"><b>Dr Hamza Qureshi reactivated</b><span class="muted">They can sign in again.</span></div><button class="x" type="button" aria-label="Dismiss"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div></div>
+<div class="cell"><div class="tag"><code>AD-15</code>Permissions saved</div><div class="toast" role="status"><svg class="mc-icon md t-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M9 12l2 2l4-4"></path></svg><div class="grow"><b>Permissions saved for Dr Sana Malik</b></div><button class="x" type="button" aria-label="Dismiss"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div></div>
+<div class="cell"><div class="tag"><code>AD-22</code>Change request approved</div><div class="toast" role="status"><svg class="mc-icon md t-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M9 12l2 2l4-4"></path></svg><div class="grow"><b>Tariq Mehmood updated</b><span class="muted">Dr Sana Malik can see the change now.</span></div><button class="x" type="button" aria-label="Dismiss"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div></div>
+<div class="cell"><div class="tag"><code>AD-22</code>Change request rejected</div><div class="toast" role="status"><svg class="mc-icon md t-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M9 12l2 2l4-4"></path></svg><div class="grow"><b>Request rejected</b><span class="muted">Dr Sana Malik will see your reason on the patient page.</span></div><button class="x" type="button" aria-label="Dismiss"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div></div>
+</div>
+
+<h2 class="group">Alerts</h2>
+<div class="cells">
+<div class="cell"><div class="tag"><code>AD-16</code>Account update failed</div><div class="frame">
+<div class="mc-alert mc-alert--error" role="alert"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 8v4M12 16h.01"></path></svg><div><strong>Could not suspend Dr Hamza Qureshi</strong><p>The account is still Active. Check your connection and try again.</p></div></div>
+<div class="mc-row"><button class="mc-btn mc-btn--secondary mc-btn--sm" type="button">Try again</button></div>
+</div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

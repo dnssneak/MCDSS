@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GL-06 Something went wrong</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="center-page" style="font-family: var(--font-sans); color: var(--text)"><div class="center-page__top"><dc-import name="Logo" hint-size="220px,40px"></dc-import></div>
+<div class="center-page__body"><div class="msg msg--center"><div class="icon-box icon-box--info"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 8v4M12 16h.01"></path></svg></div><span class="code">Error 500</span><h1>Something went wrong</h1><p>The page did not load because of a problem on our side. Your saved work is safe. Try again in a few minutes.</p><div class="mc-row"><button class="mc-btn mc-btn--primary" type="button">Try again</button><a class="mc-btn mc-btn--secondary" href="rd01-radiologist-dashboard.dc.html">Go to dashboard</a></div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

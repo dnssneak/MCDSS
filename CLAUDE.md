@@ -1,0 +1,117 @@
+# MCDSS: rules for Claude Code
+
+MCDSS (Multimodal Clinical Decision Support System) is a final-year project at COMSATS University Islamabad, Wah Campus. Team: Muhammad Yahya Tamimy and Talal Ahmed Tarar. Supervisor: Ms Maha Rasheed. The 8th-semester viva checks the running system against the SRDS diagrams, so the code must match the documents.
+
+We are building **Phase 1** (7th semester, about 30% of the project): accounts and roles, the Head Radiologist admin portal, patient management, clinical records, chest X-ray upload with validation, and the Assistant chatbot. There is **no AI analysis** in Phase 1.
+
+Two team members work on this repository **one at a time**. Whoever works pulls first and commits when done, so the other person's Claude Code continues from the same `PROGRESS.md`. See section 7.
+
+## 1. Start of every session
+
+Do these in order before writing any code:
+
+1. Run `git status` and `git pull` (ask the user first if there are local changes). The other team member may have pushed new work and an updated `PROGRESS.md`.
+2. Read `PROGRESS.md`. The newest entry says where the last session stopped, who ran it, and what comes next. Do not redo work it marks as done.
+3. Read `docs/PHASE-1-PLAN.md` and find the next unfinished feature (or the one the user names).
+4. Read `docs/DECISIONS.md`. If the feature depends on an **open** decision, ask the user before building it.
+5. For any screen you will build, open its PNG and HTML in `docs/design/screens/` (index: `docs/SCREENS.md`). For any flow, open the matching SRDS diagram in `docs/reference/diagrams/`.
+6. Tell the user in a few lines: what was done last time, what you plan to do now, and any question you need answered. Wait for their go-ahead before large work.
+
+The command `/start` runs these steps. `/wrap-up` runs sections 6 and 7.
+
+## 2. Sources of truth (in this order)
+
+1. **What the user says in this session.**
+2. `docs/DECISIONS.md`: the team's decisions. Where they differ from the SRDS, the decision wins.
+3. `docs/reference/MCDSS-SRDS_V1.pdf` (text copy `MCDSS-SRDS_V1.txt`): requirements SFR-001 to SFR-022, use cases UC-01 to UC-10, NFRs, tech stack.
+4. **The SRDS diagrams** in `docs/reference/diagrams/` (index with figure numbers, pages and Phase 1 scope: `docs/reference/diagrams/README.md`). They are part of the SRDS and carry the same weight as its text. The viva compares the running system against them, so code must follow them:
+   - **Class diagram (fig 5.3) and ERD (fig 5.4):** entity, attribute and relationship names, multiplicities, and the database schema. Every model and migration must trace back to these.
+   - **Use case diagrams (figs 3.1 to 3.11):** which actor can do what. Permissions and the features each role sees come from here.
+   - **Sequence diagrams (figs 5.4.1 to 5.4.10):** the order of steps in each flow, which component calls which, and the success and error paths. Build routes, services and screens to follow the same order and messages.
+   - **State machine (fig 5.6):** the allowed states and transitions (for example `accountStatus`, `processingStatus`). Do not add states or transitions that are not drawn.
+   - **Activity diagram (fig 5.7):** the overall user flow and decision points.
+   - **Package (fig 5.1), deployment (fig 5.2) and system design (fig 2.1):** module boundaries and how frontend, backend, database and the LLM API connect.
+   - Before building any feature, open the diagrams for it (use case + sequence at minimum, plus class/ERD if it touches data) and say in your plan which figures you followed. Build only the parts the README marks as Phase 1.
+   - The PNGs are crops of the PDF. If a PNG is unclear, check the PDF page. If a diagram disagrees with the SRDS text or with another diagram, stop and ask; do not pick one yourself.
+5. `docs/reference/MCDSS-Proposal-Revised.pdf`: modules and team split.
+6. `docs/design/`: the design system, logo and the final screen designs.
+
+Use the SRDS names in code: `AppUser`, `AccessControl`, `Patient`, `ClinicalRecord`, `ChestXRay`, and their attribute names (`patientName`, `accountStatus`, `processingStatus` ...). In Python and SQL use the snake_case form (`app_user`, `patient_name`). Do not invent entities, fields, screens or features that are not in these documents.
+
+**Keep SRDS changes to the minimum.** The team wants to change the SRDS as little as possible. Always prefer a design that fits the SRDS as written: implementation-only columns, existing relationships, existing classes. If a feature cannot be built without a new class, relationship, use case or requirement, stop and ask, and explain the smallest SRDS change that would cover it. The agreed list is in `docs/DECISIONS.md` ("SRDS changes"); keep it current and never grow it without approval.
+
+## 3. Never decide alone
+
+You are working for the person running this session. **Do not make choices for them.**
+
+- If something is ambiguous, missing, or contradicts another document, stop and ask. Give 2 or 3 options and say which one you recommend and why.
+- If you believe a change to the documents or the design is needed (an extra field, a different flow, a new library, a different validation rule), explain why and **wait for approval**. Do not build it first.
+- Open decisions are listed in `docs/DECISIONS.md`. Never pick one of them yourself, even if a default seems obvious.
+- When the user answers, record the answer in `docs/DECISIONS.md` (who decided, date) and in `PROGRESS.md`.
+- Adding a dependency, changing the folder structure, changing the database schema or an API contract all count as choices: ask first.
+
+## 4. UI must match the design exactly
+
+- The screens in `docs/design/screens/` are **final**. Build each React screen to match its PNG: same layout, text, order, spacing, states and copy.
+- Use the design tokens (`docs/design/tokens.css`) and the `mc-*` component classes (`docs/design/mcdss-components.css`, `docs/design/mcdss-screens.css`). Copy them into `frontend/src/styles/`. Do not hard-code colours, sizes or fonts that exist as tokens.
+- `mcdss-screens.css` grew in rounds during design, so some selectors (for example `.fab`, `.mc-chat__*`) are defined more than once and later rules win. Port the **final** look shown in the PNGs into clean, single definitions; do not copy the stacked overrides.
+- Read `docs/design/design-guidelines.md` and `docs/design/implementation.md` before the first UI task. The screen designs are newer than those two files and `tokens.json`. Where they differ (the solid teal Assistant with gradient bubbles, no licence numbers anywhere), follow the screens and `docs/DECISIONS.md`.
+- Logo: use the files and rules in `docs/design/assets/logo/` (`LOGO.md`). The Assistant robot icon is `docs/design/assets/icons/assistant-bot-icon.svg`. Other icons: `lucide-react`, stroke width 1.75. Fonts: IBM Plex Sans and IBM Plex Mono.
+- No gradients, glows, purple, emoji, sparkles, pill shapes or big shadowed cards. Gradients are allowed **only inside the Assistant chat box**, as designed.
+- Every scroll area uses the slim custom scroll bar from the CSS, never the browser default.
+- **No dummy or sample X-ray images in the frontend or in `public/`.** Chest X-ray images only ever come from a radiologist's upload, served by the backend. Where no image exists, show the designed empty state. (The dark "Uploaded chest X-ray" box in the design boards is only a placeholder.) Test images belong only in backend test fixtures, ideally generated by the tests themselves.
+- Parts of a design board marked "8th" are not built in Phase 1.
+- If a screen you need has no design, or a design conflicts with the documents, ask. Do not improvise a new look.
+
+## 5. Code quality
+
+Full rules: `docs/CONVENTIONS.md`. The short version:
+
+- Clean, minimal, readable code. No dead code, no commented-out code, no placeholder `TODO`s left behind, no unused imports, no "just in case" abstractions.
+- **Files stay small: aim for 100 to 200 lines, never more than about 250.** Split by responsibility when a file grows.
+- Follow the folder structure in `docs/CONVENTIONS.md`. One component per file, one router per resource, business rules in services, not in routes or components.
+- Comments explain **why**, not what. Add a short header comment to each module, and comments where the rule comes from a document (for example `# UC-05: radiologists see only their own patients`).
+- Enforce permissions on the **backend** (role, ownership and `AccessControl`); the frontend only hides what the user cannot do.
+- No secrets in code or git. Use `.env` (with `.env.example` committed).
+- Run the formatter and linter before finishing a task.
+
+## 6. Test everything, then record it
+
+After every task, before you tell the user it is done:
+
+1. **Write automated tests** for what you built: backend `pytest` (unit + API, including access-denied cases), frontend `vitest` + React Testing Library for components with logic, and Playwright end-to-end for each user flow in the plan.
+2. **Run them.** Run only the tests for the area you changed while you work; run the full suite before wrap-up. Report the real result. If anything fails, say so and show the failure. Never skip, delete or weaken a test to get green.
+3. **Give the user manual test steps**: a short numbered list they can follow in the browser, with the expected result for each step. Use the manual tests in `docs/PHASE-1-PLAN.md` as the base.
+4. **Check against the plan**: tick the acceptance criteria you met in `docs/PHASE-1-PLAN.md` and say which are still open.
+5. **Update `PROGRESS.md`** (newest entry at the top, format inside the file). Do this at the end of **every** prompt that changed code or docs, not only at the end of the session, so the next person can pick up from it even if the session ends suddenly.
+
+## 7. Git and GitHub (two people, one at a time)
+
+- **Commit when the user is satisfied.** When the user confirms a piece of work is done (tests pass, they are happy with the manual check), propose a commit. Each commit includes the code, its tests and the updated `PROGRESS.md` and `docs/` files, so whoever pulls next sees the same state.
+- **Commit messages are short and clean:** one line, imperative, under about 60 characters, saying what changed. For example `Add patient search and paging` or `Fix suspended user session check`. Add a short body only if the reason is not obvious.
+- **No attribution of any kind** in commits or pull requests: no "Co-Authored-By", no "Generated with Claude Code", no AI mentions, no emoji. (`.claude/settings.json` turns the automatic lines off; do not add them by hand either.)
+- **Never push, open a pull request, merge, force-push or create or delete a remote branch without asking the user in the terminal first**, every time. Show what will be pushed (branch and commits) and wait for a clear yes. Committing locally is fine once the user has agreed the work is done.
+- Before ending a session, make sure the user knows whether their work is committed and pushed. Unpushed work blocks the other team member.
+- Never commit `.env`, uploads, `node_modules`, build output or test databases. The kit's `.gitignore` covers these; ask before changing it.
+- If `git pull` brings in conflicts, stop and ask; do not resolve them by discarding someone's work.
+
+## 8. Scope guard
+
+Not in Phase 1 (do not build, even partly): AI analysis, image models, preprocessing or feature extraction, multimodal fusion, heatmaps, RAG recommendations, reports and PDF export, View Scan & Report History (UC-03), comparing chest X-rays, brightness or contrast controls, checking that an image really is a chest X-ray. If a task seems to need one of these, ask.
+
+## 9. Stack (from the SRDS)
+
+- Frontend: React (JavaScript) with Vite, React Router.
+- Backend: Python, FastAPI, SQLAlchemy, Alembic migrations, Pydantic.
+- Database: PostgreSQL.
+- Image checks: Pillow and OpenCV (pydicom only if decision D2 says DICOM).
+- Chatbot: an LLM API called from the backend only (provider is decision D1).
+- REST over HTTPS with JSON, JWT auth, bcrypt password hashing, role-based access control.
+
+Tools not named in the SRDS (test runners, linters, Docker) are listed in `docs/CONVENTIONS.md` as the kit's proposal. Confirm them with the user once, at the start of the first coding session, and record the answer in `docs/DECISIONS.md`.
+
+## 10. How to talk to the user
+
+- Plain, short messages. Lead with what you did or what you need.
+- When you need a decision, ask one clear question with options and your recommendation.
+- Never claim something works without having run it.

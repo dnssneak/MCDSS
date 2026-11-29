@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AD-05 Registration request detail</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="mc-shell" style="font-family: var(--font-sans); color: var(--text)">
+<dc-import name="Sidebar" role="head" active="registrations" hint-size="240px,100%"></dc-import>
+<div class="mc-main">
+<dc-import name="Topbar" section="Administration" page="Registrations" user="Dr Farah Siddiqui" role="Head Radiologist" initials="FS" hint-size="100%,56px"></dc-import>
+<main class="mc-content">
+<div class="mc-pagehead"><div><h1>Registration requests</h1><p>Radiologists waiting for access. Check each applicant before you approve.</p></div></div>
+<div class="mc-table-wrap">
+<table class="mc-table">
+<thead><tr><th>Applicant</th><th>Sent</th><th>Status</th></tr></thead>
+<tbody>
+<tr aria-selected="true"><td class="name">Dr Bilal Ahmed</td><td>27 Nov 2026, 14:05</td><td><span class="mc-badge mc-badge--warning"><span class="dot"></span>Pending</span></td></tr>
+<tr><td class="name">Dr Mehwish Riaz</td><td>26 Nov 2026, 09:31</td><td><span class="mc-badge mc-badge--warning"><span class="dot"></span>Pending</span></td></tr>
+</tbody></table>
+</div>
+</main>
+</div>
+<div class="scrim" aria-hidden="true"></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dt">
+<div class="drawer__head"><div class="grow"><span class="ov">Registration request</span><h2 id="dt">Dr Bilal Ahmed</h2></div><button class="mc-btn mc-btn--ghost mc-btn--icon" type="button" aria-label="Close"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div>
+<div class="drawer__body">
+<span class="mc-badge mc-badge--warning" style="align-self: flex-start"><span class="dot"></span>Pending</span>
+<dl class="mc-dl">
+<dt>Full name</dt><dd>Dr Bilal Ahmed</dd>
+<dt>Work email</dt><dd>bilal.ahmed@hospital.pk</dd>
+
+<dt>Requested role</dt><dd>Radiologist</dd>
+<dt>Sent</dt><dd>27 Nov 2026, 14:05</dd>
+</dl>
+<div class="mc-alert mc-alert--info"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 16v-4M12 8h.01"></path></svg><div><p>Approving gives this person access with the default radiologist permissions. You can change them later. They will receive an email with your decision.</p></div></div>
+</div>
+<div class="drawer__foot"><button class="mc-btn mc-btn--secondary" type="button">Reject</button><button class="mc-btn mc-btn--primary" type="button">Approve registration</button></div>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

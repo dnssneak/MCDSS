@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-03 Add clinical record</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/mcdss-components.css">
+<link rel="stylesheet" href="../css/mcdss-screens.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+
+
+<div class="mc-shell" style="font-family: var(--font-sans); color: var(--text)">
+
+
+<aside class="mc-sidebar" aria-label="Main navigation" style="width: 240px; min-height: 100vh; box-sizing: border-box; font-family: var(--font-sans)">
+<div style="padding: 4px 8px 8px">
+
+<span class="logo" style="font-family: var(--font-sans)">
+<svg width="32" height="32" viewBox="0 0 40 40" role="img" aria-label="MCDSS logo">
+<rect width="40" height="40" rx="10" fill="#057A7A"></rect>
+<g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 7v12"></path>
+<path d="M15 11.5h10"></path>
+<path d="M20 19l-3.2 3M20 19l3.2 3"></path>
+<path d="M16.8 18.6C12.6 18.4 9.5 23 9.5 28.2c0 3 1.4 4.6 3.7 4.6c2.4 0 3.6-1.5 3.6-4.2z"></path>
+<path d="M23.2 18.6c4.2-.2 7.3 4.4 7.3 9.6c0 3-1.4 4.6-3.7 4.6c-2.4 0-3.6-1.5-3.6-4.2z"></path>
+</g>
+</svg>
+
+<span class="wm"><b>MCDSS</b><span>Clinical Decision Support</span></span>
+
+</span>
+</div>
+<nav class="mc-nav">
+<span class="overline" style="color: var(--text-muted); text-transform: uppercase">Clinical</span>
+
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"></path></svg>Dashboard</a>
+
+<a href="#" aria-current="page"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Patients</a>
+
+</nav>
+
+<nav class="mc-nav foot">
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8"></path></svg>My profile</a>
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5l-5-5M21 12H9"></path></svg>Sign out</a>
+</nav>
+</aside>
+
+<div class="mc-main">
+
+
+<header class="mc-topbar" style="font-family: var(--font-sans)">
+<button class="mc-btn mc-btn--secondary mc-btn--icon menu-btn" type="button" aria-label="Open menu"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+<span class="crumbs"><span class="lead-crumb">Patients / </span><b>Ayesha Khan</b></span>
+<div class="mc-user">
+<span class="who" style="text-align: right"><span style="font-weight: 500">Dr Sana Malik</span><span class="role">Radiologist</span></span>
+<span class="mc-avatar" aria-hidden="true">SM</span>
+</div>
+</header>
+
+<main class="mc-content">
+<a class="back" href="cl01-clinical-records.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l-7-7l7-7M19 12H5"></path></svg>Ayesha Khan</a>
+<div class="formwrap">
+<div class="mc-pagehead"><div><h1>Add clinical record</h1><p>Ayesha Khan · <span class="mono">PT-2026-00148</span> · 46 years, Female</p></div></div>
+<form class="mc-card" action="#">
+<div class="mc-card__body stack-6">
+<fieldset class="mc-fieldset"><legend>Symptoms</legend>
+<div class="mc-field"><label class="mc-label" for="sym">Presenting symptoms</label><textarea class="mc-textarea" id="sym" rows="3">Productive cough for 5 days, fever, right-sided chest pain on breathing.</textarea></div>
+</fieldset>
+<fieldset class="mc-fieldset"><legend>Vital signs</legend>
+<div class="mc-form-grid">
+<div class="mc-field"><label class="mc-label" for="t">Temperature</label><div class="mc-affix"><input class="mc-input" id="t" inputmode="decimal" value="38.6"><span class="unit">°C</span></div></div>
+<div class="mc-field"><label class="mc-label" for="hr">Heart rate</label><div class="mc-affix"><input class="mc-input" id="hr" inputmode="numeric" value="104"><span class="unit">bpm</span></div></div>
+<div class="mc-field"><label class="mc-label" for="bp">Blood pressure</label><div class="mc-affix"><input class="mc-input" id="bp" value="118/76"><span class="unit">mmHg</span></div></div>
+<div class="mc-field"><label class="mc-label" for="rr">Respiratory rate</label><div class="mc-affix"><input class="mc-input" id="rr" inputmode="numeric" value="24"><span class="unit">/min</span></div></div>
+<div class="mc-field"><label class="mc-label" for="sp">SpO₂</label><div class="mc-affix"><input class="mc-input" id="sp" inputmode="numeric" value="93"><span class="unit">%</span></div></div>
+</div>
+</fieldset>
+<fieldset class="mc-fieldset"><legend>Smoking status</legend>
+<div class="mc-row" style="gap: 20px"><label class="mc-check"><input type="radio" name="sm" checked="">Never smoked</label><label class="mc-check"><input type="radio" name="sm">Former smoker</label><label class="mc-check"><input type="radio" name="sm">Current smoker</label><label class="mc-check"><input type="radio" name="sm">Unknown</label></div>
+</fieldset>
+<fieldset class="mc-fieldset"><legend>Lab results <span class="muted" style="font-weight: 400; font-size: 13px">(if available)</span></legend>
+<div class="mc-form-grid">
+<div class="mc-field"><label class="mc-label" for="wbc">WBC</label><div class="mc-affix"><input class="mc-input" id="wbc" inputmode="decimal" value="14.2"><span class="unit">×10⁹/L</span></div></div>
+<div class="mc-field"><label class="mc-label" for="crp">CRP</label><div class="mc-affix"><input class="mc-input" id="crp" inputmode="decimal" value="86"><span class="unit">mg/L</span></div></div>
+</div>
+<div class="mc-field"><label class="mc-label" for="lab">Other results</label><textarea class="mc-textarea" id="lab" rows="2" placeholder="For example: sputum culture pending"></textarea></div>
+</fieldset>
+<fieldset class="mc-fieldset"><legend>Medical history</legend>
+<div class="mc-field"><label class="mc-label" for="mh">Relevant history</label><textarea class="mc-textarea" id="mh" rows="3">Type 2 diabetes for 6 years, on metformin. No previous TB. No known drug allergies.</textarea></div>
+</fieldset>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 8px; padding: 16px 20px; border-top: 1px solid var(--border); background: var(--surface); border-radius: 0 0 12px 12px"><a class="mc-btn mc-btn--secondary" href="cl01-clinical-records.html">Cancel</a><a class="mc-btn mc-btn--primary" href="cl01-clinical-records.html">Save clinical record</a></div>
+</form>
+</div>
+</main>
+</div>
+<a class="fab" href="ch02-assistant.html" aria-label="Open assistant" title="Assistant"><svg class="mc-icon bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5h6a5 5 0 0 1 5 5v1.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-1.5a5 5 0 0 1 5-5zM12 7.5V5.2M12 1.6v3M10.5 3.1h3M2 12.5v2M22 12.5v2M10 16.2c1.2.8 2.8.8 4 0"></path><path class="eyes" d="M9.5 11.6v1.6M14.5 11.6v1.6" stroke-width="2.4"></path></svg></a>
+</div>
+
+</body>
+</html>

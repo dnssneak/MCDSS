@@ -1,0 +1,1903 @@
+  Multimodal Clinical Decision Support System with Chest X-Ray
+  Diagnosis, Patient Data Fusion and Visual Explanation
+
+
+
+
+    Software Requirements and Design Specification Document | (SRDS)
+
+
+Muhammad Yahya Tamimy | FA23-BAI-020
+
+
+Talal Ahmed Tarar | FA23-BAI-031
+
+
+ Supervised by: Ms. Maha Rasheed
+
+
+                       COMSATS University Islamabad
+                            (Wah Campus)
+Software Requirements Specification for MCDSS
+
+                                                                      Contents
+    TITLE PAGE ……………………………………………………………………………………………………….
+
+    CONTENTS ………………………………………………………………………………………………………...
+
+1       INTRODUCTION ...................................................................................................................................1
+
+1.1            SYSTEM INTRODUCTION.................................................................................................................1
+1.2            BACKGROUND OF THE SYSTEM .....................................................................................................1
+1.3            OBJECTIVES OF THE SYSTEM ........................................................................................................1
+1.4            SIGNIFICANCE OF THE SYSTEM .....................................................................................................2
+
+2       OVERALL DESCRIPTION ..................................................................................................................3
+
+2.1            PRODUCT PERSPECTIVE .................................................................................................................3
+2.2            PRODUCT SCOPE .............................................................................................................................4
+2.3            PRODUCT FUNCTIONALITY ............................................................................................................4
+2.3.1             AUTHENTICATION AND RADIOLOGIST ADMINISTRATION ....................................................................... 4
+2.3.2             PATIENT MANAGEMENT AND CLINICAL HISTORY .................................................................................... 4
+2.3.3             CHEST X-RAY ANALYSIS AND MULTIMODAL DATA FUSION .................................................................. 4
+2.3.4             VISUAL EXPLANATION AND CLINICAL KNOWLEDGE ................................................................................ 5
+2.3.5             CLINICAL RESULTS, REPORTING AND DASHBOARD ................................................................................. 5
+2.4            USERS AND CHARACTERISTICS ..........................................................................................................5
+2.5            2.5 OPERATING ENVIRONMENT ........................................................................................................6
+
+3       SPECIFIC REQUIREMENTS ..............................................................................................................7
+
+3.1            FUNCTIONAL REQUIREMENTS ............................................................................................................7
+3.1.1            USER ACCOUNT MANAGEMENT................................................................................................................ 7
+3.1.2            PATIENT MANAGEMENT ............................................................................................................................. 7
+3.1.3            CHEST X-RAY MANAGEMENT ................................................................................................................... 7
+3.1.4            MULTIMODAL DISEASE PREDICTION ......................................................................................................... 8
+3.1.5            RAG-BASED CLINICAL SUPPORT .............................................................................................................. 8
+3.1.6            CLINICAL REPORT MANAGEMENT ............................................................................................................. 9
+3.1.7            ADMINISTRATIVE MANAGEMENT............................................................................................................... 9
+3.1.8            ANALYSIS HISTORY AND TRACKING ....................................................................................................... 10
+3.2            BEHAVIOUR REQUIREMENTS ........................................................................................................... 11
+3.2.1            USE CASE DIAGRAM FOR THE MCDSS ................................................................................................. 11
+3.2.2            UC-01: LOGIN......................................................................................................................................... 12
+3.2.3            UC-02: REGISTER .................................................................................................................................... 13
+3.2.4            UC-03: VIEW SCAN & REPORT HISTORY ............................................................................................. 14
+Software Requirements Specification for MCDSS
+3.2.5         UC-04: MANAGE RADIOLOGISTS .......................................................................................................... 15
+3.2.6         UC-05: MANAGE PATIENTS ................................................................................................................... 16
+3.2.7         UC-06: ENTER CLINICAL DATA ............................................................................................................. 17
+3.2.8         UC-07: MANAGE CHEST X-RAY ........................................................................................................... 18
+3.2.9         UC-08: VIEW CLINICAL RECOMMENDATIONS ..................................................................................... 19
+3.2.10           UC-09: VIEW AI ANALYSIS ............................................................................................................... 20
+3.2.11           UC-10: MANAGE REPORTS............................................................................................................... 21
+3.3        EXTERNAL INTERFACE REQUIREMENTS................................................................................... 22
+3.3.1         USER INTERFACES ..................................................................................................................................... 22
+3.3.2 HARDWARE INTERFACES ......................................................................................................................... 22
+3.3.3 SOFTWARE INTERFACES........................................................................................................................... 22
+3.3.3.1 OPERATING SYSTEMS AND WEB BROWSERS .................................................................................................... 22
+3.3.3.2 BACKEND AND DATABASE SERVICES ................................................................................................................. 22
+3.3.3.3 AI PROCESSING SERVICES................................................................................................................................... 22
+3.3.3.4 CLINICAL KNOWLEDGE AND RATIONALE SERVICES.......................................................................................... 23
+3.3.3.5 FRONTEND LIBRARIES AND FRAMEWORKS........................................................................................................ 23
+3.3.4 COMMUNICATIONS INTERFACES ............................................................................................................. 23
+3.3.4.1 COMMUNICATION STANDARDS ......................................................................................................................... 23
+3.3.4.2 SECURITY AND ENCRYPTION .............................................................................................................................. 24
+
+
+4       OTHER NON-FUNCTIONAL REQUIREMENTS ........................................................................ 26
+
+4.1              PERFORMANCE REQUIREMENTS ..................................................................................................... 26
+4.1.1              RESPONSE TIME........................................................................................................................................ 26
+4.1.2              CHEST X-RAY ANALYSIS ......................................................................................................................... 26
+4.1.3              MULTIMODAL DATA PROCESSING ......................................................................................................... 26
+4.1.4              REPORT GENERATION .............................................................................................................................. 26
+4.1.5              CONCURRENT USERS ............................................................................................................................... 26
+4.1.6              DATA RETRIEVAL ...................................................................................................................................... 26
+4.2              SAFETY AND SECURITY REQUIREMENTS.......................................................................................... 26
+4.2.1              SAFETY REQUIREMENTS ........................................................................................................................... 26
+4.3              SECURITY REQUIREMENTS............................................................................................................... 27
+
+5       DESIGN DESCRIPTION.................................................................................................................... 29
+
+
+5.1              COMPOSITE VIEWPOINT ............................................................................................................. 29
+5.1.1              PACKAGE DIAGRAM (LOGICAL) .............................................................................................................. 29
+5.1.2              DEPLOYMENT DIAGRAM (PHYSICAL)...................................................................................................... 30
+5.2              LOGICAL VIEWPOINT .................................................................................................................. 31
+5.3              INFORMATION VIEWPOINT ......................................................................................................... 32
+5.4              INTERACTION VIEWPOINT .......................................................................................................... 32
+5.4.1              SEQUENCE DIAGRAM FOR USER AUTHENTICATION ............................................................................. 33
+Software Requirements Specification for MCDSS
+FIGURE 5.4.1: SEQUENCE DIAGRAM FOR LOGIN ........................................................................................................... 33
+5.4.2         SEQUENCE DIAGRAM FOR REGISTER ...................................................................................................... 34
+FIGURE 5.4.2: SEQUENCE DIAGRAM FOR REGISTER....................................................................................................... 34
+5.4.3         SEQUENCE DIAGRAM FOR MANAGE RADIOLOGISTS ............................................................................ 35
+FIGURE 5.4.3: SEQUENCE DIAGRAM FOR MANAGE RADIOLOGISTS ............................................................................ 35
+5.4.4         SEQUENCE DIAGRAM FOR VIEW SCAN & REPORT HISTORY ............................................................... 36
+FIGURE 5.4.4: SEQUENCE DIAGRAM FOR VIEW SCAN & REPORT HISTORY ................................................................ 36
+5.4.5         SEQUENCE DIAGRAM FOR MANAGE PATIENTS ..................................................................................... 37
+FIGURE 5.4.5: SEQUENCE DIAGRAM FOR MANAGE PATIENTS ..................................................................................... 37
+5.4.6         SEQUENCE DIAGRAM FOR MANAGE CHEST X-RAY ............................................................................. 38
+FIGURE 5.4.6: SEQUENCE DIAGRAM FOR MANAGE CHEST X-RAY ............................................................................. 38
+5.4.7         SEQUENCE DIAGRAM FOR ENTER CLINICAL DATA................................................................................ 39
+FIGURE 5.4.7: SEQUENCE DIAGRAM FOR ENTER CLINICAL DATA ................................................................................ 39
+5.4.8         SEQUENCE DIAGRAM FOR PERFORM AI ANALYSIS ............................................................................... 40
+FIGURE 5.4.8: SEQUENCE DIAGRAM FOR PERFORM AI ANALYSIS ............................................................................... 40
+5.4.9         SEQUENCE DIAGRAM FOR VIEW CLINICAL RECOMMENDATIONS ....................................................... 41
+FIGURE 5.4.9: SEQUENCE DIAGRAM FOR VIEW CLINICAL RECOMMENDATIONS ........................................................ 41
+5.4.10          SEQUENCE DIAGRAM FOR MANAGE REPORTS ................................................................................. 42
+FIGURE 5.4.10: SEQUENCE DIAGRAM FOR MANAGE REPORTS .................................................................................... 42
+5.5        STATE DYNAMICS VIEWPOINT ................................................................................................... 43
+5.6        ALGORITHM VIEWPOINT ............................................................................................................ 44
+5.6.1         ACTIVITY DIAGRAM .................................................................................................................................. 44
+5.6.2         PSEUDOCODE OF THE SYSTEM................................................................................................................ 45
+Software Requirements Specification & Design Description for MCDSS                               Page 1
+
+                                        1 Introduction
+1.1 System Introduction
+
+The Multimodal Clinical Decision Support System (MCDSS) is a web-based platform designed to
+assist radiologists in analyzing chest X-rays by combining medical imaging with relevant patient
+clinical information. It allows radiologists to manage patient records, upload chest X-rays, and review
+clinical details such as age, symptoms, vital signs, medical history, smoking status, and available
+laboratory results. The system uses AI models to analyze chest radiographs and combines image
+features with clinical parameters to identify potential thoracic conditions. It provides prediction
+scores, visual heatmaps, and supporting medical explanations retrieved from a curated knowledge
+base. Radiologists can review previous examinations, diagnosis history, and structured reports
+through a unified dashboard. The system also includes a dedicated administrative portal where the
+Head Radiologist can approve registrations and manage radiologist access permissions. MCDSS aims
+to support clinical assessment while keeping final diagnostic decisions under the radiologist's control.
+
+1.2 Background of the System
+
+Chest X-rays are widely used to examine conditions affecting the lungs and surrounding thoracic
+structures. Radiologists interpret these images alongside patient symptoms, medical history, and other
+clinical findings to assess possible abnormalities. However, many automated chest X-ray analysis
+approaches rely mainly on image data without incorporating the patient's clinical context. This may
+limit the information considered when generating predictions. Radiologists also need to maintain
+patient records, review previous examinations, and manage diagnostic reports efficiently. MCDSS
+was proposed to address these limitations by combining chest X-ray analysis with structured patient
+information through multimodal data fusion. The system also incorporates visual explanations and
+guideline-supported medical rationale to make AI-generated findings easier to review and understand.
+
+1.3 Objectives of the System
+
+I. Provide a web-based platform where radiologists can manage patient profiles, clinical information,
+previous examinations, diagnosis history, and associated reports.
+
+II. Analyze chest X-rays using AI models to identify supported thoracic conditions and generate
+prediction scores.
+
+III. Combine chest X-ray features with available patient clinical parameters to produce context-aware
+assessments through multimodal data fusion.
+
+IV. Generate visual heatmaps highlighting image regions that influence the system's predictions.
+Software Requirements Specification & Design Description for MCDSS                            Page 2
+V. Retrieve relevant medical information and clinical guidelines from a curated knowledge base to
+provide supporting explanations for the identified findings.
+
+VI. Generate structured diagnostic reports containing predicted conditions, confidence scores, visual
+explanations, and supporting clinical rationale.
+
+VII. Provide a unified clinician dashboard for managing patient records, uploading chest X-rays,
+entering clinical data, reviewing results, and accessing reports.
+
+VIII. Implement role-based authentication and an administrative portal through which the Head
+Radiologist can approve or reject radiologist registrations and manage access permissions.
+
+IX. Maintain secure access to patient records and evaluate the effectiveness of multimodal disease
+prediction against an image-only baseline during model development and testing.
+
+1.4 Significance of the System
+
+MCDSS provides a way to support chest X-ray assessment by bringing medical imaging, patient
+clinical information, and diagnostic records into a single platform. By combining image features with
+relevant clinical parameters, the system aims to provide more context-aware predictions than image-
+only analysis. Visual heatmaps and guideline-supported explanations help radiologists review the
+findings and understand the information supporting them. The platform also maintains patient history,
+previous examinations, and generated reports, making earlier records easier to access during clinical
+review. Its administrative portal provides control over radiologist registrations and access
+permissions, helping organize departmental workflows. By integrating multimodal analysis, visual
+explanations, medical knowledge retrieval, and patient record management, MCDSS aims to assist
+radiologists in reviewing possible abnormalities and making informed clinical decisions.
+Software Requirements Specification & Design Description for MCDSS                               Page 3
+
+
+
+
+2 Overall Description
+2.1 Product Perspective
+
+The Multimodal Clinical Decision Support System (MCDSS) is a web-based platform designed to
+assist radiologists in analyzing chest X-rays alongside relevant patient clinical information. It brings
+patient record management, AI-assisted chest X-ray analysis, multimodal data fusion, visual
+explanations, and clinical reporting into a single system. Radiologists can access patient histories,
+upload chest radiographs, enter available clinical parameters, and review AI-generated findings with
+prediction scores and supporting medical explanations. The system also maintains previous
+examinations, diagnosis records, and associated reports for future reference. A dedicated
+administrative portal allows the Head Radiologist to approve radiologist registrations and manage
+user access permissions. MCDSS supports radiologists during clinical assessment while leaving final
+diagnostic decisions to the responsible medical professional.
+
+
+
+
+                                     Figure 2.1 System Design
+Software Requirements Specification & Design Description for MCDSS                              Page 4
+
+2.2 Product Scope
+
+MCDSS focuses on supporting chest X-ray assessment by combining medical imaging with relevant
+patient information. Authorized radiologists can create and manage patient profiles, maintain clinical
+histories, upload chest radiographs, and review previous examinations and diagnoses. The system
+analyzes uploaded X-rays to identify supported thoracic conditions and combines image features with
+available clinical parameters to generate context-aware predictions. It also provides visual heatmaps
+and retrieves relevant medical information from a curated knowledge base to explain the findings.
+Analysis results are presented in structured reports linked to patient records. The Head Radiologist
+manages radiologist accounts, registration approvals, and access permissions through a separate
+administrative portal. The system is intended to assist clinical review and record management rather
+than replace professional medical judgment.
+
+2.3 Product Functionality
+
+2.3.1   Authentication and Radiologist Administration
+
+I. User Authentication: Allows radiologists to register, securely log in and log out, and access system
+features according to their assigned roles.
+
+II. Registration Approval: Enables the Head Radiologist to review, approve, or reject new
+radiologist registration requests.
+
+III. Radiologist Access Management: Allows the Head Radiologist to manage radiologist accounts
+and access permissions.
+
+2.3.2   Patient Management and Clinical History
+
+I. Patient Record Management: Allows authorized radiologists to create, view, and update patient
+profiles and associated clinical information.
+
+II. Clinical Data Management: Maintains relevant patient information, including age, symptoms,
+vital signs, medical history, smoking status, and available laboratory results.
+
+III. Longitudinal Patient History: Stores previous examinations, diagnosis history, and associated
+reports so radiologists can review earlier patient records.
+
+2.3.3   Chest X-Ray Analysis and Multimodal Data Fusion
+
+I. Chest X-Ray Processing: Supports the upload and preprocessing of chest radiographs for AI-based
+analysis.
+Software Requirements Specification & Design Description for MCDSS                             Page 5
+II. AI-Based Condition Prediction: Analyzes combined chest X-ray features and patient clinical
+parameters to identify supported thoracic abnormalities and generate prediction scores.
+
+III. Multimodal Data Fusion: Combines extracted X-ray features with available structured clinical
+parameters to produce context-aware assessments.
+
+2.3.4   Visual Explanation and Clinical Knowledge
+
+I. Visual Heatmaps: Highlights regions of chest X-rays that influence the AI model's predictions.
+
+II. Clinical Knowledge Retrieval: Retrieves relevant medical information and clinical guidelines
+from a curated knowledge base.
+
+III. Supporting Medical Rationale: Provides guideline-supported explanations to help radiologists
+understand the system's findings.
+
+2.3.5   Clinical Results, Reporting and Dashboard
+
+I. Analysis Results: Displays predicted conditions, confidence scores, visual heatmaps, and
+supporting clinical explanations.
+
+II. Clinical Report Management: Generates structured diagnostic reports and associates them with
+the relevant patient records for future review.
+
+III. Clinician Dashboard: Provides a unified interface for patient management, chest X-ray uploads,
+clinical data entry, diagnosis history, analysis results, and reporting.
+
+2.4 Users and Characteristics
+
+Radiologist
+
+    è Description: Radiologists are the primary users of MCDSS. They access patient records,
+      provide clinical information, upload chest X-rays, and review AI-assisted findings. Their
+      responsibilities include assessing the system's predictions and using the available explanations
+      and reports to support clinical decisions.
+    è Activities: Managing patient records, entering clinical information, uploading chest X-rays,
+      requesting analysis, reviewing predicted conditions and visual explanations, accessing
+      diagnosis history, and reviewing clinical reports.
+Software Requirements Specification & Design Description for MCDSS                                Page 6
+Head Radiologist
+
+      è Description: The Head Radiologist is the administrative user responsible for managing
+        radiologist accounts and controlling access to the system. This role provides oversight of
+        radiologist registrations and permissions while retaining the ability to access relevant clinical
+        functionality.
+      è Activities: Reviewing registration requests, approving or rejecting radiologists, managing
+        user accounts and permissions, overseeing departmental access, and reviewing relevant
+        patient scans and reports.
+
+2.5      Operating Environment
+
+MCDSS is a web-based application developed using React for the frontend and Python with FastAPI
+for AI processing and backend services. PyTorch, OpenCV, and Hugging Face Transformers support
+medical image processing and model development. LangChain supports the retrieval-based clinical
+knowledge functionality, while PostgreSQL is used for storing structured patient and application data.
+The application is accessible through modern web browsers and requires an internet connection to
+communicate with backend and AI services.
+
+I. Hardware Platform: Desktop and laptop computers used by radiologists and the Head
+Radiologist. AI model training and inference require suitable computational resources, with GPU
+acceleration where available.
+
+II. Operating System: Windows, macOS, and Linux through supported web browsers.
+
+III. Web Browser: A modern browser such as Google Chrome, Microsoft Edge, Mozilla Firefox, or
+Safari.
+
+IV. Internet Connection: Required for accessing the web application, uploading chest X-rays,
+retrieving patient records, and communicating with AI processing services.
+
+V. Database: PostgreSQL stores user accounts, patient information, clinical records, examination
+history, analysis results, and report-related data.
+
+VI. AI Processing: Python, PyTorch, OpenCV, and Hugging Face Transformers support chest X-ray
+preprocessing, model inference, and multimodal analysis. FastAPI provides interfaces for
+communication between the application and AI services.
+
+VII. Clinical Knowledge Support: LangChain supports retrieval of relevant medical knowledge and
+guidelines for generating supporting clinical explanations.
+Software Requirements Specification & Design Description for MCDSS                               Page 7
+
+3 Specific Requirements
+3.1 Functional Requirements
+
+3.1.1   User Account Management
+
+ Requirement       Requirement         Description                                     Dependencies
+ ID
+ SFR-001           User                Radiologists must be able to register by        —
+                   Registration        providing their personal and professional
+                                       details. New accounts will require
+                                       administrator approval.
+ SFR-002           User                The system must allow approved radiologists     SFR-001
+                   Authentication      and administrators to securely log in and log
+                                       out according to their assigned roles.
+ SFR-003           Profile             Users must be able to view and update their     SFR-002
+                   Management          profile information and recover their account
+                                       credentials.
+
+3.1.2   Patient Management
+
+ Requirement       Requirement          Description                                    Dependencies
+ ID
+ SFR-004           Patient Record       Radiologists must be able to create, view,    SFR-002
+                   Management           search, and update patient records
+                                        containing identification details and medical
+                                        history.
+ SFR-005           Clinical Data        Radiologists must be able to enter and        SFR-004
+                   Management           update patient symptoms, vital signs,
+                                        smoking history, and available laboratory
+                                        results for clinical analysis.
+
+3.1.3   Chest X-Ray Management
+
+ Requirement       Requirement          Description                                    Dependencies
+ ID
+ SFR-006           X-Ray Upload         Radiologists must be able to upload chest      SFR-004
+                   and Validation       X-ray images associated with patient
+                                        records. The system must validate uploaded
+                                        files before processing.
+Software Requirements Specification & Design Description for MCDSS                              Page 8
+
+ SFR-007           X-Ray                The system must preprocess valid X-ray        SFR-006
+                   Processing           images and extract relevant visual features
+                                        for disease prediction.
+ SFR-008           Scan                 Radiologists must be able to view             SFR-006
+                   Management           previously uploaded chest X-rays and
+                                        access scans associated with patient
+                                        records.
+
+3.1.4   Multimodal Disease Prediction
+
+ Requirement       Requirement        Description                                     Dependencies
+ ID
+ SFR-009           Multimodal         The system must combine extracted chest X-      SFR-005, SFR-
+                   Analysis           ray features with available patient clinical    007
+                                      parameters to perform joint analysis.
+ SFR-010           Disease            The system must identify supported chest-       SFR-009
+                   Prediction         related diseases or abnormalities and display
+                                      their corresponding prediction confidence
+                                      scores.
+ SFR-011           Explainable AI     The system must generate visual heatmaps        SFR-010
+                                      highlighting influential regions of the chest
+                                      X-ray and provide supporting explanations
+                                      for the predicted conditions.
+
+3.1.5   RAG-Based Clinical Support
+
+ Requirement       Requirement               Description                              Dependencies
+ ID
+ SFR-012           Medical Knowledge         The system must retrieve relevant        SFR-010
+                   Retrieval                 medical information from its
+                                             knowledge base based on the predicted
+                                             diseases and available patient
+                                             information.
+ SFR-013           Clinical Explanation      The system must provide contextual       SFR-012
+                   and                       medical explanations, supporting
+                   Recommendations           references, and relevant clinical
+                                             recommendations using retrieved
+                                             medical knowledge.
+Software Requirements Specification & Design Description for MCDSS                             Page 9
+
+
+3.1.6   Clinical Report Management
+
+ Requirement       Requirement        Description                                    Dependencies
+ ID
+ SFR-014           Report             The system must generate structured            SFR-010, SFR-
+                   Generation         clinical reports containing patient            011, SFR-013
+                                      information, disease predictions,
+                                      confidence scores, heatmaps, and
+                                      supporting medical explanations.
+ SFR-015           Report             Radiologists must be able to add, view,        SFR-014
+                   Management         update, and save clinical reports, including
+                                      corrections to findings and additional
+                                      clinical observations.
+ SFR-016           Report             Radiologists must be able to download          SFR-015
+                   Download           saved clinical reports in PDF format.
+
+3.1.7   Administrative Management
+
+ Requirement       Requirement           Description                                 Dependencies
+ ID
+ SFR-017           Registration          The administrator must be able to           SFR-001
+                   Approval              review, approve, or reject registration
+                                         requests submitted by radiologists.
+ SFR-018           Radiologist           The administrator must be able to view      SFR-002, SFR-
+                   Management            and manage radiologist accounts,            017
+                                         including their account status and
+                                         assigned access permissions.
+ SFR-019           Radiologist           The administrator must be able to           SFR-008, SFR-
+                   Activity              monitor radiologist activities and review   015, SFR-018
+                   Monitoring            their associated patient scans and
+                                         clinical reports.
+ SFR-020           Administrative        The system must provide an                  SFR-017, SFR-
+                   Dashboard             administrative dashboard displaying         019
+                                         radiologist information, pending
+                                         registrations, completed analyses, and
+                                         generated reports.
+Software Requirements Specification & Design Description for MCDSS                            Page 10
+
+
+3.1.8   Analysis History and Tracking
+
+ Requirement       Requirement       Description                                    Dependencies
+ ID
+ SFR-021           Analysis          The system must store previous analysis        SFR-010, SFR-
+                   History           results and allow authorized radiologists to   008
+                                     review past predictions, confidence scores,
+                                     and associated scans.
+ SFR-022           Activity          The system must maintain records of            SFR-006, SFR-
+                   Tracking          important user activities, including scan      015, SFR-018
+                                     submissions, report updates, and
+                                     administrative actions.
+Software Requirements Specification & Design Description for MCDSS   Page 11
+
+3.2 Behaviour Requirements
+
+3.2.1   Use Case Diagram for the MCDSS
+
+
+
+
+                         Figure 3.1 Use Case Diagram of the System
+Software Requirements Specification & Design Description for MCDSS                              Page 12
+3.2.2   UC-01: Login
+
+
+
+
+                             Figure 3.2 Use Case Diagram for Login
+                                Table 3.1 Use Case Description for Login
+
+
+      Field                                                Details
+ Primary             Head Radiologist, Radiologist
+ Actors
+ Secondary           None
+ Actors
+ Description         The Head Radiologist and Radiologist log into the MCDSS using their
+                     registered credentials to access their respective system functionalities.
+ Pre-Condition       The user must have a registered account approved by the Head Radiologist.
+ Steps               1. The user opens the MCDSS login page.
+                     2. The user enters their registered email and password.
+                     3. The system verifies the provided credentials and account approval status.
+                     4. The system identifies the user's assigned role.
+                     5. The system grants access and redirects the user to the appropriate dashboard
+                     (Head Radiologist Admin Portal or Radiologist Dashboard).
+ Post-Condition      The user is successfully authenticated and can access the system's
+                     functionalities according to their assigned role.
+ Exceptions          If the credentials are incorrect, or the account is pending approval or rejected,
+                     the system displays an appropriate error message and denies access.
+ Relationships       None
+Software Requirements Specification & Design Description for MCDSS                        Page 13
+3.2.3   UC-02: Register
+
+
+
+
+                             Figure 3.3 Use Case Diagram for Register
+
+                               Table 3.2 Use Case Description for Register
+
+     Field                                                 Details
+ Primary             Radiologist
+ Actors
+ Secondary           None
+ Actors
+ Description    A radiologist creates an account by providing the required personal and
+                professional information. The registration remains pending until reviewed by
+                the Head Radiologist.
+ Pre-Condition The radiologist must not already have a registered account.
+ Steps          1. The radiologist opens the registration page.
+                2. The radiologist enters their name, email, password, and professional details.
+                3. The system checks the information for missing fields and duplicate
+                accounts.
+                4. Once validated, the registration request is stored with a pending status.
+                5. A confirmation message informs the radiologist that administrative approval
+                is required.
+ Post-Condition A new registration request is available for review by the Head Radiologist.
+ Exceptions     If any required information is missing or the email is already registered, the
+                system displays an error and prevents submission.
+ Relationships  The submitted request is subsequently handled through Manage Radiologists.
+Software Requirements Specification & Design Description for MCDSS                                Page 14
+3.2.4    UC-03: View Scan & Report History
+
+
+
+
+                Figure 3.4 Use Case Diagram for View Scan & Report History
+
+                     Table 3.3 Use Case Description for View Scan & Report History
+
+
+     Field                                                 Details
+ Primary             Head Radiologist
+ Actors
+ Secondary           None
+ Actors
+ Description         The Head Radiologist can access previously stored chest X-rays, AI analysis
+                     results, and clinical reports submitted by radiologists to review departmental
+                     records.
+ Pre-Condition       The Head Radiologist must be authenticated, and previous scan or report
+                     records must be available.
+ Steps               1. The Head Radiologist navigates to Scan & Report History from the admin
+                     dashboard.
+                     2. The system retrieves stored examinations and their associated reports.
+                     3. The Head Radiologist searches or filters records by patient, radiologist, or
+                     examination date.
+                     4. A record is selected to inspect its chest X-ray, analysis findings, and report.
+                     5. The system displays the requested information in read-only mode.
+ Post-Condition      The selected examination and report details are available for review without
+                     modifying the original records.
+ Exceptions          If no matching records are found, the system displays an appropriate message.
+ Relationships       None
+Software Requirements Specification & Design Description for MCDSS                        Page 15
+3.2.5   UC-04: Manage Radiologists
+
+
+
+
+                   Figure 3.5 Use Case Diagram for Manage Radiologists
+                         Table 3.4 Use Case Description for Manage Radiologists
+
+     Field                                                 Details
+ Primary             Head Radiologist
+ Actors
+ Secondary           None
+ Actors
+ Description    The Head Radiologist supervises radiologist accounts, reviews registration
+                requests, and manages the access permissions of existing users through the
+                administrative portal.
+ Pre-Condition The Head Radiologist must be logged in with administrative privileges.
+ Steps          1. The Head Radiologist accesses Manage Radiologists from the admin portal.
+                2. The system displays pending registration requests alongside existing
+                radiologist accounts.
+                3. The Head Radiologist selects an applicant or registered radiologist.
+                4. For a pending request, the Head Radiologist chooses to approve or reject
+                registration.
+                5. For an existing account, the Head Radiologist may update permissions or
+                change its access status.
+                6. The system saves the decision and reflects the updated account information.
+ Post-Condition Registration requests are resolved or existing account permissions are updated.
+                Only approved and active radiologists are permitted to access the system.
+ Exceptions     If an account update cannot be saved, the system retains its previous status and
+                informs the Head Radiologist.
+ Relationships  Extended by: Approve Registration, Reject Registration, Manage Registration.
+Software Requirements Specification & Design Description for MCDSS                              Page 16
+3.2.6   UC-05: Manage Patients
+
+
+
+
+                      Figure 3.6 Use Case Diagram for Manage Patients
+                         Table 3.5 Use Case Description for Manage Patients
+
+      Field                                                Details
+ Primary             Radiologist
+ Actors
+ Secondary           None
+ Actors
+ Description         Radiologists maintain patient records by adding new patients, updating
+                     existing information, and accessing patient details required for clinical
+                     assessment.
+ Pre-Condition       The radiologist must be logged into the system.
+ Steps               1. The radiologist opens the patient management section.
+                     2. The system presents the available patient records and management options.
+                     3. To register a new patient, the radiologist enters the required identification
+                     and demographic information.
+                     4. To update a record, the radiologist selects an existing patient and modifies
+                     the necessary fields.
+                     5. To review patient details, the radiologist opens the selected profile,
+                     including its available examination history.
+                     6. Any submitted changes are validated and saved to the patient record.
+ Post-Condition      Patient information is created, updated, or retrieved according to the selected
+                     operation.
+ Exceptions          Incomplete mandatory fields or duplicate patient entries prevent the record
+                     from being saved until the issue is resolved.
+ Relationships       Extended by: Add Patients, Update Patients, View Patient Details.
+Software Requirements Specification & Design Description for MCDSS                           Page 17
+3.2.7    UC-06: Enter Clinical Data
+
+
+
+
+                     Figure 3.7 Use Case Diagram for Enter Clinical Data
+                         Table 3.6 Use Case Description for Enter Clinical Data
+     Field                                                 Details
+ Primary            Radiologist
+ Actors
+ Secondary          Clinical Data Fusion Model
+ Actors
+ Description        The radiologist enters relevant clinical parameters, including symptoms,
+                    medical history, vital signs, smoking status, and available laboratory results.
+                    This information is processed for use alongside chest X-ray features during
+                    multimodal analysis.
+ Pre-Condition      The radiologist must be authenticated, and the patient's record must already
+                    exist.
+ Steps              1. The radiologist selects a patient and opens the clinical data entry form.
+                    2. Available clinical information is entered into the corresponding fields.
+                    3. The system checks the submitted values for validity and stores them against
+                    the selected patient.
+                    4. The system prepares the stored clinical information for subsequent feature
+                    extraction.
+                    5. The clinical information is made available for multimodal analysis alongside
+                    the associated chest X-ray.
+ Post-              The patient's clinical information is stored and made available for the
+ Condition          multimodal analysis process.
+ Exceptions         Invalid clinical values must be corrected before submission. If the model is
+                    unavailable, the entered data remains stored and analysis is deferred.
+ Relationships      Related to Perform Multimodal Analysis through the extension relationship
+                    shown in the main use case diagram.
+Software Requirements Specification & Design Description for MCDSS                            Page 18
+3.2.8   UC-07: Manage Chest X-ray
+
+
+
+
+                     Figure 3.8 Use Case Diagram for Manage Chest X-ray
+                            Table 3.7 Use Case Description for Manage Chest X-ray
+     Field                                                 Details
+ Primary            Radiologist
+ Actors
+ Secondary          Chest X-ray Image Detection Model
+ Actors
+ Description        This functionality allows radiologists to upload and examine chest X-ray
+                    images associated with patient records. The image detection model processes
+                    uploaded scans and extracts relevant visual features for subsequent multimodal
+                    disease prediction.
+ Pre-Condition      The radiologist must be logged in, and the relevant patient's record must exist.
+ Steps              1. The radiologist opens the patient's record and selects Manage Chest X-ray.
+                    2. The radiologist chooses between uploading a new scan and viewing an
+                    existing image.
+                    3. When uploading, the system checks the file format and image validity.
+                    4. The accepted image is stored and preprocessed for model input.
+                    5. The Chest X-ray Image Detection Model extracts relevant visual features
+                    from the uploaded scan for subsequent multimodal disease prediction.
+                    6. If the radiologist selects View X-ray, the system retrieves and displays the
+                    previously stored image.
+ Post-              The uploaded chest X-ray is associated with the patient record and made
+ Condition          available for multimodal analysis, or an existing scan is displayed for
+                    examination.
+ Exceptions         Unsupported or damaged image files are rejected. If the detection model fails to
+                    respond, the uploaded scan remains stored while its analysis is marked pending.
+ Relationships      Extended by: Upload X-ray, View X-ray.
+Software Requirements Specification & Design Description for MCDSS                            Page 19
+3.2.9    UC-08: View Clinical Recommendations
+
+
+
+
+               Figure 3.9 Use Case Diagram for View Clinical Recommendations
+                   Table 3.8 Use Case Description for View Clinical Recommendations
+
+     Field                                                 Details
+ Primary            Radiologist
+ Actors
+ Secondary          RAG Model
+ Actors
+ Description        The radiologist receives clinical recommendations and supporting medical
+                    explanations generated through the Retrieval-Augmented Generation model
+                    using the patient's analysis findings and relevant medical knowledge.
+ Pre-Condition      The radiologist must be logged in, and an AI analysis result must be available
+                    for the selected patient.
+ Steps              1. The radiologist opens the clinical recommendations section for an analyzed
+                    case.
+                    2. The system forwards the identified conditions and relevant patient
+                    information to the RAG Model.
+                    3. The RAG Model searches the medical knowledge base for information
+                    relevant to the findings.
+                    4. Retrieved evidence is used to prepare clinical explanations and
+                    recommendations.
+                    5. The system presents the recommendations with their supporting medical
+                    references for the radiologist to review.
+ Post-              The radiologist can review evidence-supported recommendations to assist
+ Condition          clinical decision-making.
+ Exceptions         If relevant information cannot be retrieved, the system indicates that
+                    recommendations are unavailable. A model processing failure produces an
+                    error message.
+ Relationships      None
+Software Requirements Specification & Design Description for MCDSS                            Page 20
+3.2.10 UC-09: View AI Analysis
+
+
+
+
+                      Figure 3.10 Use Case Diagram for View AI Analysis
+                            Table 3.9 Use Case Diagram for View AI Analysis
+     Field                                                 Details
+ Primary            Radiologist
+ Actors
+ Secondary          RAG Model, Chest X-ray Image Detection Model
+ Actors
+ Description        The radiologist examines the AI-generated assessment of a patient's chest X-ray
+                    and clinical information, including predicted diseases, confidence scores,
+                    supporting explanations, and an optional visual heatmap highlighting influential
+                    image regions.
+ Pre-Condition      The radiologist must be authenticated, and the selected case must contain a
+                    chest X-ray with the available clinical information required for analysis.
+ Steps              1. The radiologist selects a patient case and opens View AI Analysis.
+                    2. The system extracts relevant chest X-ray features, processes the available
+                    patient clinical parameters, and combines both modalities to generate context-
+                    aware disease predictions.
+                    3. Predicted conditions and their corresponding confidence scores are
+                    displayed.
+                    4. Supporting medical rationale is obtained through the RAG Model and
+                    presented with the findings.
+                    5. The radiologist may select View Explainability Heatmap to inspect the image
+                    regions contributing to the prediction.
+                    6. When requested, the Chest X-ray Image Detection Model produces the
+                    heatmap, which is displayed over the original X-ray.
+ Post-              The AI findings and available explanations are presented for clinical review
+ Condition          without changing the stored patient information.
+ Exceptions         If a required model cannot complete processing, the system indicates which
+                    analysis components are unavailable rather than presenting incomplete results
+                    as confirmed findings.
+ Relationships      Includes: Disease Prediction and Analysis. Extended by: View Explainability
+                    Heatmap.
+Software Requirements Specification & Design Description for MCDSS                            Page 21
+3.2.11 UC-10: Manage Reports
+
+
+
+
+                      Figure 3.11 Use Case Diagram for Manage Reports
+                           Table 3.10 Use Case Description for Manage Reports
+     Field                                                 Details
+ Primary            Radiologist
+ Actors
+ Secondary          None
+ Actors
+ Description        Radiologists prepare, review, and update clinical reports containing patient
+                    information, chest X-ray findings, AI predictions, and relevant supporting
+                    explanations. Each report is maintained as part of the patient's examination
+                    record.
+ Pre-Condition      The radiologist must be logged in. An analysis result must be available when
+                    creating a report based on AI findings.
+ Steps              1. The radiologist navigates to Manage Reports and selects the relevant patient
+                    examination.
+                    2. The system provides options to add, view, or update a report.
+                    3. When adding a report, the system prepares a structured draft containing
+                    available analysis findings, confidence scores, explanations, and heatmap
+                    information.
+                    4. The radiologist reviews the draft, makes any necessary changes, and saves
+                    the report.
+                    5. For an existing report, the radiologist can open it for viewing or edit its
+                    contents before saving the updated version.
+                    6. The system stores the finalized information under the corresponding patient
+                    record.
+ Post-              A report is created, displayed, or updated while remaining associated with the
+ Condition          relevant patient and examination.
+ Exceptions         The system prevents saving when mandatory report information is missing and
+                    highlights the fields requiring attention.
+ Relationships      Extended by: Add Reports, View Reports, Update Reports.
+Software Requirements Specification & Design Description for MCDSS                            Page 22
+
+3.3 External Interface Requirements
+
+3.3.1   User Interfaces
+
+3.3.2 Hardware Interfaces
+
+    •   No specialized hardware interfaces are required for the normal operation of MCDSS.
+    •   Radiologists and the Head Radiologist can access the system using standard desktop or
+        laptop computers with a supported web browser.
+    •   The system requires suitable server resources to handle patient records, chest X-ray uploads,
+        AI-based analysis, and report generation.
+    •   GPU acceleration may be used for training and running deep learning models to improve
+        processing performance.
+
+3.3.3 Software Interfaces
+
+MCDSS integrates various software components to support patient management, chest X-ray
+analysis, multimodal data fusion, clinical knowledge retrieval, and report generation. This section
+describes how the frontend, backend, database, and AI processing components interact to provide
+the system's functionality.
+
+3.3.3.1 Operating Systems and Web Browsers
+
+    •   Supported Platforms: Windows, macOS, and Linux through supported web browsers.
+    •   Purpose: Provides an accessible environment for radiologists and the Head Radiologist to
+        use MCDSS.
+    •   Interactions:
+            o Browser Compatibility: The system supports modern web browsers such as Google
+               Chrome, Microsoft Edge, Mozilla Firefox, and Safari.
+            o User Interface: React provides the interface for patient management, X-ray uploads,
+               analysis results, clinical reports, and administrative controls.
+            o Network Access: Web browsers communicate with backend services to retrieve
+               patient information, submit clinical data, upload chest radiographs, and access
+               analysis results.
+
+3.3.3.2 Backend and Database Services
+
+    •   FastAPI: Provides backend interfaces for handling application requests and communicating
+        with AI processing components.
+    •   PostgreSQL: Stores user information, patient profiles, clinical parameters, examination
+        history, diagnosis records, analysis results, and report information.
+    •   Data Access Management: Controls access to patient records and system functions
+        according to the authenticated user's role and permissions.
+
+3.3.3.3 AI Processing Services
+Software Requirements Specification & Design Description for MCDSS                           Page 23
+    •   PyTorch: Supports the development and execution of deep learning models for chest X-ray
+        analysis and multimodal prediction.
+    •   OpenCV: Handles medical image preprocessing operations required before chest X-ray
+        analysis.
+    •   Hugging Face Transformers: Supports transformer-based model architectures used during
+        AI model development and evaluation.
+    •   Multimodal Data Fusion: Combines extracted chest X-ray features with available
+        structured clinical parameters to generate context-aware predictions.
+    •   Visual Explanation: Generates heatmaps highlighting image regions that contribute to the
+        model's predictions.
+
+3.3.3.4 Clinical Knowledge and Rationale Services
+
+    •   LangChain: Supports retrieval-based processing of medical knowledge and clinical
+        guidelines.
+    •   Knowledge Base: Maintains curated medical information used to retrieve relevant
+        explanations for predicted conditions.
+    •   Clinical Rationale Generation: Uses retrieved medical information to provide guideline-
+        supported explanations associated with the system's findings.
+
+3.3.3.5 Frontend Libraries and Frameworks
+
+    •   React: Supports the development of interactive interfaces and reusable components for the
+        clinician dashboard and administrative portal.
+    •   JavaScript: Supports frontend application logic, user interactions, and communication with
+        backend services.
+    •   Web Interface: Provides access to patient records, chest X-ray uploads, clinical data entry,
+        analysis results, diagnosis history, and reporting features.
+
+3.3.4 Communications Interfaces
+
+MCDSS uses communication interfaces to exchange information between the web application,
+backend services, database, and AI processing components. These interfaces support patient record
+management, chest X-ray uploads, multimodal analysis, clinical knowledge retrieval, and access to
+generated reports.
+
+3.3.4.1 Communication Standards
+3.3.4.1.1 HTTPS
+
+    •   Purpose: Provides secure communication between users' web browsers and the MCDSS
+        application.
+    •   Implementation: Browser requests and API communication use HTTPS to protect patient
+        information, authentication data, uploaded chest X-rays, and analysis results during
+        transmission.
+Software Requirements Specification & Design Description for MCDSS                             Page 24
+3.3.4.1.2 REST API
+
+    •   Purpose: Facilitates communication between the frontend and backend for application
+        operations.
+    •   Implementation: The React frontend exchanges HTTP requests and responses with the
+        backend services. Structured information, such as patient details, clinical parameters, and
+        analysis results, is exchanged using JSON.
+
+3.3.4.1.3 AI Service Communication
+
+    •   Purpose: Enables communication between the application backend and AI processing
+        components.
+    •   Implementation: The backend sends chest X-ray data and available clinical parameters to
+        the AI processing services. These services perform image analysis, multimodal data fusion,
+        and visual explanation generation before returning prediction scores and associated results to
+        the application.
+
+3.3.4.1.4 Clinical Knowledge Retrieval
+
+    •   Purpose: Supports the retrieval of relevant medical information and clinical guidelines for
+        explaining AI-generated findings.
+    •   Implementation: The clinical knowledge service processes the identified findings, retrieves
+        relevant information from the curated knowledge base, and returns supporting medical
+        explanations for inclusion in the analysis results and reports.
+
+
+
+3.3.4.2 Security and Encryption
+3.3.4.2.1 Data Encryption
+
+    •   Communication between users and backend services is protected through HTTPS/TLS.
+    •   Sensitive patient information and clinical data are protected during transmission between
+        application components.
+    •   Database access is handled through authorized backend services rather than unrestricted
+        browser connections.
+
+3.3.4.2.2 Authentication and Authorization
+
+    •   The system authenticates radiologists and the Head Radiologist before providing access to
+        protected functionality.
+    •   Role-based authorization restricts access to system features according to assigned
+        permissions.
+    •   New radiologist registrations require approval from the Head Radiologist before access is
+        granted.
+    •   The Head Radiologist can manage radiologist accounts and access permissions through the
+        administrative portal.
+Software Requirements Specification & Design Description for MCDSS                            Page 25
+3.3.4.2.3 Data Transfer and Storage
+
+    •   Clinical Data Transfer: Patient details and available clinical parameters are transmitted
+        between the frontend and backend for storage and analysis.
+    •   Chest X-Ray Transfer: Uploaded radiographs are transferred to the backend for
+        preprocessing and AI-based analysis.
+    •   Data Persistence: PostgreSQL maintains patient profiles, clinical information, previous
+        examinations, diagnosis history, analysis results, and report records.
+    •   Data Transfer Format: JSON is used to exchange structured information between
+        application services.
+Software Requirements Specification & Design Description for MCDSS                            Page 26
+
+                     4 Other Non-functional Requirements
+4.1 Performance Requirements
+4.1.1     Response Time
+
+Normal system interactions, such as navigating dashboards, accessing patient records, and retrieving
+clinical information, should complete within 5–10 seconds under normal network conditions.
+
+4.1.2     Chest X-Ray Analysis
+
+The system should process uploaded chest X-rays and return AI-based predictions, confidence scores,
+and visual explanations within a reasonable time, depending on image size and computational
+resources.
+
+4.1.3     Multimodal Data Processing
+
+The system should efficiently combine chest X-ray features with available patient clinical parameters
+to generate context-aware predictions without significant processing delays.
+
+4.1.4     Report Generation
+
+The system should generate structured clinical reports containing prediction results, confidence
+scores, visual explanations, and supporting medical rationale within a reasonable processing time.
+
+4.1.5     Concurrent Users
+
+The system should support multiple radiologists accessing patient records, uploading chest X-rays,
+and reviewing analysis results without significant performance degradation.
+
+4.1.6     Data Retrieval
+
+Patient profiles, previous examinations, diagnosis history, and associated reports should be retrieved
+efficiently under normal operating conditions.
+
+4.2 Safety and Security Requirements
+
+4.2.1     Safety Requirements
+
+4.2.1.1    Data Protection
+
+The system should prevent accidental loss or corruption of patient records, clinical information,
+uploaded chest X-rays, analysis results, and generated reports.
+Software Requirements Specification & Design Description for MCDSS                          Page 27
+4.2.1.2   Error Handling
+
+The system should handle unexpected errors during image processing, multimodal analysis, and
+report generation without corrupting stored patient information.
+
+4.2.1.3   Clinical Decision Support
+
+The system should present AI-generated predictions as supporting information rather than definitive
+diagnoses. Final diagnostic decisions should remain under the responsibility of the radiologist.
+
+4.2.1.4   Analysis Reliability
+
+The system should ensure that analysis results and generated reports are associated with the correct
+patient record and corresponding chest X-ray examination.
+
+4.2.1.5   Access Control
+
+Only authorized radiologists should be able to access and manage patient records, upload
+examinations, and review clinical analysis results.
+
+4.3 Security Requirements
+
+4.3.1.1   User Authentication
+
+Radiologists and the Head Radiologist should access the system through registered email addresses
+and passwords.
+
+4.3.1.2   Registration Approval
+
+New radiologist accounts should require approval from the Head Radiologist before access to the
+system is granted.
+
+4.3.1.3   Role-Based Access Control
+
+The system should restrict radiologists and the Head Radiologist to their respective authorized
+functionalities through role-based access control.
+
+4.3.1.4   Data Encryption
+
+Data transmitted between users and the server should be protected using HTTPS/TLS to prevent
+unauthorized access during communication.
+Software Requirements Specification & Design Description for MCDSS                           Page 28
+4.3.1.5   Data Privacy
+
+Patient profiles, medical histories, chest X-rays, clinical parameters, analysis results, and reports
+should only be accessible to authorized users.
+
+4.3.1.6   Secure Data Storage
+
+Sensitive patient information and authentication credentials should be stored securely, with
+appropriate access restrictions.
+Software Requirements Specification & Design Description for MCDSS                                                                                                                                                                                                                                                                                                                                         Page 29
+
+5 Design Description
+5.1 Composite Viewpoint
+
+5.1.1       Package Diagram (Logical)
+
+Represents the modular structure of the Multimodal Clinical Decision Support System (MCDSS).
+It illustrates how the React-based frontend interacts with the FastAPI backend to support application
+operations, including radiologist authentication, patient management, clinical data entry, chest X-ray
+uploads, and report management. The backend coordinates with the PostgreSQL database for data
+storage and retrieval, while the AI processing components handle chest X-ray analysis, multimodal
+data fusion, visual explanations, and clinical knowledge retrieval. This modular organization ensures
+separation of concerns and facilitates communication between the system's major    components.
+                                                                                Package   Diagram
+   Multimodal Clinical Decision Support System
+
+
+
+
+           Interface Managment
+
+
+
+             Head Radiologist                                                                    Web Dashboard
+
+                                                                                                                                                                                                                                               Reporting & Activity Analytics
+
+                  Access Control and Permission
+                                                            Registration Approvals/Rejections          Role Based Dashboard Access                Results and Reports Presentaion
+                          Enforcements
+
+
+                                                                                                                                                                                                                                                             Reports generated &
+                                             Activity Monitoring                                                                                                                                                                                               exported (PDF)
+                                         and Account Administration                                                         Diganosis History Management
+
+
+
+
+                                                                                                                                                                                                                                        reads patient records,
+                                                                                                                                                                            sends user requests (login,                                 reports & activity logs
+                                                                                                                                                                            patients, X-rays, reports)
+
+
+
+
+                                                                                                                                                                                                                                                                                                                    Clinical Intelligence
+           Application and Access Management
+
+                                                                                                                                                                                                                                                                                                                       Custom RAG Engine
+             Authentication and Clinician Access                                                 Patient Managment and Longitudnal History                                                    Clinical Results and Reporting
+
+
+                                                                                                                                                                                                                                                                                                                                      Document
+                                                                                                                                                                                                                                                                                                                                                                              Information Retreival
+                                                                                                                                                                                                                                                                                                                                 processing & indexing
+                                                                                                                                                         Diagnosis history and
+                     Login and Authentication                  Role Based Access Control                                                                                                                                                              Heatmap & clinical-rationale
+                                                                                                       Patient profiles & demographics                    longitudinal record                         Report view / edit / save, PDF export                                           requests clinical rationale
+                                                                                                                                                                                                                                                             integration
+                                                                                                                                                             Managment                                                                                                                   (RAG explanation)
+
+                                                                                                                                                                                                                                                                                                                                                         Context generation
+                                                                                                                                                                                               pulls patient history
+                                         Clinician identity & session                                                           Previous examinations
+                                                                                                                                                                                                                              Structured clinical report generation
+                                                 management                                                                        & chest X-rays
+
+
+                                                                                                                                                                                                                                                                                                                                                                       retrieves guidelines
+                                                                                                                                                                                                                                                                                                                        Medical Knowledge Base
+
+
+
+
+                                                                                                                                                                                                                                                                                                                              Curated Medical Documentations            Guidelines & clinical references
+
+
+                                                                                                                                                                              requests chest X-ray
+                                                                                                                                                                              analysis & prediction
+
+
+
+
+           AI Proccessing
+
+
+
+             MultiModal Data Fussion                                                             Visual Explination                                                                           Chest X-Ray Analysis
+
+
+
+
+                          Clinical feature                                                                                                                                                                   X-ray image handling,
+                                                             Image and clinical feature fusion            Explainable-AI integration                     Heatmap generation                                                                         Deep-learning model integration
+                   processing and representation                                                                                                                                                           validation & preprocessing
+
+
+
+
+                                                                                                                                                                   explains prediction
+                                          Context-aware prediction                                                                                                                                                                    Disease prediction
+                                                                                                                             Influential-region highlighting
+                                            & output integration                                                                                                                                                               & image-based confidence scores
+
+
+
+
+                                                                                                 Figure 5.1: Package Diagram of the System
+Software Requirements Specification & Design Description for MCDSS                                                                                                                                                            Page 30
+5.1.2     Deployment Diagram (Physical)
+
+Illustrates the physical deployment setup of the MCDSS, including user devices (web browsers), the
+React frontend, FastAPI backend, PostgreSQL database, and AI processing services. Radiologists
+access the system through web browsers, while the frontend communicates with the backend for
+application operations. The backend interacts with the database to store and retrieve patient profiles,
+clinical information, examination records, analysis results, and reports. It also communicates with the
+AI processing components to perform chest X-ray analysis, multimodal data fusion, and visual
+explanation generation. Network connections illustrate communication between the deployed
+components, highlighting the flow of clinical data, medical images, analysis results, and generated
+reports.
+
+
+        MCDSS
+
+                                                                                                                                                                     Backend Services
+
+
+
+
+                                                                                                                                              Application Services
+
+                                                                                                                                    Patient Management & Longitudinal History
+                                                                                                                                           Clinical Results & Reporting
+                                                                                                                                               Admin Management
+                                               Web Client Layer
+                                                                                                API Gateway (Backend)
+                                                  (Frontend)
+                                                                                                  FastAPI (Python)
+
+           End Users                       MCDSS Web App (React)
+                              Access                                                                                     Utilizes
+                                                                          Connects Over HTTPS
+         Radiologists /    (Web Browser)
+                                           Clinician Web Dashboard
+           Clinicians
+                                                                                                    REST Endpoints
+        Head Radiologist
+                                                                                                                                            AI Diagnostic Services
+            (Admin)
+                                            Radiology Head Admin                                                                                                                                          Requests Analysis
+                                                   Portal
+         Web Browser                                                                                                                        Chest X-Ray Analysis
+
+                                                                                                 Authentication & RBAC                     Multimodal Data Fusion
+                                                                                                                                              Visual Explanation
+
+
+
+
+                                                                                                                                        Clinical Knowledge (RAG) Service
+
+                                                                                                                                                                                                          Requests Clinical
+                                                                                                                                                                                                             Rationale
+
+
+
+
+                                                                                                                                                                Reads/Writes
+
+
+
+
+                                                                                                                                                        Data Storage (Database Server)
+
+
+
+
+                                                                                                                                           PostgreSQL
+                                                                                                                                                                                         Knowledge Base
+
+
+
+
+                                                                     Figure 5.2: Deployment Diagram of the System
+Software Requirements Specification & Design Description for MCDSS                                                                                                                                                                                                                                                                                                                                                    Page 31
+
+5.2 Logical Viewpoint
+
+The logical viewpoint offers a structural look of the system. The Class diagram is used here to
+showcase the classes and their interaction with each other representing the structure of the system.
+
+
+                                                                                                                                                                             «abstract»                                                                                                                                                                                               HeadRadiologist
+   AccessControl                                                                                                                                                             AppUser                                                                          Radiologist
+   -permissionId: UUID                                                                                                                                                                                                                                        -licenseNumber: String
+                                                                                                                                          -userId: UUID
+   -resource: String                                                                                                                                                                                                                                          -approvedAt: DateTime
+                                                                                                                                          -fullName: String                                                                                                                                                                                                                           +viewRegistrations(): List
+   -action: String
+                                                                                                                                          -email: String                                                                                                                                                                                                                              +approveRegistration(userId: UUID): Boolean
+   #role: String                                                                             permissions
+                                                                                                                                          -passwordHash: String                                                                           is a                +register(): Boolean                                                                                                    +rejectRegistration(userId: UUID): Boolean
+                                                                                                                                          -accountStatus: String                                                                                              +createPatient(): Patient                                                                                               +manageRadiologist(userId: UUID): Boolean
+   +checkPermission(userId: UUID, action: String): Boolean                                                                                #role: String                                                                                                       +uploadXRay(): ChestXRay                                                                                                +updatePermissions(userId: UUID): Boolean
+   +assignPermission(role: String, action: String): Boolean                                                                                                                                                                                                   +enterClinicalData(): Boolean                                                       is a                                +monitorActivities(): List
+   +revokePermission(role: String, action: String): Boolean                                                                                                                                                                                                   +requestAnalysis(): AnalysisResult
+                                                                                                                                          +login(email: String, password: String): Boolean                                                                    +reviewReport(): void
+                                                                                                                                          +logout(): void
+                                                                                                                                          +viewProfile(): Map
+                                                                                                                                          +updateProfile(): Boolean
+                                                                                                                                          +recoverAccount(): Boolean
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                      accesses
+                                                                                                                                                                                                                                                                                                        accesses
+
+
+
+
+                                                                                             Patient
+
+                                                                                             -patientId: UUID                                                                                                                                                                                                                                                                                         AdminDashboard
+                                                                                             -patientName: String                                                                                                                                                                                       ClinicianDashboard
+                                                                                             -age: int                                                                                                                                manages                                                                                                                                                         -dashboardId: UUID
+                                                                                                                                                                                                                                                                                                        -dashboardId: UUID
+                                                                                             -gender: String                                                                                                                                                                                                                                                                                          -pendingRegistrations: int
+                                                                                                                                                                                                                                                                                                        -lastAccessed: DateTime
+                                                                                             -createdAt: DateTime
+                                                                                                                                                                                                                                                                                                                                                                                                      +viewPendingRequests(): List
+                                                                                                                                                                                                                                                                                                        +viewPatients(): List                                                                         +viewRadiologists(): List
+                                                                                             +createProfile(): Boolean                                                                                                                                                                                  +viewRecentAnalyses(): List                                                                   +viewAllReports(): List
+                                                                                             +updateProfile(): Boolean                                                                                                                                                                                  +viewReports(): List                                                                          +viewCompletedAnalyses(): List
+                                                                                             +viewPatient(): Map                                                                                                                                                                                        +openPatientHistory(): List                                                                   +viewDepartmentActivity(): List
+                                                                                             +searchPatient(query: String): List
+                                                                                             +getClinicalRecords(): List
+
+                                                                                                                                                                                                                                                                                                                                                 has
+
+
+                                                                                       has
+                                                                                                                                                                                                                                                                                                                                                                                                                         monitors
+                                                                                                                                                                                                                                                                                            maintains
+
+                                                               ChestXRay                                                                           ClinicalRecord
+
+                                                               -xrayId: UUID                                                         Contains      -recordId: UUID                                                                                                                                                                                                                                    DiagnosisHistory
+                                                               -imagePath: String                                                                  -symptoms: String
+                                                               -imageFormat: String                                                                -medicalHistory: String                                                                                                                                                                                                                            -historyId: UUID
+                                                               -uploadedAt: DateTime                                                               -smokingStatus: String                                                                                                                                                                                                                             -examinationDate: DateTime
+                                                               -processingStatus: String                                                           -vitalSigns: String                                                                                                                                                                                                                                -diagnosisSummary: String
+                                                                                                                                                   -labResults: String                                                                                                                                                                                                                                -activityType: String
+                                                                                                                                                   -recordedAt: DateTime                                                                                                                                                                                                                              -activityTimestamp: DateTime
+                              image features                   +uploadImage(): Boolean                                                                                                                                                                          used in
+                                                               +validateImage(): Boolean
+                                                               +preprocessImage(): Image                                                                                                                                                                                                                                                                                                              +addDiagnosisRecord(): Boolean
+                                                                                                                                                   +addClinicalData(): Boolean
+                                                               +extractFeatures(): Vector                                                                                                                                                                                                                                                                                                             +viewPastExaminations(): List
+                                                                                                                                                   +updateClinicalData(): Boolean
+                                                               +viewXRay(): Image                                                                                                                                                                                                                                                                                                                     +getDiagnosisTimeline(): List
+                                                                                                                                                   +viewClinicalData(): Map
+                                                               +getPatientScans(): List                                                                                                                                                                                                                                                                                                               +retrievePreviousReports(): List
+                                                                                                                                                   +getClinicalFeatures(): Map
+                                                                                                                                                                                                                                                                                                                                                                                                      +recordActivity(): Boolean
+                                                                                                                                                                                                                                                                                                                                                                                                      +getActivityHistory(): List
+
+
+
+
+   MultimodalFusion                                                                                                                                                                                                                              AnalysisResult
+
+   -fusionMethod: String                                                                                                                  analyzed in                                                                                            -analysisId: UUID
+   -modelVersion: String                                                                                                                                                                                                                         -analyzedAt: DateTime
+   #confidenceThreshold: Float                                                                                                                                                                                                                   -modelVersion: String
+                                                                                                                                                produces                                                                                         -analysisStatus: String
+                                                                                                                                                                                                                                                 -predictionScores: Map
+   +extractClinicalFeatures(): Vector
+                                                                                                                                                                                                                                                                                                                                                             tracks
+   +combineFeatures(image: Vector, clinical: Vector): Vector
+   +runPrediction(): Map                                                                                                                  clinical features                                                                                      +startAnalysis(): Boolean
+   +evaluateModel(): Map                                                                                                                                                                                                                         +getPredictions(): Map
+                                                                                                                                                                                                                                                 +getConfidenceScores(): Map                                                               documents
+                                                                                                                                                                                                                                                 +saveResult(): Boolean
+                                                                                                                                                                                                                                                 +viewPreviousResults(): List
+
+
+
+                                                                                                                                                                                          contains
+                                                                                                                                                                                                                                                                                                                                                                                                                                         references
+
+                                                                                                                                                                                                                               supports
+
+
+
+
+                                                                                                                                                                                                                                                                  explains                                                                               ClinicalReport
+
+   KnowledgeBase                                                                                                 DiseasePrediction                                                          ClinicalRationale                                                                                                                                            -reportId: UUID
+                                                                                                                                                                                                                                                                                VisualExplanation
+                                                                                                                                                                                                                                                                                                                                                         -reportContent: String
+   -knowledgeId: UUID                                                                                            -predictionId: UUID                                                        -rationaleId: UUID                                                                                                                                           -reviewStatus: String
+   -sourceTitle: String                                                                                          -diseaseName: String                                                       -explanationText: String                                                            -explanationId: UUID                                  includes
+                                                                                                                                                                                                                                                                                                                                                         -generatedAt: DateTime
+   -sourceReference: String                                                                                      -confidenceScore: Float                                                    -sourceReferences: List                                                             -heatmapPath: String
+                                                                                                                                                                                                                                                                                                                                                         -reviewedAt: DateTime
+   -documentContent: String                                                                                      -predictedPositive: Boolean                                                -recommendations: List                                                              -explanationMethod: String
+   -updatedAt: DateTime
+                                                                                                                                                                                                                                                                                +generateHeatmap(): Image                                                +generateReport(): Boolean
+                                                                                                                 +getDiseaseName(): String                                                  +retrieveEvidence(query: String): List                                              +highlightRegions(): Image                                               +addReport(): Boolean
+   +addDocument(): Boolean                                                                                       +getConfidence(): Float                                                    +generateRationale(): String                                                        +viewHeatmap(): Image                                                    +viewReport(): Map
+   +updateDocument(): Boolean                                                                                    +getPredictionStatus(): Boolean                                            +getRecommendations(): List                                                         +saveHeatmap(): Boolean                                                  +editReport(): Boolean
+   +retrieveRelevantContent(query: String): List                                                                                                                                            +getReferences(): List                                                                                                                                       +saveReport(): Boolean
+                                                                                                                                                                                                                                                                                                                                                         +exportPDF(): File
+
+
+
+
+                                                                                                           retrieves from
+                                                                                                                                                                                                                                                                                                             includes
+
+
+
+
+                                                                                                                        Figure 5.3: Class Diagram of the System
+Software Requirements Specification & Design Description for MCDSS                                                                                                                                                                               Page 32
+
+5.3 Information Viewpoint
+
+Informational viewpoint of the system is represented using Entity Relation Diagram. Here the ERD
+showcases different entities of MCDSS, their main attributes and relations with each other.
+
+
+                               accountStatus
+
+
+                        passwordHash
+                                                                                                                                                                                                                    permissionId
+
+                                 userId
+                                                  AppUser                                                                   PERMISSIONS                                               AccessControl                   role
+                                fullName
+                                                                                                                                                                                                                      resource
+                                 email
+                                                                                                                                                                                                                       action
+                                  role
+
+
+
+
+                                                    Is a
+
+
+                                                                                                                                                                                                               dashboardId
+
+
+                                                                                                                                                                                                               lastAccessed
+                       licenseNumber
+                                                 Radiologist                                                                ACCESSES                                                  ClinicianDashboard
+                        approvedAt
+
+
+
+                                                                                                                                                                                                                    patientId
+
+
+                                                    Is a                                                                                                                                                             patientName
+
+                                                                                                                                                                                                                             age
+                                                                                                                            MANAGES                                                        Patient
+                                                                                                                                                                                                                        gender
+
+                                               HeadRadiologist                                                                                                                                                       createdAt
+
+
+                                                                     MAINTAINS
+
+
+
+
+                                                  ACCESSES
+                                                                                                                                                                                             HAS
+
+                                                                                                                    HAS
+
+                                                                                                                               CONTAINS
+              pendingRegistrations                                                                                                                                                                         xrayId
+                                               AdminDashboard
+                                                                                                                                                                                                             imagePath
+                  dashboardId
+                                                                                                                                                                                          ChestXRay
+                                                                                                                                                                                                             processingStatus
+
+                                                                                                                                                                                                             uploadedAt
+
+                                                                                                                                                                                                           imageFormat
+                                                  MONITORS
+                     activityType                                                                     recordId                                          ANALYZED IN
+                                                                                                                                                                                       IMAGE FEATURES
+
+           diagnosisSummary                                                                       labResults
+
+
+           activityTimestamp                                                                      symptoms                                                                                                      confidenceThreshold
+
+
+                examinationDate                                                                 medicalHistory                                                                                                          fusionMethod
+                                               DiagnosisHistory                                                           ClinicalRecord                          CLINICAL FEATURES    MultimodalFusion
+                                                                                                                                                                                                                             modelVersion
+                    historyId                                                                    recordedAt
+
+
+                                                                                                  vitalSigns
+
+
+                                                                                                smokingStatus
+                                 REFERENCES                                                                                                                                               PRODUCES
+                                                                     TRACKS
+                                                                                                                    USED IN
+
+
+
+
+                reviewStatus
+
+
+                reportContent
+                                               ClinicalReport          DOCUMENTS                                 AnalysisResult                                                           CONTAINS
+                   reportId
+                                                                                                                                                                      analysisId
+
+                 generatedAt                                                                                                                                    analyzedAt
+
+
+                reviewedAt                                                                                                                                predictionScores                                     predictionId
+
+                                                                                                                                               modelVersion
+                                                                                                                                                                                                                     diseaseName
+
+                                                                          EXPLAINS                                                     analysisStatus
+                                                                                                                                                                                                                             predictedPositive
+                     INCLUDES                        INCLUDES                                                                                                                         DiseasePrediction
+                                                                                                                                                                                                                    confidenceScore
+
+
+                                                                                                                   SUPPORTS
+
+
+
+
+                                                                                                                                                                                                           documentContent
+                heatmapPath
+                                                                               rationaleId
+                                                                                                                                                                                                              sourceTitle
+             explanationMethod
+                                                 VisualExplanation        sourceReferences                     ClinicalRationale                         RETRIEVES FROM                KnowledgeBase       sourceReference
+
+                explanationId
+                                                                                                                                                                                                             knowledgeId
+                                                                           recommendations
+
+                                                                                                                                                                                                                updatedAt
+                                                                              explanationText
+
+
+
+
+                                                   Figure 5.4: Entity Relationship Diagram of the System
+Software Requirements Specification & Design Description for MCDSS                                                                    Page 33
+
+5.4 Interaction Viewpoint
+
+5.4.1      Sequence Diagram for User Authentication
+
+   Login
+
+
+
+
+                                                                     AppUser                                 AccessControl   DiagnosisHistory
+
+
+           Radiologist / Head Radiologist
+
+
+
+                              login(email, password)
+
+                   alt       [valid credentials and account approved]
+
+
+
+                                                                           checkPermission(userId, action)
+
+                                                                           access granted
+
+                                                                           recordActivity()
+
+                                                                           activity recorded
+
+                              role-based dashboard
+
+
+                   [invalid credentials or account pending / rejected]
+
+
+
+                              login failed
+
+                              recoverAccount()
+
+                              recovery link sent
+
+
+
+
+                                                                     AppUser                                 AccessControl   DiagnosisHistory
+
+
+           Radiologist / Head Radiologist
+
+
+
+
+                                               Figure 5.4.1: Sequence Diagram for Login
+Software Requirements Specification & Design Description for MCDSS      Page 34
+5.4.2   Sequence Diagram for Register
+
+
+
+
+                          Figure 5.4.2: Sequence Diagram for Register
+Software Requirements Specification & Design Description for MCDSS          Page 35
+5.4.3   Sequence Diagram for Manage Radiologists
+
+
+
+
+                   Figure 5.4.3: Sequence Diagram for Manage Radiologists
+Software Requirements Specification & Design Description for MCDSS              Page 36
+5.4.4   Sequence Diagram for View Scan & Report History
+
+
+
+
+                Figure 5.4.4: Sequence Diagram for View Scan & Report History
+Software Requirements Specification & Design Description for MCDSS          Page 37
+5.4.5   Sequence Diagram for Manage Patients
+
+
+
+
+                       Figure 5.4.5: Sequence Diagram for Manage Patients
+Software Requirements Specification & Design Description for MCDSS          Page 38
+5.4.6   Sequence Diagram for Manage Chest X-Ray
+
+
+
+
+                    Figure 5.4.6: Sequence Diagram for Manage Chest X-Ray
+Software Requirements Specification & Design Description for MCDSS            Page 39
+5.4.7   Sequence Diagram for Enter Clinical Data
+
+
+
+
+                     Figure 5.4.7: Sequence Diagram for Enter Clinical Data
+Software Requirements Specification & Design Description for MCDSS            Page 40
+5.4.8   Sequence Diagram for Perform AI Analysis
+
+
+
+
+                     Figure 5.4.8: Sequence Diagram for Perform AI Analysis
+Software Requirements Specification & Design Description for MCDSS               Page 41
+5.4.9   Sequence Diagram for View Clinical Recommendations
+
+
+
+
+              Figure 5.4.9: Sequence Diagram for View Clinical Recommendations
+Software Requirements Specification & Design Description for MCDSS         Page 42
+5.4.10 Sequence Diagram for Manage Reports
+
+
+
+
+                      Figure 5.4.10: Sequence Diagram for Manage Reports
+Software Requirements Specification & Design Description for MCDSS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Page 43
+
+5.5 State Dynamics Viewpoint
+
+                                                                                                                                                                                                                                          Splash Screen
+
+                                                                                                                                                                                                                                                                            app loaded
+
+
+                                                                                                                                                                                                                                                                                                 [invalid credentials]
+
+                                                                                                                                                                                                                                                   Login
+
+
+                                                                                                                                                                                                                                                                   [valid] / role verified
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                             close history
+
+
+                                                                                                                                                                                                                                     Radiologist Dashboard                                                                                                                                                                                                                   view patient history
+
+
+
+
+                                                                                                                                                                                                                                                                start examination
+
+
+
+
+                                                                                                                                                                                                                       Diagnostic Examination (In Progress)
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             Patient History
+                                                Patient Management                                                                                       X-Ray Acquisition                                                           Multimodal AI Analysis                                                                             Explanation & Evidence                                                      Clinical Reporting
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             Searching Patient
+                                      Patient Selection                                                                                        X-Ray Upload                                                               Image Feature Extraction                                                                          Visual Explanation (Heatmap)                                               Clinical Report Generation
+                                                                                                                                                                                                                                                                                                                                     Generation
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              query entered                            search again
+                                                        patient chosen                                                                                         image uploaded                                                                   image features                                                                                                                    retry                                    report generated
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        [no]
+                                                                     [new]                                                                                                                                                                                                                                                                                                                                                                                                                                         Patient                                  No Records Found
+                                                                                                                                                                                                                                                                                                                                                             [no]                                                                                                                                                  found?
+                                              Patient                             Creating New Profile                                       Image Validation                                      re-upload                                                                                                                                                                                                Report Review
+                                              exists?                                                                                                                                                                     Clinical Feature Extraction                                                                                  Heatmap                        Explanation Failed
+                                                                                                                                                                                                                                                                                                                                      generated?
+
+                                                        [existing]                                                                                                                                                                                                                                                                                                                                                                                               re-review                                                   [yes]
+                                                                                                                                                               checked                                                                                                                                                                                                                                                  reviewed
+                                                                                                                                                                                                                                                 clinical features
+                                                                                                                                                                                                                                                                                                                                                [yes]
+                                                                                                                                                                          [invalid]                                                                                                                                                                                                                                                 [changes]                                                           Viewing Longitudinal History
+                                 Retrieving Patient Profile                                                                                           X-ray                                                                                                                                                                                                                                                      Report                             Report Modification
+                                                                                                                                                      valid?
+                                                                                                                                                                                      Upload Rejected                    Multimodal Feature Fusion                                                                                                                                                             approved?
+                                                                                                                                                                                                                                                                                                                          Clinical Knowledge Retrieval (RAG)
+                                                                                                                    patient                                                                                    image                                                                                         prediction                                                                      results
+                             profile loaded                                                                         ready                                                                                      ready                                                                                           ready                                                                        compiled                                                                                                                           record selected
+                                                                                                                                                               [valid]                                                                          fused vector                                                                                                                                                             [approved]
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               back   Viewing Past Reports & Heatmaps
+                                     Clinical Data Entry                                                                                                                                                                                                                                                                                                     [no]
+                                                                                                                                          Image Preprocessing                                                          Disease Prediction & Confidence                                                                                                                                                      Report Saving
+                                                                                                                                                                                                                                  Scoring                                                                                              Evidence                       Mark Evidence
+                                                                                                                                                                                                                                                                                                                                       retrieved?                      Unavailable
+                                                         data submitted                                                                                                                                                                                                                                                                                                                                                                                                                                                      compare
+                                                                                                                                                                                                  retry                                                                                      retry                                                                                                                                                               retry
+                                                                                                                                                                                                                                                                                                                                                [yes]                             proceed
+                                                                                                         resubmit                                                        [no]                                                                                                                                                                                                                                                       [no]
+                                  Clinical Data Validation                                                                                                                                                                                                                                                                                                                                                                                                                                               Comparing Previous Scans
+                                                                                                                                                    Processing                        Preprocessing Error                                                [no]                                                                                                                                                    Saved                                   Save Failed
+                                                                                                                                                    successful?                                                                    Prediction                                                                                                                                                                 successfully?
+                                                                                                                                                                                                                                                                             Prediction Failed                               Clinical Rationale Generation
+                                                                                                                                                                                                                                  successful?
+
+
+                                                                                                                                                               [yes]                                                                                                                                                                                                                                                    [yes]
+                                                                      [invalid]                                                                                                                                                                                                                                                                     rationale ready
+                                                                                                                                                                                                                                           [yes]
+                                               Data                                Data Correction
+                                              valid?                                                                                                                                                                                                                                                                                                                                                                                                                                                   History Check and Comparison
+                                                                                                                                                                                                                                                                                                                              Clinical Result Compilation                                               Patient History Update                                                                                   Completed
+
+                                                        [valid]
+                                                                                                                                                                                                                                                                                                                                                [completed]                                                                history updated
+
+
+
+
+                                                                                                                              radiologist cancels                                                                                                               unrecoverable failure                                                                                                                                                 report finalised                                                                                         History checked
+
+
+
+
+                                                                                                            Examination Cancelled                                                                                                     System Error (logged)                                                                                                                                                    Examination Completed                                                                           Pateint History Checking Completed
+
+
+
+     return to dashboard
+
+
+
+
+  logout / session timeout
+                                                                                                                                                                                                                                                  Logout
+
+
+
+
+                                                                                                                                                                                                                                                                 End
+
+
+
+
+                                                                                                                                                                                  Figure 5.6: State Machine Diagram of the System
+Software Requirements Specification & Design Description for MCDSS          Page 44
+
+5.6 Algorithm Viewpoint
+5.6.1   Activity Diagram
+
+
+
+
+                               Figure 5.7: Activity Diagram of the System
+Software Requirements Specification & Design Description for MCDSS   Page 45
+5.6.2   Pseudocode of the System
+
+BEGIN
+
+  DISPLAY "MCDSS Login / Registration"
+
+  IF User Registers THEN
+    RECEIVE Radiologist Details
+    VALIDATE Registration Information
+    STORE Registration with Pending Status
+    DISPLAY "Awaiting Head Radiologist Approval"
+  END IF
+
+  IF User Logs In THEN
+    VALIDATE Credentials
+    VERIFY Account Status
+
+     IF Account is Approved THEN
+       IDENTIFY User Role
+       GRANT Role-Based Access
+
+        IF Role = "Head Radiologist" THEN
+
+          DISPLAY "Administrative Dashboard"
+
+          MANAGE Radiologist Registration Requests
+          APPROVE or REJECT Registrations
+          MANAGE Radiologist Accounts and Permissions
+          REVIEW Radiologist Patient Records,
+             Examinations and Reports
+
+        ELSE IF Role = "Radiologist" THEN
+
+          DISPLAY "Clinician Dashboard"
+
+          WHILE User is Active DO
+
+             DISPLAY Patient Management,
+                 Clinical History,
+                 X-Ray Analysis,
+                 Results and Reporting Options
+Software Requirements Specification & Design Description for MCDSS   Page 46
+
+
+             RECEIVE User Selection
+
+             IF Patient Management Selected THEN
+               CREATE, VIEW or UPDATE Patient Records
+               STORE Patient Clinical Information
+             END IF
+
+             IF Clinical History Selected THEN
+               RETRIEVE Previous Examinations
+               RETRIEVE Diagnosis History and Reports
+               DISPLAY Patient History
+             END IF
+
+             IF X-Ray Analysis Selected THEN
+
+                RECEIVE Chest X-Ray and Patient Clinical Data
+
+                VALIDATE Uploaded Data
+                PREPROCESS Chest X-Ray
+
+                EXTRACT Image Features
+                GENERATE Image-Based Predictions
+
+                PROCESS Available Clinical Parameters
+
+                COMBINE Image Features
+                  WITH Clinical Features
+
+                GENERATE Multimodal Predictions
+                CALCULATE Prediction Confidence Scores
+
+                GENERATE Visual Heatmaps
+
+                RETRIEVE Relevant Medical Knowledge
+                RETRIEVE Supporting Clinical Guidelines
+
+                GENERATE Clinical Explanations
+
+                STORE Analysis Results
+Software Requirements Specification & Design Description for MCDSS   Page 47
+                LINK Results WITH Patient Record
+
+             END IF
+
+             IF Results Selected THEN
+               RETRIEVE Analysis Results
+               DISPLAY Predicted Conditions,
+                    Confidence Scores,
+                    Visual Heatmaps and
+                    Clinical Explanations
+             END IF
+
+             IF Reporting Selected THEN
+               GENERATE Structured Clinical Report
+               LINK Report WITH Patient Examination
+               STORE Report
+               ALLOW Report Viewing and Downloading
+             END IF
+
+          END WHILE
+
+        END IF
+
+     ELSE
+       DISPLAY "Invalid Credentials or Account Not Approved"
+     END IF
+
+  END IF
+
+  SAVE Relevant Records
+  TERMINATE User Session
+
+
+END
+

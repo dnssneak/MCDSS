@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR-01 Chest X-rays</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/mcdss-components.css">
+<link rel="stylesheet" href="../css/mcdss-screens.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+
+
+<div class="mc-shell" style="font-family: var(--font-sans); color: var(--text)">
+
+
+<aside class="mc-sidebar" aria-label="Main navigation" style="width: 240px; min-height: 100vh; box-sizing: border-box; font-family: var(--font-sans)">
+<div style="padding: 4px 8px 8px">
+
+<span class="logo" style="font-family: var(--font-sans)">
+<svg width="32" height="32" viewBox="0 0 40 40" role="img" aria-label="MCDSS logo">
+<rect width="40" height="40" rx="10" fill="#057A7A"></rect>
+<g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 7v12"></path>
+<path d="M15 11.5h10"></path>
+<path d="M20 19l-3.2 3M20 19l3.2 3"></path>
+<path d="M16.8 18.6C12.6 18.4 9.5 23 9.5 28.2c0 3 1.4 4.6 3.7 4.6c2.4 0 3.6-1.5 3.6-4.2z"></path>
+<path d="M23.2 18.6c4.2-.2 7.3 4.4 7.3 9.6c0 3-1.4 4.6-3.7 4.6c-2.4 0-3.6-1.5-3.6-4.2z"></path>
+</g>
+</svg>
+
+<span class="wm"><b>MCDSS</b><span>Clinical Decision Support</span></span>
+
+</span>
+</div>
+<nav class="mc-nav">
+<span class="overline" style="color: var(--text-muted); text-transform: uppercase">Clinical</span>
+
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"></path></svg>Dashboard</a>
+
+<a href="#" aria-current="page"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Patients</a>
+
+</nav>
+
+<nav class="mc-nav foot">
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8"></path></svg>My profile</a>
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5l-5-5M21 12H9"></path></svg>Sign out</a>
+</nav>
+</aside>
+
+<div class="mc-main">
+
+
+<header class="mc-topbar" style="font-family: var(--font-sans)">
+<button class="mc-btn mc-btn--secondary mc-btn--icon menu-btn" type="button" aria-label="Open menu"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+<span class="crumbs"><span class="lead-crumb">Patients / </span><b>Ayesha Khan</b></span>
+<div class="mc-user">
+<span class="who" style="text-align: right"><span style="font-weight: 500">Dr Sana Malik</span><span class="role">Radiologist</span></span>
+<span class="mc-avatar" aria-hidden="true">SM</span>
+</div>
+</header>
+
+<main class="mc-content">
+
+
+<div class="stack-4" style="font-family: var(--font-sans); color: var(--text)">
+<a class="back" href="pt01-patients.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l-7-7l7-7M19 12H5"></path></svg>Patients</a>
+<div class="phead">
+<div class="id"><span class="av">AK</span><div><h1>Ayesha Khan</h1><div class="meta"><span class="mono">PT-2026-00148</span><span>46 years</span><span>Female</span><span>Added 27 Nov 2026 by Dr Sana Malik</span></div></div></div>
+
+
+<div class="mc-row"><a class="mc-btn mc-btn--secondary" href="pt10-request-update.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.17 6.81a2.83 2.83 0 0 0-4-4L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4"></path></svg>Request update</a><button class="mc-btn mc-btn--secondary" type="button" style="color: var(--error-text)"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Request deletion</button></div>
+
+</div>
+<div class="mc-tabs" role="tablist">
+<button role="tab" type="button" aria-selected="false">Overview</button><button role="tab" type="button" aria-selected="false">Clinical records (2)</button><button role="tab" type="button" aria-selected="true">Chest X-rays (2)</button><button role="tab" type="button" aria-selected="false">History</button>
+</div>
+</div>
+
+<div class="between"><h3 style="font: 600 15px/22px var(--font-sans)">Chest X-rays</h3><a class="mc-btn mc-btn--primary mc-btn--sm" href="xr03-upload.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5l-5 5M12 3v12"></path></svg>Upload chest X-ray</a></div>
+<div class="thumbgrid">
+<a class="xcard" href="xr12-viewer.html"><div class="img"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230B1214'/%3E%3Ctext x='256' y='262' fill='%239FB0B5' font-family='IBM Plex Sans,sans-serif' font-size='22' text-anchor='middle'%3EUploaded chest X-ray%3C/text%3E%3C/svg%3E" alt="Chest X-ray XR-00311"></div><div class="body"><div class="between"><span class="mono" style="font-weight: 500">XR-00311</span><span class="mc-badge mc-badge--success"><span class="dot"></span>Validated</span></div><span class="muted">27 Nov 2026, 14:05 · Dr Sana Malik</span><span class="mono cap">ayesha_khan_pa.png · 3.8 MB</span></div></a>
+<a class="xcard" href="xr12-viewer.html"><div class="img"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230B1214'/%3E%3Ctext x='256' y='262' fill='%239FB0B5' font-family='IBM Plex Sans,sans-serif' font-size='22' text-anchor='middle'%3EUploaded chest X-ray%3C/text%3E%3C/svg%3E" alt="Chest X-ray XR-00198"></div><div class="body"><div class="between"><span class="mono" style="font-weight: 500">XR-00198</span><span class="mc-badge mc-badge--success"><span class="dot"></span>Validated</span></div><span class="muted">14 Aug 2026, 10:11 · Dr Nadia Iqbal</span><span class="mono cap">ak_routine_0814.jpg · 2.1 MB</span></div></a>
+</div>
+</main>
+</div>
+<a class="fab" href="ch02-assistant.html" aria-label="Open assistant" title="Assistant"><svg class="mc-icon bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5h6a5 5 0 0 1 5 5v1.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-1.5a5 5 0 0 1 5-5zM12 7.5V5.2M12 1.6v3M10.5 3.1h3M2 12.5v2M22 12.5v2M10 16.2c1.2.8 2.8.8 4 0"></path><path class="eyes" d="M9.5 11.6v1.6M14.5 11.6v1.6" stroke-width="2.4"></path></svg></a>
+</div>
+
+</body>
+</html>

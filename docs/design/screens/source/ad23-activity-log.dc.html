@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AD-23 Activity log</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="mc-shell" style="font-family: var(--font-sans); color: var(--text)">
+<dc-import name="Sidebar" role="head" active="activity" hint-size="240px,100%"></dc-import>
+<div class="mc-main">
+<dc-import name="Topbar" section="Administration" page="Activity log" user="Dr Farah Siddiqui" role="Head Radiologist" initials="FS" hint-size="100%,56px"></dc-import>
+<main class="mc-content">
+<div class="mc-pagehead"><div><h1>Activity log</h1><p>Every action radiologists take in MCDSS. Read-only.</p></div><button class="mc-btn mc-btn--secondary" type="button"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5l5-5M12 15V3"></path></svg>Export CSV</button></div>
+<div class="mc-table-wrap">
+<div class="mc-toolbar">
+<select class="mc-select" aria-label="Radiologist" style="width: 200px"><option>All radiologists</option><option>Dr Sana Malik</option><option>Dr Nadia Iqbal</option></select>
+<select class="mc-select" aria-label="Action" style="width: 180px"><option>All actions</option><option>Signed in</option><option>Viewed patient</option><option>Added patient</option><option>Uploaded chest X-ray</option><option>Added clinical record</option><option>Sent change request</option></select>
+<input class="mc-input" type="date" aria-label="From" value="2026-11-20" style="width: 160px">
+<input class="mc-input" type="date" aria-label="To" value="2026-11-27" style="width: 160px">
+</div>
+<table class="mc-table">
+<thead><tr><th>Time</th><th>Radiologist</th><th>Action</th><th>Record</th></tr></thead>
+<tbody>
+<tr><td class="id">27 Nov 2026 14:05</td><td>Dr Sana Malik</td><td>Uploaded chest X-ray</td><td><span class="mono">XR-00311</span> · Ayesha Khan</td></tr>
+<tr><td class="id">27 Nov 2026 13:58</td><td>Dr Sana Malik</td><td>Added patient</td><td><span class="mono">PT-2026-00148</span> · Ayesha Khan</td></tr>
+<tr><td class="id">27 Nov 2026 11:40</td><td>Dr Nadia Iqbal</td><td>Added clinical record</td><td><span class="mono">CR-00287</span> · Abdul Rehman</td></tr>
+<tr><td class="id">27 Nov 2026 11:31</td><td>Dr Nadia Iqbal</td><td>Viewed patient</td><td><span class="mono">PT-2026-00143</span> · Abdul Rehman</td></tr>
+<tr><td class="id">27 Nov 2026 10:30</td><td>Dr Sana Malik</td><td>Viewed patient</td><td><span class="mono">PT-2026-00147</span> · Muhammad Imran</td></tr>
+<tr><td class="id">27 Nov 2026 10:22</td><td>Dr Sana Malik</td><td>Uploaded chest X-ray</td><td><span class="mono">XR-00310</span> · Muhammad Imran</td></tr>
+<tr><td class="id">27 Nov 2026 09:05</td><td>Dr Usman Farooq</td><td>Signed in</td><td class="muted">None</td></tr>
+<tr><td class="id">26 Nov 2026 16:40</td><td>Dr Sana Malik</td><td>Sent change request</td><td>Update · Tariq Mehmood</td></tr>
+<tr><td class="id">26 Nov 2026 15:48</td><td>Dr Hamza Qureshi</td><td>Uploaded chest X-ray</td><td><span class="mono">XR-00309</span> · Saima Bibi</td></tr>
+<tr><td class="id">26 Nov 2026 12:18</td><td>Dr Nadia Iqbal</td><td>Sent change request</td><td>Delete · Zainab Ali</td></tr>
+<tr><td class="id">26 Nov 2026 08:52</td><td>Dr Sana Malik</td><td>Signed in</td><td class="muted">None</td></tr>
+</tbody></table>
+<div class="mc-pager"><span>Showing 1 to 11 of 214</span><div class="mc-row"><button class="mc-btn mc-btn--secondary mc-btn--sm" type="button" disabled>Previous</button><button class="mc-btn mc-btn--secondary mc-btn--sm" type="button">Next</button></div></div>
+</div>
+</main>
+</div>
+<a class="fab" href="ch02-assistant.dc.html" aria-label="Open assistant" title="Assistant"><svg class="mc-icon bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5h6a5 5 0 0 1 5 5v1.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-1.5a5 5 0 0 1 5-5zM12 7.5V5.2M12 1.6v3M10.5 3.1h3M2 12.5v2M22 12.5v2M10 16.2c1.2.8 2.8.8 4 0"></path><path class="eyes" d="M9.5 11.6v1.6M14.5 11.6v1.6" stroke-width="2.4"></path></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1050}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

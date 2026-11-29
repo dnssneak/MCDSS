@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MCDSS logo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<span class="{{cls}}" style="font-family: var(--font-sans)">
+<svg width="{{size}}" height="{{size}}" viewBox="0 0 40 40" role="img" aria-label="MCDSS logo">
+<rect width="40" height="40" rx="10" fill="{{tile}}"></rect>
+<g fill="none" stroke="{{line}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 7v12"></path>
+<path d="M15 11.5h10"></path>
+<path d="M20 19l-3.2 3M20 19l3.2 3"></path>
+<path d="M16.8 18.6C12.6 18.4 9.5 23 9.5 28.2c0 3 1.4 4.6 3.7 4.6c2.4 0 3.6-1.5 3.6-4.2z"></path>
+<path d="M23.2 18.6c4.2-.2 7.3 4.4 7.3 9.6c0 3-1.4 4.6-3.7 4.6c-2.4 0-3.6-1.5-3.6-4.2z"></path>
+</g>
+</svg>
+<sc-if value="{{wordmark}}" hint-placeholder-val="{{ true }}">
+<span class="wm"><b>MCDSS</b><span>Clinical Decision Support</span></span>
+</sc-if>
+</span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tone":{"editor":"enum","options":["default","reverse"],"default":"default"},"size":{"editor":"int","default":32,"min":16,"max":160},"wordmark":{"editor":"boolean","default":true},"$preview":{"width":240,"height":48}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rev = (this.props.tone ?? 'default') === 'reverse';
+    return {
+      cls: rev ? 'logo logo--rev' : 'logo',
+      size: this.props.size ?? 32,
+      tile: rev ? '#FFFFFF' : '#057A7A',
+      line: rev ? '#046C6C' : '#FFFFFF',
+      wordmark: this.props.wordmark ?? true
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Top bar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<header class="mc-topbar" style="font-family: var(--font-sans)">
+<button class="mc-btn mc-btn--secondary mc-btn--icon menu-btn" type="button" aria-label="Open menu"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+<span class="crumbs"><sc-if value="{{section}}" hint-placeholder-val="{{ true }}"><span class="lead-crumb">{{section}} / </span></sc-if><b>{{page}}</b></span>
+<div class="mc-user">
+<span class="who" style="text-align: right"><span style="font-weight: 500">{{user}}</span><span class="role">{{role}}</span></span>
+<span class="mc-avatar" aria-hidden="true">{{initials}}</span>
+</div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"section":{"editor":"text","default":""},"page":{"editor":"text","default":"Dashboard"},"user":{"editor":"text","default":"Dr Sana Malik"},"role":{"editor":"text","default":"Radiologist"},"initials":{"editor":"text","default":"SM"},"$preview":{"width":1040,"height":56}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      section: this.props.section ?? '',
+      page: this.props.page ?? 'Dashboard',
+      user: this.props.user ?? 'Dr Sana Malik',
+      role: this.props.role ?? 'Radiologist',
+      initials: this.props.initials ?? 'SM'
+    };
+  }
+}
+</script>
+</body>
+</html>

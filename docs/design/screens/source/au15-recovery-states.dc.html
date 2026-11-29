@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Password recovery states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" style="font-family: var(--font-sans); color: var(--text)">
+<div class="sheet__head"><span class="ov">SFR-003</span><h1>Password recovery states</h1><p>Shown in the auth card on the right of the brand panel.</p></div>
+<div class="cells">
+<div class="cell"><div class="tag"><code>AU-15</code>Set new password: errors</div>
+<div class="frame">
+<div class="mc-field"><label class="mc-label" for="a">New password</label><input class="mc-input" id="a" type="password" value="sana1234" aria-invalid="true">
+<div class="pwcard"><span class="pwcard__t">Password must have</span><ul><li><span class="box"></span>At least 10 characters</li><li><span class="box"></span>Upper and lower case</li><li class="ok"><span class="box"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span>A number<span class="mc-sr"> (done)</span></li><li><span class="box"></span>A symbol</li></ul></div>
+<span class="mc-error">Your password needs 3 more rules: length, upper case and a symbol.</span></div>
+<div class="mc-field"><label class="mc-label" for="b">Confirm new password</label><input class="mc-input" id="b" type="password" value="sana12345" aria-invalid="true"><span class="mc-error">Passwords do not match.</span></div>
+<button class="mc-btn mc-btn--primary mc-btn--lg mc-btn--block" type="button">Save new password</button>
+</div></div>
+
+<div class="cell"><div class="tag"><code>AU-16</code>Link expired or invalid</div>
+<div class="frame">
+<div class="msg" style="max-width: none">
+<span class="icon-box icon-box--warn"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 6v6l4 2"></path></svg></span>
+<h1 style="font-size: 20px; line-height: 28px">This reset link has expired</h1>
+<p>Reset links work for 30 minutes and only once. Ask for a new one to continue.</p>
+</div>
+<a class="mc-btn mc-btn--primary mc-btn--lg mc-btn--block" href="au12-forgot-password.dc.html">Send a new link</a>
+<p class="mc-auth__foot"><a class="mc-link" href="au01-sign-in.dc.html">Back to sign in</a></p>
+</div></div>
+
+<div class="cell"><div class="tag"><code>AU-17</code>Password reset complete</div>
+<div class="frame">
+<div class="msg" style="max-width: none">
+<span class="icon-box icon-box--ok"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M9 12l2 2l4-4"></path></svg></span>
+<h1 style="font-size: 20px; line-height: 28px">Password changed</h1>
+<p>Sign in with your new password. Other devices have been signed out.</p>
+</div>
+<a class="mc-btn mc-btn--primary mc-btn--lg mc-btn--block" href="au01-sign-in.dc.html">Sign in</a>
+</div></div>
+
+<div class="cell"><div class="tag"><code>AU-12</code>Sending link</div>
+<div class="frame">
+<div class="mc-field"><label class="mc-label" for="c">Email</label><input class="mc-input" id="c" type="email" value="sana.malik@hospital.pk" disabled></div>
+<button class="mc-btn mc-btn--primary mc-btn--lg mc-btn--block" type="button" aria-busy="true"><span class="mc-spinner" aria-hidden="true"></span>Sending link</button>
+</div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

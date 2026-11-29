@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AC-01 My profile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="mc-shell" style="font-family: var(--font-sans); color: var(--text)">
+<dc-import name="Sidebar" role="radiologist" active="profile" hint-size="240px,100%"></dc-import>
+<div class="mc-main">
+<dc-import name="Topbar" section="Account" page="My profile" hint-size="100%,56px"></dc-import>
+<main class="mc-content">
+<div class="formwrap">
+<div class="mc-pagehead"><div><h1>My profile</h1><p>Your account details. Ask the Head Radiologist to change your name.</p></div></div>
+<div class="mc-card"><div class="mc-card__head"><h3>Account</h3><span class="mc-badge mc-badge--success"><span class="dot"></span>Active</span></div><div class="mc-card__body"><dl class="mc-dl">
+<dt>Full name</dt><dd>Dr Sana Malik</dd><dt>Email</dt><dd>sana.malik@hospital.pk</dd><dt>Role</dt><dd>Radiologist</dd><dt>Member since</dt><dd>3 Mar 2026</dd><dt>Last sign-in</dt><dd>27 Nov 2026, 08:52</dd>
+</dl></div></div>
+<div class="mc-card"><div class="mc-card__head"><h3>Contact</h3></div><div class="mc-card__body stack-4">
+<div class="mc-form-grid"><div class="mc-field"><label class="mc-label" for="ph">Phone</label><input class="mc-input" id="ph" value="0300 1234567"></div></div>
+</div><div style="display: flex; justify-content: flex-end; padding: 16px 20px; border-top: 1px solid var(--border); background: var(--surface); border-radius: 0 0 12px 12px"><button class="mc-btn mc-btn--primary" type="button">Save changes</button></div></div>
+<div class="mc-card" id="pw"><div class="mc-card__head"><h3>Change password <span class="cap mono" style="font-weight: 400">AC-04</span></h3></div><div class="mc-card__body stack-4">
+<div class="mc-field"><label class="mc-label" for="cp">Current password</label><div class="mc-input-icon"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"></path></svg><input class="mc-input" id="cp" type="password" value="password1"></div></div>
+<div class="mc-form-grid">
+<div class="mc-field"><label class="mc-label" for="np">New password</label><div class="mc-input-icon"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"></path></svg><input class="mc-input" id="np" type="password" value="password12345"></div>
+<div class="strength"><div class="bars"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div><span class="cap">Good. Add a symbol to make it strong.</span></div><div class="pwcard"><span class="pwcard__t">Password must have</span><ul><li class="ok"><span class="box"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span>At least 10 characters<span class="mc-sr"> (done)</span></li><li class="ok"><span class="box"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span>Upper and lower case<span class="mc-sr"> (done)</span></li><li class="ok"><span class="box"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span>A number<span class="mc-sr"> (done)</span></li><li><span class="box"></span>A symbol</li></ul></div></div>
+<div class="mc-field"><label class="mc-label" for="np2">Confirm new password</label><div class="mc-input-icon"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"></path></svg><input class="mc-input" id="np2" type="password" value="password12345"></div></div>
+</div>
+<p class="cap">You stay signed in on this device.</p>
+</div><div style="display: flex; justify-content: flex-end; padding: 16px 20px; border-top: 1px solid var(--border); background: var(--surface); border-radius: 0 0 12px 12px"><button class="mc-btn mc-btn--primary" type="button">Update password</button></div></div>
+</div>
+</main>
+</div>
+<a class="fab" href="ch02-assistant.dc.html" aria-label="Open assistant" title="Assistant"><svg class="mc-icon bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5h6a5 5 0 0 1 5 5v1.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-1.5a5 5 0 0 1 5-5zM12 7.5V5.2M12 1.6v3M10.5 3.1h3M2 12.5v2M22 12.5v2M10 16.2c1.2.8 2.8.8 4 0"></path><path class="eyes" d="M9.5 11.6v1.6M14.5 11.6v1.6" stroke-width="2.4"></path></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1150}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

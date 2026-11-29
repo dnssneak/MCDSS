@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MCDSS logo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="brand-sheet" style="font-family: var(--font-sans); color: var(--text)">
+<div class="stack-2" style="max-width: 720px">
+<span class="ov">MCDSS brand</span>
+<h1 style="font: 600 24px/32px var(--font-sans)">Logo</h1>
+<p class="muted">The mark is a chest outline: the trachea and a short crossbar form a medical cross above the two lungs. It is drawn with the same 2.4 px rounded stroke at every size and sits on a 10 px rounded tile in primary-strong #057A7A. The wordmark is IBM Plex Sans 600 with 4% tracking.</p>
+</div>
+
+<div class="brand-row">
+<div class="tile"><span class="lbl">Primary lockup</span><dc-import name="Logo" size="{{s48}}" hint-size="260px,48px"></dc-import></div>
+<div class="tile tile--dark"><span class="lbl">Reversed, on primary-stronger</span><dc-import name="Logo" tone="reverse" size="{{s48}}" hint-size="260px,48px"></dc-import></div>
+<div class="tile tile--surface"><span class="lbl">Mark only</span><dc-import name="Logo" size="{{s96}}" wordmark="{{no}}" hint-size="96px,96px"></dc-import></div>
+</div>
+
+<div class="brand-row">
+<div class="tile"><span class="lbl">One colour (print, fax, stamps)</span>
+<span class="logo" style="color: var(--text)">
+<svg width="48" height="48" viewBox="0 0 40 40" role="img" aria-label="MCDSS logo, one colour"><rect x="1" y="1" width="38" height="38" rx="9.5" fill="none" stroke="#1F2A2E" stroke-width="2"></rect><g fill="none" stroke="#1F2A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v12"></path><path d="M15 11.5h10"></path><path d="M20 19l-3.2 3M20 19l3.2 3"></path><path d="M16.8 18.6C12.6 18.4 9.5 23 9.5 28.2c0 3 1.4 4.6 3.7 4.6c2.4 0 3.6-1.5 3.6-4.2z"></path><path d="M23.2 18.6c4.2-.2 7.3 4.4 7.3 9.6c0 3-1.4 4.6-3.7 4.6c-2.4 0-3.6-1.5-3.6-4.2z"></path></g></svg>
+<span class="wm"><b>MCDSS</b><span style="color: var(--text)">Clinical Decision Support</span></span></span>
+</div>
+<div class="tile tile--viewer"><span class="lbl">On the X-ray viewer</span><dc-import name="Logo" tone="reverse" size="{{s32}}" wordmark="{{no}}" hint-size="32px,32px"></dc-import></div>
+<div class="tile"><span class="lbl">Sizes: 64, 32, 24, 16 px</span>
+<div style="display: flex; align-items: flex-end; gap: 24px">
+<dc-import name="Logo" size="{{s64}}" wordmark="{{no}}" hint-size="64px,64px"></dc-import>
+<dc-import name="Logo" size="{{s32}}" wordmark="{{no}}" hint-size="32px,32px"></dc-import>
+<dc-import name="Logo" size="{{s24}}" wordmark="{{no}}" hint-size="24px,24px"></dc-import>
+<dc-import name="Logo" size="{{s16}}" wordmark="{{no}}" hint-size="16px,16px"></dc-import>
+</div>
+</div>
+</div>
+
+<div class="cols2">
+<div class="mc-card"><div class="mc-card__head"><h3>Use</h3></div><div class="mc-card__body">
+<ul class="refs">
+<li>Keep clear space around the lockup equal to half the tile height.</li>
+<li>Smallest size: 16 px for the mark (browser tab), 24 px with the wordmark.</li>
+<li>Sidebar and top of auth screens use the lockup at 32 px. The browser tab uses the mark alone.</li>
+<li>Use the reversed tile on primary-stronger and on the dark X-ray viewer.</li>
+</ul>
+</div></div>
+<div class="mc-card"><div class="mc-card__head"><h3>Do not</h3></div><div class="mc-card__body">
+<ul class="refs">
+<li>Recolour the tile outside the palette, or add gradients, shadows or outlines.</li>
+<li>Stretch, rotate or redraw the mark with a different stroke weight.</li>
+<li>Put the full-colour tile on primary or primary-strong backgrounds.</li>
+<li>Replace the wordmark with a different font.</li>
+</ul>
+</div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { no: false, s16: 16, s24: 24, s32: 32, s48: 48, s64: 64, s96: 96 };
+  }
+}
+</script>
+</body>
+</html>

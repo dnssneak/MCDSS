@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PT-01 Patients</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/mcdss-components.css">
+<link rel="stylesheet" href="../css/mcdss-screens.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+
+
+<div class="mc-shell" style="font-family: var(--font-sans); color: var(--text)">
+
+
+<aside class="mc-sidebar" aria-label="Main navigation" style="width: 240px; min-height: 100vh; box-sizing: border-box; font-family: var(--font-sans)">
+<div style="padding: 4px 8px 8px">
+
+<span class="logo" style="font-family: var(--font-sans)">
+<svg width="32" height="32" viewBox="0 0 40 40" role="img" aria-label="MCDSS logo">
+<rect width="40" height="40" rx="10" fill="#057A7A"></rect>
+<g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 7v12"></path>
+<path d="M15 11.5h10"></path>
+<path d="M20 19l-3.2 3M20 19l3.2 3"></path>
+<path d="M16.8 18.6C12.6 18.4 9.5 23 9.5 28.2c0 3 1.4 4.6 3.7 4.6c2.4 0 3.6-1.5 3.6-4.2z"></path>
+<path d="M23.2 18.6c4.2-.2 7.3 4.4 7.3 9.6c0 3-1.4 4.6-3.7 4.6c-2.4 0-3.6-1.5-3.6-4.2z"></path>
+</g>
+</svg>
+
+<span class="wm"><b>MCDSS</b><span>Clinical Decision Support</span></span>
+
+</span>
+</div>
+<nav class="mc-nav">
+<span class="overline" style="color: var(--text-muted); text-transform: uppercase">Clinical</span>
+
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"></path></svg>Dashboard</a>
+
+<a href="#" aria-current="page"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Patients</a>
+
+</nav>
+
+<nav class="mc-nav foot">
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8"></path></svg>My profile</a>
+<a href="#"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5l-5-5M21 12H9"></path></svg>Sign out</a>
+</nav>
+</aside>
+
+<div class="mc-main">
+
+
+<header class="mc-topbar" style="font-family: var(--font-sans)">
+<button class="mc-btn mc-btn--secondary mc-btn--icon menu-btn" type="button" aria-label="Open menu"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+<span class="crumbs"><b>Patients</b></span>
+<div class="mc-user">
+<span class="who" style="text-align: right"><span style="font-weight: 500">Dr Sana Malik</span><span class="role">Radiologist</span></span>
+<span class="mc-avatar" aria-hidden="true">SM</span>
+</div>
+</header>
+
+<main class="mc-content">
+<div class="mc-pagehead"><div><h1>Patients</h1><p>Patients you added or examined. 24 in total.</p></div>
+<a class="mc-btn mc-btn--primary" href="pt04-add-patient.html"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>Add patient</a></div>
+<div class="mc-table-wrap">
+<div class="mc-toolbar">
+<div class="mc-input-icon grow"><svg class="mc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3a8 8 0 1 0 0 16a8 8 0 1 0 0-16M21 21l-4.3-4.3"></path></svg><input class="mc-input" type="search" aria-label="Search patients" placeholder="Search by name or patient ID"></div>
+<select class="mc-select" aria-label="Gender" style="width: 150px"><option>All genders</option><option>Female</option><option>Male</option><option>Other</option></select>
+<select class="mc-select" aria-label="Sort" style="width: 190px"><option>Newest first</option><option>Oldest first</option><option>Name A to Z</option></select>
+</div>
+<table class="mc-table">
+<thead><tr><th aria-sort="ascending"><button type="button">Patient</button></th><th>Patient ID</th><th>Age</th><th>Gender</th><th>Chest X-rays</th><th>Clinical records</th><th>Added</th><th class="actions"><span class="mc-sr">Actions</span></th></tr></thead>
+<tbody>
+<tr><td class="name">Ayesha Khan</td><td class="id">PT-2026-00148</td><td class="num">46</td><td>Female</td><td class="num">2</td><td class="num">2</td><td>27 Nov 2026</td><td class="actions"><a class="mc-btn mc-btn--ghost mc-btn--sm" href="pt08-patient-detail.html">Open</a></td></tr>
+<tr><td class="name">Muhammad Imran</td><td class="id">PT-2026-00147</td><td class="num">62</td><td>Male</td><td class="num">1</td><td class="num">1</td><td>27 Nov 2026</td><td class="actions"><a class="mc-btn mc-btn--ghost mc-btn--sm" href="pt08-patient-detail.html">Open</a></td></tr>
+<tr><td class="name">Saima Bibi</td><td class="id">PT-2026-00146</td><td class="num">38</td><td>Female</td><td class="num">1</td><td class="num">1</td><td>26 Nov 2026</td><td class="actions"><a class="mc-btn mc-btn--ghost mc-btn--sm" href="pt08-patient-detail.html">Open</a></td></tr>
+<tr><td class="name">Tariq Mehmood <span class="mc-badge mc-badge--warning" style="margin-left: 6px"><span class="dot"></span>Update pending</span></td><td class="id">PT-2026-00145</td><td class="num">54</td><td>Male</td><td class="num">3</td><td class="num">2</td><td>25 Nov 2026</td><td class="actions"><a class="mc-btn mc-btn--ghost mc-btn--sm" href="pt08-patient-detail.html">Open</a></td></tr>
+<tr><td class="name">Fatima Noor</td><td class="id">PT-2026-00144</td><td class="num">29</td><td>Female</td><td class="num">0</td><td class="num">1</td><td>24 Nov 2026</td><td class="actions"><a class="mc-btn mc-btn--ghost mc-btn--sm" href="pt08-patient-detail.html">Open</a></td></tr>
+<tr><td class="name">Abdul Rehman</td><td class="id">PT-2026-00143</td><td class="num">71</td><td>Male</td><td class="num">2</td><td class="num">3</td><td>22 Nov 2026</td><td class="actions"><a class="mc-btn mc-btn--ghost mc-btn--sm" href="pt08-patient-detail.html">Open</a></td></tr>
+<tr><td class="name">Rukhsana Begum</td><td class="id">PT-2026-00140</td><td class="num">67</td><td>Female</td><td class="num">1</td><td class="num">1</td><td>20 Nov 2026</td><td class="actions"><a class="mc-btn mc-btn--ghost mc-btn--sm" href="pt08-patient-detail.html">Open</a></td></tr>
+<tr><td class="name">Usman Ghani</td><td class="id">PT-2026-00138</td><td class="num">44</td><td>Male</td><td class="num">1</td><td class="num">0</td><td>18 Nov 2026</td><td class="actions"><a class="mc-btn mc-btn--ghost mc-btn--sm" href="pt08-patient-detail.html">Open</a></td></tr>
+</tbody></table>
+<div class="mc-pager"><span>Showing 1 to 8 of 24</span><div class="mc-row"><button class="mc-btn mc-btn--secondary mc-btn--sm" type="button" disabled="">Previous</button><button class="mc-btn mc-btn--secondary mc-btn--sm" type="button">Next</button></div></div>
+</div>
+</main>
+</div>
+<a class="fab" href="ch02-assistant.html" aria-label="Open assistant" title="Assistant"><svg class="mc-icon bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5h6a5 5 0 0 1 5 5v1.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-1.5a5 5 0 0 1 5-5zM12 7.5V5.2M12 1.6v3M10.5 3.1h3M2 12.5v2M22 12.5v2M10 16.2c1.2.8 2.8.8 4 0"></path><path class="eyes" d="M9.5 11.6v1.6M14.5 11.6v1.6" stroke-width="2.4"></path></svg></a>
+</div>
+
+</body>
+</html>

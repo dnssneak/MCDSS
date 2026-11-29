@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AU-13 Recovery link sent</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mcdss-components.css">
+<link rel="stylesheet" href="mcdss-screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="mc-auth" style="font-family: var(--font-sans); color: var(--text)">
+<dc-import name="AuthPanel" hint-size="100%,100%"></dc-import>
+<main class="mc-auth__side">
+<div class="mc-auth__card">
+<div class="msg" style="max-width: none">
+<span class="icon-box icon-box--info"><svg class="mc-icon md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 7l-10 6L2 7"></path></svg></span>
+<h1>Check your email</h1>
+<p>If <b style="color: var(--text); font-weight: 500">sana.malik@hospital.pk</b> is registered, a reset link is on its way. The link works for 30 minutes.</p>
+</div>
+<p class="small muted">No email after a few minutes? Check your spam folder, then send the link again.</p>
+<button class="mc-btn mc-btn--secondary mc-btn--lg mc-btn--block" type="button">Send the link again</button>
+<p class="mc-auth__foot"><a class="mc-link" href="au01-sign-in.dc.html">Back to sign in</a></p>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
