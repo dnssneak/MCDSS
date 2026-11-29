@@ -6,6 +6,8 @@ The final designs for Phase 1, exported from the team's design canvas on 28 Nov 
 - `html/<board>.html`: the same board as static HTML using the real `mc-*` classes, tokens and copy. Open it in a browser and read its markup to get exact structure, text, icons (inline SVG) and classes. It is a reference, not code to paste: rebuild it as React components.
 - `source/<board>.dc.html`: the original design-canvas files (with props for role and tab), only needed if the static export is unclear.
 
+Most boards show the desktop layout, but **every screen must also work in mobile browsers**. Follow the `m-*` boards and "Web and mobile" in `docs/design/design-guidelines.md`. A screen does not need its own phone board. The `m-patients` image is wider than a phone because the exported page overflows; do not copy that overflow.
+
 Screen codes (AU-01, PT-08 ...) are used in the plan, in code comments and in verification reports. "States" boards hold several small states of one area; each state is labelled with its code inside the board. Items labelled **8th** inside a board (AD-27, CL-07, XR-14) are not built in Phase 1.
 
 | Board | Codes it shows | Feature |
@@ -60,7 +62,7 @@ Screen codes (AU-01, PT-08 ...) are used in the plan, in code comments and in ve
 | `gl06-server-error` | GL-06 | F16 |
 | `gl11-not-found` | GL-11 | F16 |
 | `gl13-page-loading` | GL-13 | F16 |
-| `m-sign-in`, `m-dashboard`, `m-patients` | Phone layouts | F16 |
+| `m-sign-in`, `m-dashboard`, `m-patients` | Phone layouts, and the patterns for every other screen | F1, F8 and F9; patterns: all |
 
 Notes:
 - Sample data in the designs (names, numbers, dates) is placeholder content. Build the layout and copy; fill data from the API.

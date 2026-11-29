@@ -19,7 +19,7 @@ The mark is a chest outline: the trachea and a short crossbar form a medical cro
 ## Where it is used in the app
 
 - Sidebar (GL-02): lockup at 32 px mark height.
-- Sign in, register and recovery pages: reversed lockup at 32 px on the left brand panel.
+- Sign in, register and recovery pages: reversed lockup at 32 px on the brand panel (on the left, or above the form at 900px and below).
 - Browser tab: `favicon.svg`, with `png/mcdss-mark-32.png` as fallback and `png/mcdss-mark-180.png` as the Apple touch icon.
 - Splash (GL-01) and page loader (GL-13): the mark, animated as in the design boards.
 

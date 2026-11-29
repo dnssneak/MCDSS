@@ -60,6 +60,25 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-11-29 · Muhammad Yahya (git user) · Web and mobile
+
+**Asked:** make every screen built so far work in mobile browsers without changing the web design. Then update the design files and rules, so every current and future screen works on both.
+**Done:**
+- **Phone menu:** phones had no way to change page or sign out. `MobileMenu` opens the sidebar's links from the top bar. `Dialog` can now close when the user taps outside it (only the menu uses this), and returns the focus when it closes.
+- **Tables:** only the table scrolls sideways, inside `.mc-table-scroll`. The toolbar and pager stay in place, as in `m-patients`.
+- **`responsive.css`:** long text wraps, tall dialogs scroll, pages allow for the browser's address bar, field text is 16px on touch screens, and small tap areas are larger. `index.html` asks the browser to resize the page when the on-screen keyboard opens.
+- **Docs:** a new "Web and mobile" section in `design-guidelines.md`, with matching updates in every other project `.md` file except the diagrams index, which is not affected. There is no `design.md`; the design rules are in `design-guidelines.md`. The design boards are unchanged.
+**Verified by Claude Code:** Playwright with Chromium and a faked API, so no real accounts, database or emails were used.
+- **Mobile:** all 401 checks of 45 screens and states passed, with very long values. They covered the sizes in `CONVENTIONS.md` with touch, plus a 920px window. Before the changes, only 27 of 308 checks had no problems, but that check was stricter: it also expected larger tap areas and a menu on tablets, and did not allow tables to scroll. So the two numbers cannot be compared directly. Selected screenshots were also checked by eye. The phone sign-in layout matched `m-sign-in` side by side, except for the 16px field text. Tables and the top bar follow `m-patients`; the Patients and Dashboard content is not built yet.
+- **Desktop:** with normal data, all 132 screenshots (1024, 1280 and 1440px wide) matched the last commit exactly. With very long values, some screens look different because text now wraps and tables scroll on their own.
+- **Flows:** all 32 checks passed (menu, focus, turning the phone, sign-out, table scrolling, and dialogs on phone and desktop). There were no page errors or console warnings, and the frontend builds.
+- **Not checked:** real phones, Safari, Firefox, and a real on-screen keyboard or address bar. The full F1 to F7 checks with the real API were not run again; the backend did not change.
+**Cleanup:** deleted the scripts and screenshots. The user's servers were not used or stopped.
+**Decisions:** "Web and mobile" in `docs/DECISIONS.md`.
+**Plan check:** mobile is now part of every feature. The F16 box stays open for the final check of all screens.
+**Git:** committed and pushed to main: `Make all screens work on mobile`.
+**Next:** start F8 (dashboards) only after their go-ahead. The email templates and the rejected message's layout are still undecided.
+
 ### 2026-11-29 · Muhammad Yahya (git user) · Larger suspended alert
 
 **Asked:** make the suspended message a large coloured alert, with the title, date and time, and reason on separate lines. Keep migrations `0013` and `0014`. Commit and push everything.

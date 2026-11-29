@@ -1,0 +1,50 @@
+/* Keeps every screen inside the window on phones and tablets. Loaded last.
+   Rules outside the media queries only take effect when something would not fit. */
+
+/* Long emails, names and reasons wrap instead of spilling out */
+body { overflow-wrap: break-word; }
+.phead .id, .phead .id > div, .mc-pagehead > div, .drawer__head .grow, .toast .grow, .timeline li > span { min-width: 0; }
+.phead h1, .drawer__head h2, .mc-modal__head h2, .mc-empty h3, .msg p, .lede, .toast .grow, .timeline li > span { overflow-wrap: anywhere; }
+.mc-empty h3 { max-width: 100%; }
+
+/* Dialogs taller than the window scroll from their top. Short ones stay centred. */
+.modal-page { place-items: start; overflow-y: auto; }
+.mc-modal { margin: auto; }
+
+/* Only the table scrolls sideways. The toolbar and pager stay in place.
+   position keeps hidden labels inside, so they cannot widen the page. */
+.mc-table-scroll { position: relative; overflow-x: auto; }
+
+/* The sidebar as a menu, opened from the top bar. MobileMenu closes it above 720px. */
+dialog.menu-page { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--overlay); color: inherit; }
+.menu-page .mc-sidebar { position: relative; display: flex; width: min(var(--sidebar-width), 100%); height: 100%; }
+.menu-page__close { position: absolute; top: var(--space-4); right: var(--space-2); }
+
+/* Touch screens. iPhones zoom the page in on fields with text smaller than 16px. */
+@media (pointer: coarse) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .mc-input, .mc-select, .mc-textarea { font-size: 16px; }
+  /* A larger area to tap, without moving anything */
+  .back, .mc-auth .mc-link { padding-block: var(--space-2); margin-block: calc(-1 * var(--space-2)); }
+  .mc-check { padding-block: 5px; margin-block: -5px; }
+  .toast .x { padding: 10px; margin: -8px -8px -8px auto; }
+}
+
+@media (max-width: 1000px) {
+  .split, .cols2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 900px) {
+  html:has(dialog[open]) { overflow: hidden; }
+  /* dvh leaves out the browser's address bar */
+  .mc-shell, .mc-auth, .center-page, .splash3 { min-height: 100dvh; }
+  .mc-auth { grid-template-columns: minmax(0, 1fr); }
+  .mc-auth__side { min-width: 0; }
+  .mc-table { min-width: 680px; }
+}
+
+@media (max-width: 720px) {
+  .mc-shell { grid-template-columns: minmax(0, 1fr); }
+  .menu-btn, .mc-avatar { flex: none; }
+  .mc-topbar .crumbs { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

@@ -5,6 +5,7 @@ Multimodal Clinical Decision Support System: a final-year project at COMSATS Uni
 - **Frontend:** React (Vite), plain CSS
 - **Backend:** FastAPI, SQLAlchemy, Alembic
 - **Database:** Supabase (hosted PostgreSQL)
+- **Screens:** designed to work in desktop and mobile browsers
 
 The project documents are in `docs/` (start with `docs/README.md`), and progress is in `PROGRESS.md`.
 

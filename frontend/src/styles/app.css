@@ -6,6 +6,7 @@
 @import "./xray.css";
 @import "./loading.css";
 @import "./assistant.css";
+@import "./responsive.css";
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { min-height: 100%; }

@@ -40,9 +40,23 @@ Clinical Calm. One teal, cool neutrals, and four status colours that only ever m
 ## Spacing and layout
 
 - 4px base: `space-1` 4, `space-2` 8, `space-3` 12, `space-4` 16, `space-5` 20, `space-6` 24, `space-8` 32, `space-10` 40, `space-12` 48.
-- Shell: sidebar 240px on `surface`, top bar 56px, content padded `space-6` up to `content-max` 1280px. Under 720px: sidebar becomes a menu, padding drops to `space-4`.
+- Shell: sidebar 240px on `surface`, top bar 56px, content padded `space-6` up to `content-max` 1280px. At 720px and below: sidebar becomes a menu, padding drops to `space-4`.
 - Content uses a 12-column grid with 24px gutters. Common splits: list pages full width; detail pages 8 + 4 (record + side details); forms single column at `form-max` 720px.
 - Stack sections with `space-6`; fields with `space-4`; related controls with `space-2`.
+
+## Web and mobile
+
+Every screen must work in both desktop and mobile browsers. Most boards show the desktop layout. `m-sign-in`, `m-dashboard` and `m-patients` show the phone layouts; screens without a phone board follow the same patterns. Making a screen fit a phone must not change its desktop layout.
+
+- **Widths:** 720px and below: sidebar becomes a menu, padding is `space-4`, `.cols3` is one column. 900px and below: the auth pages become one column. 1000px and below: `.split` and `.cols2` become one column, `.cols3` becomes two. Do not add other breakpoints without asking.
+- **Page:** it never scrolls sideways, from 320px wide up. Nothing is cut off or overlaps, and every action can be reached, including with the phone held sideways.
+- **Menu:** the top bar has a 36px menu button, the page title and the avatar. The button opens the sidebar, with the same links, from the left. It closes after choosing a link, with Escape, by tapping outside it or with its close button. Long titles end with "…".
+- **Tables:** put the table in `.mc-table-scroll`, so only the table scrolls sideways inside its card. The toolbar, empty state and pager stay outside it. Do not turn rows into cards.
+- **Toolbars:** search takes the full width, and the filters wrap below it.
+- **Dialogs and panels:** they fit the window, and their content scrolls when it is too tall. The buttons can always be reached. Panels fill the width of a phone.
+- **Forms:** one column. On touch screens, field text is 16px, so iPhones do not zoom in. This is the one planned difference from the phone boards.
+- **Touch:** control sizes follow the boards. Every tap area is at least 24px high; enlarge smaller ones without moving anything. Nothing may depend on hover.
+- **Long text:** names, emails, reasons and other typed text wrap. Full-height pages use `100dvh` at 900px and below, because of the browser's address bar.
 
 ## Shape, borders, elevation
 
@@ -109,4 +123,5 @@ These are the things that make an interface look generated or generic. Do not us
 - Keep one primary button per view.
 - Show status as Badge words plus a dot.
 - Put chest X-rays on `viewer-bg`.
+- Build and check every screen on both desktop and mobile.
 - Confirm reject, suspend and delete in a Modal that names the person or patient.

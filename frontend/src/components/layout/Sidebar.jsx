@@ -1,4 +1,5 @@
-// GL-02 Sidebar. Only the Head Radiologist sees the Administration section.
+// GL-02 Sidebar. Only the Head Radiologist sees the Administration section. Phones show
+// the same links in MobileMenu.
 import {
   ClipboardCheck,
   Clock,
@@ -36,9 +37,9 @@ const ADMINISTRATION = [
   { to: "/admin/activity-log", label: "Activity log", icon: Clock },
 ];
 
-function NavItem({ to, label, icon: Icon, count }) {
+function NavItem({ to, label, icon: Icon, count, onNavigate }) {
   return (
-    <NavLink to={to}>
+    <NavLink to={to} onClick={onNavigate}>
       <Icon {...MEDIUM_ICON} />
       {label}
       {count > 0 && <span className="count">{count}</span>}
@@ -46,13 +47,18 @@ function NavItem({ to, label, icon: Icon, count }) {
   );
 }
 
-function NavSection({ title, items }) {
+function NavSection({ title, items, onNavigate }) {
   const counts = useAdminCounts();
   return (
     <nav className="mc-nav" aria-label={title}>
       <span className="overline">{title}</span>
       {items.map((item) => (
-        <NavItem key={item.to} {...item} count={counts[item.countName]} />
+        <NavItem
+          key={item.to}
+          {...item}
+          count={counts[item.countName]}
+          onNavigate={onNavigate}
+        />
       ))}
     </nav>
   );
@@ -62,21 +68,35 @@ function NavSection({ title, items }) {
 const isVisible = (user) => (item) =>
   !item.needs || item.needs.some((action) => can(user, action));
 
-export default function Sidebar({ user, onSignOut }) {
+export function SidebarContent({ user, onSignOut, onNavigate }) {
   return (
-    <aside className="mc-sidebar" aria-label="Main navigation">
+    <>
       <div className="mc-sidebar__logo">
         <Logo />
       </div>
-      <NavSection title="Clinical" items={CLINICAL.filter(isVisible(user))} />
-      {isHead(user) && <NavSection title="Administration" items={ADMINISTRATION} />}
+      <NavSection
+        title="Clinical"
+        items={CLINICAL.filter(isVisible(user))}
+        onNavigate={onNavigate}
+      />
+      {isHead(user) && (
+        <NavSection title="Administration" items={ADMINISTRATION} onNavigate={onNavigate} />
+      )}
       <nav className="mc-nav foot" aria-label="Account">
-        <NavItem to="/profile" label="My profile" icon={User} />
+        <NavItem to="/profile" label="My profile" icon={User} onNavigate={onNavigate} />
         <button type="button" onClick={onSignOut}>
           <LogOut {...MEDIUM_ICON} />
           Sign out
         </button>
       </nav>
+    </>
+  );
+}
+
+export default function Sidebar({ user, onSignOut }) {
+  return (
+    <aside className="mc-sidebar" aria-label="Main navigation">
+      <SidebarContent user={user} onSignOut={onSignOut} />
     </aside>
   );
 }

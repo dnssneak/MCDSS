@@ -102,7 +102,8 @@ These details follow from the answers above, but the user has not confirmed them
 - **After reactivation:** an access token that was not used during the suspension can work again until it expires (up to 5 minutes), and so can an unused refresh token (up to 31 minutes).
 - **Permissions (F6):** `core/permissions.py` holds the names and groups. The app reloads the user's permissions each time they open a page. `ACCESS_DASHBOARD` cannot be edited, because suspending the account already stops sign-in. The sidebar hides Patients when both viewing and adding patients are off. F9 checks the page itself.
 - **Activity log (F7):** starts with the last 7 days and shows 25 entries per page. The people filter lists active and suspended accounts, including the Head. Permission changes list each change, such as "Use the Assistant: off", and saving without changes is not logged. The log does not include suspension or rejection reasons. The CSV includes every matching entry, and stops Excel from running names or records as formulas.
-- **Pages not built yet:** Patients and Change requests show only their headings. The phone menu comes with F16.
+- **Pages not built yet:** Patients and Change requests show only their headings.
+- **Web and mobile** (Muhammad Yahya, 2026-11-29): every screen, built now or later, must work in both desktop and mobile browsers. Making it fit must not change the desktop design. Rules: "Web and mobile" in `docs/design/design-guidelines.md`. Each feature checks its own screens; this no longer waits for F16.
 - **Small design choices:** GL-05 uses the design's own shield, because Lucide's has a different shape. The padlock is the same on every page, so it differs slightly from AC-01.
 - **Package:** PyJWT.
 - **Setup:** Python 3.12; SQLAlchemy and Alembic with Supabase; JWT and bcrypt in FastAPI instead of Supabase Auth; plain CSS with the design tokens.

@@ -14,7 +14,7 @@ Do these in order before writing any code:
 2. Read `PROGRESS.md`. The newest entry says where the last session stopped, who ran it, and what comes next. Do not redo work it marks as done.
 3. Read `docs/PHASE-1-PLAN.md` and find the next unfinished feature (or the one the user names).
 4. Read `docs/DECISIONS.md`. If the feature depends on an **open** decision, ask the user before building it.
-5. For any screen you will build, open its PNG and HTML in `docs/design/screens/` (index: `docs/SCREENS.md`). For any flow, open the matching SRDS diagram in `docs/reference/diagrams/`.
+5. For any screen you will build, open its PNG and HTML in `docs/design/screens/` (index: `docs/SCREENS.md`), and plan its mobile layout too (section 4). For any flow, open the matching SRDS diagram in `docs/reference/diagrams/`.
 6. Tell the user in a few lines: what was done last time, what you plan to do now, and any question you need answered. Wait for their go-ahead before large work.
 
 The command `/start` runs these steps. `/wrap-up` runs sections 6 and 7.
@@ -57,6 +57,7 @@ You are working for the person running this session. **Do not make choices for t
 ## 4. UI must match the design exactly
 
 - The screens in `docs/design/screens/` are **final**. Build each React screen to match its PNG: same layout, text, order, spacing, states and copy.
+- **Every screen must work on both web and mobile**, even though most boards show only the desktop layout. Build both together and follow "Web and mobile" in `docs/design/design-guidelines.md` and the `m-*` boards. Never change the desktop design to make a screen fit a phone. A screen that has not been checked on mobile is not done.
 - **Never show "COMSATS University Islamabad, Wah Campus" on any screen**, even where a design has it. Keep the rest of the layout as designed, and leave that text out when comparing screenshots.
 - Style the frontend with **plain CSS** only: no Tailwind, CSS frameworks, CSS-in-JS, Sass or UI component libraries. Copy the design tokens (`docs/design/tokens.css`) and the `mc-*` classes (`docs/design/mcdss-components.css`, `docs/design/mcdss-screens.css`) into `frontend/src/styles/` and build on them. Do not hard-code colours, sizes or fonts that exist as tokens.
 - `mcdss-screens.css` grew in rounds during design, so some selectors (for example `.fab`, `.mc-chat__*`) are defined more than once and later rules win. Build the **final** look shown in the PNGs cleanly; do not copy the stacked overrides.
@@ -87,7 +88,7 @@ Full rules: `docs/CONVENTIONS.md`. The short version:
 
 The user does not test in the browser. Never give them test steps. After every task, before you tell the user it is done:
 
-1. **Check the frontend.** Use Playwright to open every screen and flow you built, take screenshots, and compare them with the PNGs in `docs/design/screens/` (layout, text, spacing, states).
+1. **Check the frontend.** Use Playwright to open every screen and flow you built, take screenshots, and compare them with the PNGs in `docs/design/screens/` (layout, text, spacing, states). Check every screen and state on both desktop and mobile, at the sizes in `docs/CONVENTIONS.md` section 3.
 2. **Check the backend.** Call the endpoints you built or changed. Cover success, invalid input, not signed in (401) and access denied (403: wrong role, not the owner, or permission off).
 3. **Fix and check again.** If something does not match or fails, fix it and repeat the check before reporting. Never skip or weaken a check to get a pass.
 4. **Keep all testing outside the repository.** Put Playwright, temporary scripts, generated X-ray images and screenshots in a temporary folder outside the project. Delete the scripts and images after checking, and the screenshots after reporting. Nothing related to testing is ever committed.

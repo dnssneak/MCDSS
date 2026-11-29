@@ -4,7 +4,7 @@ Phase 1 is about 30% of MCDSS: everything except the AI. It must run end to end 
 
 **How to use this plan.** Work feature by feature in the order below. Before a feature, read its section, its screens (`docs/SCREENS.md`) and any open decision it depends on (`docs/DECISIONS.md`). A feature is **Done** only when every acceptance criterion is ticked, and Claude Code has checked everything in its **Claude Code verifies** line.
 
-**How Claude Code verifies.** For every feature, it opens each screen and flow with Playwright, takes screenshots, and compares them with the PNGs in `docs/design/screens/` (layout, text, spacing, states). It also calls the backend endpoints, including the access-denied cases. It fixes and rechecks anything that fails or does not match, then reports the results honestly. The user does not test in the browser. All testing files stay in a temporary folder outside the repository and are never committed (`docs/CONVENTIONS.md`, section 3). Tick boxes here as you go and record progress in `PROGRESS.md`.
+**How Claude Code verifies.** For every feature, it opens each screen and flow with Playwright, takes screenshots, and compares them with the PNGs in `docs/design/screens/` (layout, text, spacing, states). **Every feature with screens must work on both desktop and mobile before it is Done**, even where its section does not mention phones: each screen and state is also checked at the mobile sizes in `docs/CONVENTIONS.md`, section 3. It also calls the backend endpoints, including the access-denied cases. It fixes and rechecks anything that fails or does not match, then reports the results honestly. The user does not test in the browser. All testing files stay in a temporary folder outside the repository and are never committed (`docs/CONVENTIONS.md`, section 3). Tick boxes here as you go and record progress in `PROGRESS.md`.
 
 ## Scope
 
@@ -277,9 +277,9 @@ NFR 4.1, 4.2. Screens: GL-01, GL-06 to GL-11, GL-13.
 - [ ] Splash while the session is checked; page loader with "taking longer" state.
 - [ ] Unsaved-changes dialog on every form; offline banner; error toast with Retry.
 - [ ] 404, Access denied and Server error pages as designed (large teal icon on white).
-- [ ] Phone layouts follow the phone boards (m-sign-in, m-dashboard, m-patients).
+- [ ] Final check that every screen works on both desktop and mobile and follows the phone boards (m-sign-in, m-dashboard, m-patients). Each feature already does this for its own screens.
 
-**Claude Code verifies** with Playwright: opens a wrong URL; edits a form and navigates away; turns the network off and on; forces slow loading, a failed save and a server error; checks the phone layouts at phone size; compares each screen and state with its PNG. It also checks that the matching API errors return the right status and message.
+**Claude Code verifies** with Playwright: opens a wrong URL; edits a form and navigates away; turns the network off and on; forces slow loading, a failed save and a server error; checks every screen at the mobile sizes; compares each screen and state with its PNG. It also checks that the matching API errors return the right status and message.
 
 ## F17 Hardening, demo data, deployment dry run
 NFR 4.2, 4.3.

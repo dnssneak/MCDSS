@@ -33,7 +33,7 @@ frontend/
     ├── auth/                 auth context, session timer, useAuth hook
     ├── components/
     │   ├── ui/               design-system pieces: Button, Input, Badge, Modal, Toast, Table, EmptyState ...
-    │   └── layout/           AppShell, Sidebar, Topbar, AuthLayout, PatientHeader
+    │   └── layout/           AppShell, Sidebar, MobileMenu, PageLayout (top bar), AuthLayout, PatientHeader
     ├── features/             one folder per area, holding its pages and pieces
     │   ├── auth/             SignInPage, RegisterPage, ForgotPasswordPage ...
     │   ├── dashboard/
@@ -47,7 +47,7 @@ frontend/
     ├── hooks/                shared hooks (useDebounce, useUnsavedChanges ...)
     ├── lib/                  pure helpers: formatDate, validators, password rules
     ├── assets/logo/          logo SVGs from docs/design/assets/logo (no X-ray images, ever)
-    └── styles/               plain CSS, no Tailwind: app.css loads tokens, components, screens, auth, xray, loading and assistant
+    └── styles/               plain CSS, no Tailwind: app.css loads tokens, components, screens, auth, xray, loading, assistant and responsive (last)
 ```
 
 - Empty folders hold a `.gitkeep` so that Git keeps them. Delete it when you add the first file.
@@ -100,6 +100,8 @@ Claude Code checks everything itself after each task. The user does not test in 
 | Area | How Claude Code checks it | What to cover |
 | --- | --- | --- |
 | Screens | Playwright screenshots compared with the PNGs in `docs/design/screens/` | Layout, text, spacing and every state built |
+| Mobile | Playwright with touch at 320, 360, 390, 430 and 768px wide, and phones held sideways (667x375, 844x390 and 932x430) | Every screen, dialog, panel, menu and state, including errors, empty states and very long text. No sideways page scrolling, nothing cut off or overlapping, every action can be reached, and only tables scroll sideways. Look at the screenshots too |
+| Desktop unchanged | Screenshots at 1024, 1280 and 1440px wide, before and after a layout or shared style change | A change for mobile must not change the desktop design |
 | User flows | Playwright with the real frontend and backend | Forms, validation messages, route guards and every flow built |
 | Backend endpoints | Requests to the running API | Success, validation errors, 401 not signed in, 403 wrong role, not the owner or permission off |
 | Backend rules | Requests to the API, or temporary scripts outside the repository | Account statuses, ownership, approvals, password rules and each X-ray validation rule |

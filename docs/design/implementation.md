@@ -174,10 +174,10 @@ import { Upload } from "lucide-react";
 | Choice | `mc-select`, `mc-check` | radios in a `fieldset` |
 | Badge | `mc-badge` + `--success` / `--warning` / `--error` / `--info` / `--neutral` / `--brand`, `.dot` | |
 | Card, MetricCard | `mc-card`, `mc-card__head`, `mc-card__body`, `mc-metrics`, `mc-metric` | |
-| DataTable | `mc-table-wrap`, `mc-toolbar`, `mc-table`, `mc-pager` | `aria-sort`, `aria-selected` |
+| DataTable | `mc-table-wrap`, `mc-toolbar`, `mc-table-scroll` (around the table only), `mc-table`, `mc-pager` | `aria-sort`, `aria-selected` |
 | Alert | `mc-alert` + variant | `role="alert"` for errors |
 | Modal | `mc-overlay`, `mc-modal`, `__head`, `__body`, `__foot` | focus trap |
-| AppShell | `mc-shell`, `mc-sidebar`, `mc-nav`, `mc-topbar`, `mc-main`, `mc-content`, `mc-pagehead` | `aria-current="page"` |
+| AppShell | `mc-shell`, `mc-sidebar`, `mc-nav`, `mc-topbar`, `mc-main`, `mc-content`, `mc-pagehead`; phone menu: `menu-btn`, `menu-page` | `aria-current="page"`; the menu is a labelled dialog |
 | Tabs | `mc-tabs` | `role="tablist"` |
 | XrayUpload | `mc-drop[data-state]`, `mc-filerow`, `mc-thumb`, `mc-progress`, `mc-checks` | |
 | XrayViewer | `mc-viewer`, `mc-viewer__img`, `mc-viewer__meta`, `mc-dl` | |
@@ -185,4 +185,4 @@ import { Upload } from "lucide-react";
 | ApprovalQueue | `mc-queue`, `mc-queue__item`, `mc-diff` | |
 | ActivityLog | `mc-log` | |
 | EmptyState | `mc-empty` | |
-| AuthForm, RegisterForm | `mc-auth`, `mc-auth__panel`, `mc-auth__side`, `mc-auth__card`, `mc-input-icon`, `mc-pwrules`, `mc-steps`, `mc-link` | split layout, stacks under 900px |
+| AuthForm, RegisterForm | `mc-auth`, `mc-auth__panel`, `mc-auth__side`, `mc-auth__card`, `mc-input-icon`, `mc-pwrules`, `mc-steps`, `mc-link` | split layout, one column at 900px and below. All screens: see "Web and mobile" in `design-guidelines.md` |
