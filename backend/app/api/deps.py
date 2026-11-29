@@ -34,3 +34,7 @@ def require_role(role: Role) -> Callable[[AppUser], AppUser]:
         return user
 
     return check
+
+
+require_head = require_role(Role.HEAD_RADIOLOGIST)
+CurrentHead = Annotated[AppUser, Depends(require_head)]

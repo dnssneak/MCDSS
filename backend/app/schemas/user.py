@@ -4,7 +4,7 @@ import uuid
 
 from pydantic import BaseModel, ConfigDict
 
-from app.models import AccountStatus, Role
+from app.models import Role
 
 
 class UserOut(BaseModel):
@@ -14,13 +14,3 @@ class UserOut(BaseModel):
     full_name: str
     email: str
     role: Role
-
-
-class RegistrationOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    user_id: uuid.UUID
-    full_name: str
-    email: str
-    license_number: str
-    account_status: AccountStatus

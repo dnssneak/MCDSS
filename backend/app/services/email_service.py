@@ -39,3 +39,24 @@ def send_reset_email(to: str, link: str) -> None:
         "The link works for 30 minutes and only once. "
         "If you did not ask for it, ignore this email and your password will stay the same.\n",
     )
+
+
+def send_approval_email(to: str, full_name: str) -> None:
+    send_email(
+        to,
+        "Your MCDSS registration is approved",
+        f"Hello {full_name},\n\n"
+        "The Head Radiologist has approved your registration. You can sign in now:\n"
+        f"{get_settings().frontend_origin}/sign-in\n",
+    )
+
+
+def send_rejection_email(to: str, full_name: str, reason: str) -> None:
+    send_email(
+        to,
+        "Your MCDSS registration was not approved",
+        f"Hello {full_name},\n\n"
+        "The Head Radiologist did not approve your registration.\n\n"
+        f"Reason given: {reason}\n\n"
+        "Contact the radiology department for help.\n",
+    )

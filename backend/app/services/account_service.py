@@ -1,8 +1,5 @@
-"""Registration (UC-02, figure 5.4.2) and the Head Radiologist's list of registrations (UC-04)."""
+"""Registration (UC-02, figure 5.4.2). Sending a registration is not logged (DECISIONS.md)."""
 
-from collections.abc import Sequence
-
-from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -10,6 +7,8 @@ from app.core.errors import AppError
 from app.core.security import hash_password
 from app.models import AccountStatus, AppUser, ClinicianDashboard, Role
 from app.schemas.auth import RegisterIn
+from app.services.dashboard_service import update_pending_registrations
+from app.services.status_reason import format_sent_at
 
 
 def register(session: Session, details: RegisterIn) -> None:
@@ -21,6 +20,7 @@ def register(session: Session, details: RegisterIn) -> None:
         password_hash=hash_password(details.password),
         account_status=AccountStatus.PENDING,
         role=Role.RADIOLOGIST,
+        status_reason=format_sent_at(),
     )
     session.add(user)
     try:
@@ -31,12 +31,5 @@ def register(session: Session, details: RegisterIn) -> None:
         raise AppError(409, "EMAIL_EXISTS", "An account already uses this email.") from error
     # ERD: every Radiologist has exactly one ClinicianDashboard.
     session.add(ClinicianDashboard(user_id=user.user_id))
+    update_pending_registrations(session)
     session.commit()
-
-
-def list_registrations(session: Session, status: AccountStatus) -> Sequence[AppUser]:
-    return session.scalars(
-        select(AppUser)
-        .where(AppUser.role == Role.RADIOLOGIST, AppUser.account_status == status)
-        .order_by(AppUser.full_name)
-    ).all()

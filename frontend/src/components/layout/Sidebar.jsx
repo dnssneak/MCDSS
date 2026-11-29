@@ -10,6 +10,7 @@ import {
   Users,
 } from "lucide-react";
 import { NavLink } from "react-router";
+import { useAdminCounts } from "../../auth/AdminCounts.jsx";
 import { isHead } from "../../auth/roles.js";
 import { MEDIUM_ICON } from "../ui/iconProps.js";
 import Logo from "../ui/Logo.jsx";
@@ -19,27 +20,34 @@ const CLINICAL = [
   { to: "/patients", label: "Patients", icon: Users },
 ];
 const ADMINISTRATION = [
-  { to: "/admin/registrations", label: "Registrations", icon: UserCheck },
+  {
+    to: "/admin/registrations",
+    label: "Registrations",
+    icon: UserCheck,
+    countName: "pendingRegistrations",
+  },
   { to: "/admin/radiologists", label: "Radiologists", icon: Shield },
   { to: "/admin/change-requests", label: "Change requests", icon: ClipboardCheck },
   { to: "/admin/activity-log", label: "Activity log", icon: Clock },
 ];
 
-function NavItem({ to, label, icon: Icon }) {
+function NavItem({ to, label, icon: Icon, count }) {
   return (
     <NavLink to={to}>
       <Icon {...MEDIUM_ICON} />
       {label}
+      {count > 0 && <span className="count">{count}</span>}
     </NavLink>
   );
 }
 
 function NavSection({ title, items }) {
+  const counts = useAdminCounts();
   return (
     <nav className="mc-nav" aria-label={title}>
       <span className="overline">{title}</span>
       {items.map((item) => (
-        <NavItem key={item.to} {...item} />
+        <NavItem key={item.to} {...item} count={counts[item.countName]} />
       ))}
     </nav>
   );

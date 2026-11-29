@@ -3,7 +3,7 @@ import { CircleCheck, X } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { MEDIUM_ICON, SMALL_ICON } from "./iconProps.js";
 
-const HIDE_AFTER_MS = 6000;
+const HIDE_AFTER_MS = 5000;
 const ToastContext = createContext(null);
 
 export const useToast = () => useContext(ToastContext);

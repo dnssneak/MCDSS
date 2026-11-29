@@ -1,7 +1,5 @@
 """Signing in and session checks (UC-01, figure 5.4.1). Sign-ins are not logged (DECISIONS.md)."""
 
-from datetime import date
-
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -10,6 +8,7 @@ from app.core.security import DUMMY_HASH, verify_password
 from app.core.tokens import TokenType, matches_password, read_user_id
 from app.models import AccountStatus, AppUser
 from app.services.access_service import check_permission
+from app.services.status_reason import get_suspension
 
 
 def login(session: Session, email: str, password: str) -> AppUser:
@@ -52,9 +51,7 @@ def _require_approved(user: AppUser, status_code: int = 403) -> None:
             "Contact the radiology department for help.",
         )
     if user.account_status == AccountStatus.SUSPENDED:
-        # Saved as "YYYY-MM-DD: reason", because the ERD has no date column (DECISIONS.md).
-        suspended_on, _, reason = user.status_reason.partition(": ")
-        day = date.fromisoformat(suspended_on)
+        day, reason = get_suspension(user)
         raise AppError(
             status_code,
             "ACCOUNT_SUSPENDED",

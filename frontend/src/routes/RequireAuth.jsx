@@ -1,5 +1,6 @@
 // Sends signed-out users to sign in, and then back to the page they asked for.
 import { Navigate, Outlet, useLocation } from "react-router";
+import { AdminCountsProvider } from "../auth/AdminCounts.jsx";
 import { END } from "../auth/AuthContext.jsx";
 import SessionWarning from "../auth/SessionWarning.jsx";
 import useAuth from "../auth/useAuth.js";
@@ -15,9 +16,9 @@ export default function RequireAuth() {
     return <Navigate to="/sign-in" state={{ from }} replace />;
   }
   return (
-    <>
+    <AdminCountsProvider>
       <Outlet />
       <SessionWarning />
-    </>
+    </AdminCountsProvider>
   );
 }

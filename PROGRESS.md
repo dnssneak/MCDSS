@@ -16,7 +16,7 @@ The team works one person at a time. This file is committed together with the co
 | F1 | Sign in, sign out, sessions, role routing | Done | 2026-11-29 |
 | F2 | Registration and account states | Done | 2026-11-29 |
 | F3 | Password recovery and change password | Done | 2026-11-29 |
-| F4 | Head Radiologist: registrations | Not started | |
+| F4 | Head Radiologist: registrations | Done | 2026-11-29 |
 | F5 | Head Radiologist: radiologists, suspend, reactivate | Not started | |
 | F6 | Head Radiologist: permissions | Not started | |
 | F7 | Activity log | Not started | |
@@ -38,7 +38,7 @@ Status values: Not started, In progress, Blocked (say on what), Done (all accept
 List anything Claude Code asked that has not been answered yet. Remove it once the answer is in `docs/DECISIONS.md`.
 
 - Figure 5.3 needs `updateClinicalData()` back in `ClinicalRecord`. Needed by F11; this does not block F0.
-- D20: SRDS V2 has removed the `recordActivity()` call from figure 5.4.3. Confirm option A ("administrative actions" in SFR-022) at F4.
+- Before the viva: figure 5.4.3 needs `recordActivity()` back, pointing to `ActivityLog`, and the UC-04 text needs to allow approving a rejected request. Neither blocks F4.
 - The user still needs to confirm that the test reset email reached the Gmail inbox (check spam too).
 - Everyone needs their own `JWT_SECRET` in `.env`, or the API will not start (see `.env.example`).
 - Other open decisions in `docs/DECISIONS.md` are asked when their feature is built.
@@ -60,12 +60,49 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-11-29 · Muhammad Yahya (git user) · Migration names and settings
+
+**Asked:** put `FRONTEND_ORIGIN` and `VITE_API_URL` back in `.env.example`, name the migration files after the class diagram, and say which Supabase email services need to be turned on.
+**Done:**
+- Added both settings back to `.env.example` with their default local addresses. Claude Code had misunderstood the earlier answer and left them out.
+- Renamed 12 of the 13 migration files. Those that create tables use the class names in figure 5.3, and `0003_permissions.py` uses the link's name. `0013` starts with `AccessControl`, because it adds rows to that table. `0012_protect_alembic_version_table.py` keeps its name, because it protects Alembic's own table, which is not in the diagram. Only the file names changed.
+- Email answer: none. The backend sends all three emails (password reset, approval and rejection) through Gmail, and Supabase is used only as the database. The text is in `backend/app/services/email_service.py`.
+- Recorded the naming rule in `CLAUDE.md`, `docs/CONVENTIONS.md` and `docs/DECISIONS.md`.
+**Verified by Claude Code:** the contents of the renamed files and the SQL from all the migrations are unchanged (ignoring the random IDs in `0013`). Supabase is at `0013`, the latest migration, and Alembic finds no differences from the models. Nothing was run or changed on the database. The app code did not change, so the API and browser checks were not rerun.
+**Decisions:** the migration names.
+**Plan check:** no change.
+**Git:** committed and pushed to main: `Add registration approval and rejection`.
+**Next:** F5, F6 and F7 (the user gave the go-ahead). The emails stay as plain text until the user decides on templates.
+
+### 2026-11-29 · Muhammad Yahya (git user) · F4
+
+**Asked:** leave the two settings out of `.env.example`, commit and push F0 to F3, and start F4.
+**Done:**
+- Committed and pushed F0 to F3 (`48bb961`), after searching the staged files for private values and finding none.
+- **Backend:** approve and reject (`registration_service.py`), activity log entries for both (`activity_service.py`), default permissions, the saved pending count (`dashboard_service.py`), `GET /dashboard`, and approval and rejection emails. Registration now saves the sent time. `status_reason.py` reads and writes the dates kept in that field.
+- **Frontend:** the Registrations page (AD-03 to AD-08) in `features/admin/registrations/`, the count in the sidebar and the Pending tab, and shared dialog, drawer, tabs, badge, empty state and reason field components. Messages now disappear after 5 seconds, as designed.
+- **Database:** ran migration `0013` on the shared Supabase database. It adds 11 permission rows and changes no tables. Corrected the saved pending count from 0 to 1 with the app's own code.
+- Figures followed: 3.5, 5.3, 5.4 and 5.4.3, with the approved changes in `docs/DECISIONS.md`.
+**Verified by Claude Code:** (real Supabase, temporary accounts, and a stand-in that saved emails to a file)
+- **F4 API:** all 59 checks passed. They cover 401 and 403, required reasons, default permissions, emails, log entries, repeated and wrong decisions, decisions and registrations at the same moment, the pending count, and a forced failure that changed nothing.
+- **F4 flows (Playwright):** all 39 checks passed on the final code: register, approve and sign in; reject, see the reason and then be approved; failed saves; a request decided elsewhere; double clicks; Escape; load errors; and empty tabs.
+- **F1 to F3 again:** all 69 API and 65 browser checks passed. They ran before the final AD-05 spacing fix, which changed only the drawer. One browser check was updated for the new Registrations heading.
+- **No errors:** there were no page errors, console warnings or server errors in these runs.
+- **Screens:** F4 was compared with the HTML boards at desktop size only, with the API replies faked. AD-04, AD-06 and AD-07 match exactly. AD-03 differs by 22 pixels, AD-05 by 3, and each AD-08 message by 4. Found and fixed a 2 px spacing error on AD-05. The comparisons leave out the licence number, the change request count and the Assistant button. The page behind the AD-05 panel was not compared, because its board leaves out the tabs and some columns. The Approved and Rejected tabs have no design. The 43 earlier comparisons gave 35 exact matches. The other 8 differ by the same amounts as before.
+- **Build:** works.
+- **Not checked:** real approval and rejection emails, undoing migration `0013` on the database (only its SQL was checked), and browsers other than Chromium.
+- **Cleanup:** deleted the temporary records, log entries, scripts and screenshots, and stopped only the temporary servers. The user's pending account and Head Radiologist account were not changed. No decision was made on the pending account.
+**Decisions:** the sent date, licence number, approving rejected requests, and logging account decisions (D20, option B) are in `docs/DECISIONS.md`. So are the details the user has not confirmed.
+**Plan check:** all F4 criteria are ticked, so F4 is done. F8 adds the pending count to the dashboard.
+**Git:** committed and pushed to main: `Add registration approval and rejection`.
+**Next:** commit when the user agrees, and ask before pushing. Start F5 (radiologists, suspend, reactivate) only after the user's go-ahead.
+
 ### 2026-11-29 · Muhammad Yahya (git user) · F0 to F3: full retest
 
 **Asked:** the user has tested the app themselves and asked for everything to be retested.
 **Done:**
 - Found the real Gmail address and app password in `.env.example`, which Git commits. Blanked them there; the same values are still in `.env`. They were never committed, staged or pushed. A search for the main private values (database, JWT, Gmail, and the Head Radiologist's email and password) found none in the files Git could commit or in its history. None of the `.env` values of six or more characters, apart from the public addresses, are in the built frontend.
-- `FRONTEND_ORIGIN` and `VITE_API_URL` are no longer in `.env.example`. The user confirmed that they removed them on purpose. The code has defaults for both.
+- `FRONTEND_ORIGIN` and `VITE_API_URL` are no longer in `.env.example`. They were added back later (see "Migration names and settings"). The code has defaults for both.
 - No code changes.
 **Verified by Claude Code:** the test scripts were restored from this session's log. The database checks were rewritten.
 - **Database (real Supabase):** all 14 checks passed: tables, migrations, security settings, delete rules, encryption, the Head Radiologist, clinician dashboards and hard delete (undone afterwards). The public roles were checked for reading only, so the user's own records were not at risk.

@@ -1,16 +1,16 @@
-"""Registrations waiting for the Head Radiologist (UC-04, SFR-017)."""
+"""Registration requests and decisions, for the Head Radiologist (UC-04, SFR-017)."""
 
-from fastapi import APIRouter, Depends
+import uuid
 
-from app.api.deps import DbSession, require_role
-from app.models import AccountStatus, Role
-from app.schemas.user import RegistrationOut
-from app.services import account_service
+from fastapi import APIRouter, BackgroundTasks, Depends
+
+from app.api.deps import CurrentHead, DbSession, require_head
+from app.models import AccountStatus
+from app.schemas.registration import RegistrationOut, RejectIn
+from app.services import email_service, registration_service
 
 router = APIRouter(
-    prefix="/admin/registrations",
-    tags=["admin"],
-    dependencies=[Depends(require_role(Role.HEAD_RADIOLOGIST))],
+    prefix="/admin/registrations", tags=["admin"], dependencies=[Depends(require_head)]
 )
 
 
@@ -18,5 +18,27 @@ router = APIRouter(
 def list_registrations(
     session: DbSession, status: AccountStatus = AccountStatus.PENDING
 ) -> list[RegistrationOut]:
-    users = account_service.list_registrations(session, status)
-    return [RegistrationOut.model_validate(user) for user in users]
+    users = registration_service.list_registrations(session, status)
+    return [RegistrationOut.from_user(user) for user in users]
+
+
+@router.post("/{user_id}/approve", status_code=204)
+def approve(
+    user_id: uuid.UUID, head: CurrentHead, session: DbSession, background: BackgroundTasks
+) -> None:
+    user = registration_service.approve(session, head, user_id)
+    background.add_task(email_service.send_approval_email, user.email, user.full_name)
+
+
+@router.post("/{user_id}/reject", status_code=204)
+def reject(
+    user_id: uuid.UUID,
+    details: RejectIn,
+    head: CurrentHead,
+    session: DbSession,
+    background: BackgroundTasks,
+) -> None:
+    user = registration_service.reject(session, head, user_id, details.reason)
+    background.add_task(
+        email_service.send_rejection_email, user.email, user.full_name, details.reason
+    )

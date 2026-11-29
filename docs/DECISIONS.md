@@ -12,7 +12,6 @@ This file records what the team has decided, and what is still open. Where a dec
 | --- | --- | --- | --- | --- | --- |
 | D1 | Which LLM provider runs the Assistant? | Gemini API (free tier), Groq (free tier), OpenAI, Claude API, a local model | A provider with a free tier (Gemini or Groq), behind one small adapter so it can be swapped. API key in the server `.env` only. | None beyond the Assistant entry below | F15 |
 | D2 | Which chest X-ray formats and limits? | PNG + JPEG only, or PNG + JPEG + DICOM (.dcm, needs pydicom). Size and resolution limits. | The designs show PNG/JPEG, max 10 MB, min 1024 × 1024 px. The earlier plan suggested 10 KB to 20 MB and min 512 × 512 px, plus DICOM. Placeholders until decided. | None (SFR-006 does not fix formats) | F12 |
-| D20 | What happens to the `recordActivity()` call in figure 5.4.3 (manage radiologists) and to "administrative actions" in SFR-022? The log list does not include the Head's account decisions (approve, reject, suspend, reactivate, permissions). The approved diagram change covers only 5.4.1 and 5.4.2. | A: keep account decisions out of the log, remove the call from 5.4.3, and treat the Head's change request decisions as the administrative actions in SFR-022. B: add the Head's account decisions to the log, so the log list changes | A: it follows the team's log list. **SRDS V2 has already removed the call from 5.4.3** (option A's diagram change); confirm A with the user at F4. | A: done in V2; the SFR-022 text stays. B: would need the call added back, pointing to `ActivityLog` | F4 |
 | D7 | Who builds what? | Proposal split, or another | Yahya: auth, patients, clinical records, Assistant, dashboard UI. Talal: admin portal, approvals, permissions, X-ray upload and validation. | None | Planning |
 | D9 | Exact fields of a clinical record | Free text per SRDS (`symptoms`, `medicalHistory`, `smokingStatus`, `vitalSigns`, `labResults`), or the structured form in CL-03 stored inside those same fields | Build CL-03 as designed and store it inside the SRDS fields (vital signs and labs as structured text/JSON), so the SRDS does not change. Fields may change when the AI dataset is chosen in 8th semester. | None if stored in the SRDS fields | F11 |
 | D10 | Valid ranges for vital signs and labs | Any | Propose ranges when building F11 and get approval. | None | F11 |
@@ -40,9 +39,10 @@ Decided by the team on 29 Nov 2026. These replace any earlier decision they conf
   - viewing a chest X-ray
   - sending a change request for a patient or X-ray
   - the Head Radiologist's decisions on those requests
-- Sign-in, sign-out, registration and account changes are not logged. Leave out the "Signed in" entries and filter shown on AD-11 and AD-23.
+  - the Head Radiologist's account decisions: approving or rejecting a registration, suspending or reactivating an account, and changing permissions (user, 29 Nov 2026, D20 option B, replaces the earlier rule)
+- Sign-in, sign-out, sending a registration, and users changing their own profile or password are not logged. Leave out the "Signed in" entries and filter shown on AD-11 and AD-23.
 - The log is stored in the `ActivityLog` table (D5, confirmed by the user on 29 Nov 2026, and now in SRDS V2 figures 5.3 and 5.4). Its entries must remain after a hard delete.
-- **SRDS V2 matches this:** the `recordActivity()` calls are gone from 5.4.1 (login), 5.4.2 (register) and 5.4.3 (manage radiologists), and `DiagnosisHistory` no longer has `activityType` or `activityTimestamp`.
+- **SRDS V2:** the `recordActivity()` calls are gone from 5.4.1 (login) and 5.4.2 (register), as they should be. The call is also gone from 5.4.3 (manage radiologists), where it is needed again (see "Changes the SRDS does need"), and `DiagnosisHistory` no longer has `activityType` or `activityTimestamp`.
 
 ### Answers from 29 Nov 2026
 Decided by the person running the session (git user Muhammad Yahya). These replace any earlier decision they conflict with.
@@ -63,7 +63,11 @@ Decided by the person running the session (git user Muhammad Yahya). These repla
 
 - **Suspended sign-in message (AU-06):** shows the date and the reason. Both are saved in `status_reason`, as `YYYY-MM-DD: reason`, so there is no new column. AU-06 keeps its designed text and adds "Reason given: ...".
 - **Password strength (3 of 4 rules met):** 3 green bars and "Good. Add a symbol to make it strong." (naming whichever rule is missing) on Register, Set new password and My profile. Register differs from AU-08 here.
-- **Migrations:** each table has its own migration file with a clear name.
+- **Registration requests (F4):**
+  - The "Sent" date is saved in `status_reason` while a request is pending, as a UTC date and time. Approval clears it, and rejection replaces it with the reason. There is no new column. Requests sent before this change have no date.
+  - The AD-05 panel also shows the licence number.
+  - The Head Radiologist can approve a rejected request later, for example after a mistake.
+- **Migrations:** each table has its own migration file, named after its class in the class diagram (figure 5.3), for example `0006_Patient.py` (user, 29 Nov 2026).
 - **Names in the code:** no internal planning names such as "Phase 1", because the supervisor and examiners will not know them.
 - **No university text:** "COMSATS University Islamabad, Wah Campus" is not shown on any screen, even where the designs have it (the sign-in, register and recovery pages and the GL-01 splash). The design files stay as they are.
 
@@ -84,7 +88,10 @@ These details follow from the answers above, but the user has not confirmed them
 - **Sign-in:** the account status is shown only when the password is correct. Figure 5.4.1's permission check uses `ACCESS_DASHBOARD`, which radiologists get when they are approved (F4).
 - **Registration:** adds the radiologist's clinician dashboard (one each in the ERD). A rejected radiologist cannot register again with the same email (UC-02).
 - **Password reset:** works for any registered account, whatever its status, but only approved accounts can sign in.
-- **Pages not built yet:** Patients and the Administration pages show only their headings. The phone menu comes with F16.
+- **Registrations (F4):** the Approved tab shows the approval date and the Rejected tab shows the reason, because neither tab is designed. Approved requests are view-only. Suspended accounts are not listed. If a decision cannot be saved, the dialog uses the AD-16 wording, and everything stays as it was. Reasons can be up to 500 characters. A decision is final once saved, except that a rejected request can be approved. The email is sent afterwards, so the AD-08 message does not confirm that it was delivered.
+- **Default permissions:** migration `0013` adds 11 radiologist permissions: the 10 on AD-14, and `ACCESS_DASHBOARD`. Approval allows all of them. The Head Radiologist still has only `ACCESS_DASHBOARD`, so decide how their own clinical permissions work before F9.
+- **Pending count:** saved in `AdminDashboard.pendingRegistrations`, and updated together with every registration and decision. `GET /dashboard` returns it to the Head Radiologist only, and F8 adds the other numbers.
+- **Pages not built yet:** Patients and the Administration pages except Registrations show only their headings. The phone menu comes with F16.
 - **Small design choices:** GL-05 uses the design's own shield, because Lucide's has a different shape. The padlock is the same on every page, so it differs slightly from AC-01.
 - **Package:** PyJWT.
 - **Setup:** Python 3.12; SQLAlchemy and Alembic with Supabase; JWT and bcrypt in FastAPI instead of Supabase Auth; plain CSS with the design tokens.
@@ -162,10 +169,12 @@ The team wants to change the SRDS as little as possible. Everything Phase 1 need
 Status after SRDS V2 (29 Nov 2026):
 1. **Patient and X-ray change requests.** *Partly done in V2:* `ChangeRequest` is in figures 5.3 and 5.4 (submitted by a Radiologist, concerns a Patient) and in sequence diagram 5.4.5. X-ray requests and the reviewer can use the V2 tables without a diagram change (recommendation in D19, not confirmed). *Still missing:* the UC-04, UC-05 and UC-07 text (V2's text is the same as V1).
 2. **Assistant chatbot.** *Still missing in V2:* one new SFR, one use case "Use Assistant" with an LLM system actor, and the external LLM API box on the deployment diagram (5.2).
-3. **No activity logging for login or registration.** *Done in V2:* `recordActivity()` is removed from 5.4.1 and 5.4.2 (and from 5.4.3).
+3. **No activity logging for login or registration.** *Done in V2:* `recordActivity()` is removed from 5.4.1 and 5.4.2. It was also removed from 5.4.3, but it is needed there (item 7).
 4. **Activity log table.** *Done in V2:* `ActivityLog` is in figures 5.3 and 5.4.
 5. **Allow/deny.** *Done in V2:* `isAllowed` is on the AppUser–AccessControl link in figures 5.3 and 5.4.
 6. **Editing clinical records.** Put `updateClinicalData(): Boolean` back in `ClinicalRecord` in figure 5.3. Claude Code wrongly asked for it to be removed in V2.
+7. **Logging account decisions.** In figure 5.4.3, add `recordActivity()` back for approving, rejecting and changing access, this time pointing to `ActivityLog`.
+8. **Approving a rejected request.** UC-04 text: step 4 covers only pending requests.
 
 V2 also adds `phone` to AppUser and `statusReason` to Radiologist. This list is for when the team updates the SRDS. Nothing new is added to it without the team's approval.
 

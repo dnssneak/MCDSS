@@ -1,4 +1,4 @@
-"""ActivityLog: what users do with patient data (SFR-019, SFR-022). Never sign-ins or accounts."""
+"""ActivityLog: patient work and the Head Radiologist's decisions (SFR-019, SFR-022)."""
 
 import uuid
 from datetime import datetime

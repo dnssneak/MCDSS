@@ -59,7 +59,7 @@ frontend/
 backend/
 ├── pyproject.toml
 ├── alembic.ini
-├── alembic/versions/         one file per table or change, e.g. 0006_create_patient_table.py
+├── alembic/versions/         one file per table or change, e.g. 0006_Patient.py
 └── app/
     ├── main.py               creates the app, mounts routers, CORS
     ├── core/                 config.py (settings from .env), security.py (bcrypt, password rules), tokens.py (JWT), errors.py
@@ -76,14 +76,14 @@ backend/
 ```
 
 - Routes stay thin: parse input, call a service, return a schema. Rules (ownership, status checks, approvals) live in services.
-- The activity log records only these actions: adding or viewing a patient, adding a clinical record, uploading or viewing a chest X-ray, sending a change request for a patient or X-ray, and the Head Radiologist's decisions on those requests. Do not log sign-in, sign-out, registration or account changes.
+- The activity log records only these actions: adding or viewing a patient, adding a clinical record, uploading or viewing a chest X-ray, sending a change request for a patient or X-ray, the Head Radiologist's decisions on those requests, and the Head Radiologist's account decisions (approving or rejecting a registration, suspending or reactivating an account, changing permissions). Do not log sign-in, sign-out, sending a registration, or users changing their own profile or password.
 - `DiagnosisHistory` holds only diagnoses, so never store the activity log there. The log has its own `activity_log` table (D5), which is `ActivityLog` in SRDS V2 (figures 5.3 and 5.4).
 
 ## 2. Writing code
 
 - **Small files.** Aim for 100 to 200 lines; split anything that passes about 250. One React component per file. One router per resource.
 - **Minimal.** Build what the plan asks for, nothing more. No speculative options, wrappers or generic helpers used once. No dead code, commented-out code or leftover `console.log`/`print`.
-- **Migrations:** one file per table or change, numbered in order and named after what it does. A migration that creates a table also turns on its Row Level Security. Once a migration has run on the shared database or been pushed, never edit it; add a new one.
+- **Migrations:** one file per table or change, numbered in order. A migration that creates a table is named after its class in figure 5.3, spelled the same way (`0006_Patient.py`; the PERMISSIONS link uses its name on the diagram, `0003_permissions.py`). Any other migration starts with the class it changes, if there is one, then says what it does (`0013_AccessControl_radiologist_permissions.py`). A migration that creates a table also turns on its Row Level Security. Once a migration has run on the shared database or been pushed, never edit it; add a new one.
 - **No internal planning names** in file names, code, comments or anything users see: no "Phase 1", "F0" or "7th semester".
 - **Names** say what things are: `approveRegistration`, `PatientChangeRequest`, `validate_resolution`. SRDS names for domain objects.
 - **Comments** explain why. Each file starts with one or two lines saying what it is for and which UC/SFR/screen it serves. Cite the source of a rule: `# Decision: radiologists cannot edit patients directly (DECISIONS.md)`.

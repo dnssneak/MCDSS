@@ -33,7 +33,7 @@ Use the ERD (figure 5.4, SRDS V2) with snake_case names. There are no implementa
 | `app_user` | user_id (UUID), full_name, email (unique), phone, password_hash, account_status, role, license_number, approved_at, status_reason | AppUser, Radiologist and HeadRadiologist, with `role` = `RADIOLOGIST` or `HEAD_RADIOLOGIST`. |
 | `access_control` | permission_id, role, resource, action | The permissions on AD-14, plus `ACCESS_DASHBOARD`. |
 | `permissions` | user_id, permission_id, is_allowed | The ERD's PERMISSIONS link. `is_allowed` is the approved allow/deny value; a missing link means denied. |
-| `activity_log` | log_id, activity_type, activity_timestamp, details, user_id, patient_id (optional) | ERD: AppUser RECORDS ActivityLog (1 to many); ActivityLog LOGGED FOR Patient (0..1). For the patient work listed in F7 (D5). Entries remain after a hard delete, so `patient_id` becomes empty when the patient is deleted. |
+| `activity_log` | log_id, activity_type, activity_timestamp, details, user_id, patient_id (optional) | ERD: AppUser RECORDS ActivityLog (1 to many); ActivityLog LOGGED FOR Patient (0..1). For the actions listed in F7 (D5). Entries remain after a hard delete, so `patient_id` becomes empty when the patient is deleted. |
 | `change_request` | request_id, request_type, details, reason, status, requested_at, review_note, requested_by, patient_id (optional) | ERD: Radiologist SUBMITS ChangeRequest (1 to many); ChangeRequest CONCERNS Patient (0..1). X-ray requests and the reviewer have no links of their own in the ERD (see the D19 recommendation). |
 | `clinician_dashboard` | dashboard_id, last_accessed, user_id | One for each radiologist, including the Head Radiologist. |
 | `admin_dashboard` | dashboard_id, pending_registrations, user_id | One for each Head Radiologist. |
@@ -132,10 +132,11 @@ SFR-003. Screens: AU-12 to AU-17, AC-01 (password card), AC-03, AC-05. Email: Gm
 
 ## F4 Registrations (Head Radiologist)
 UC-04, SFR-017. Screens: AD-03, AD-04, AD-05, AD-06, AD-07, AD-08.
-- [ ] Pending, Approved and Rejected tabs.
-- [ ] Approve (AD-06): account becomes `APPROVED` with the default permissions, including the Assistant; email sent (D3).
-- [ ] Reject (AD-07) needs a reason; the reason appears on the applicant's AU-05.
-- [ ] The dashboard counts update after each decision (account decisions are not on the activity log list; see D20).
+- [x] Pending, Approved and Rejected tabs.
+- [x] Approve (AD-06): account becomes `APPROVED` with the default permissions, including the Assistant; email sent (D3).
+- [x] Reject (AD-07) needs a reason; the reason appears on the applicant's AU-05.
+- [x] A rejected request can be approved later.
+- [x] Each decision is written to the activity log. The pending count updates in the API, the sidebar and the Pending tab (F8 adds it to the dashboard).
 
 **Claude Code verifies:**
 - **API:** approve and reject, reason required, and a Radiologist gets 403.
@@ -167,15 +168,15 @@ For features not built yet, check that permission when its feature is built.
 
 ## F7 Activity log
 SFR-019, SFR-022. Screens: AD-23, AD-24. Stored in `activity_log` (D5, `ActivityLog` in SRDS V2).
-- [ ] Logged actions, and nothing else: added patient, viewed patient, added clinical record, uploaded chest X-ray, viewed chest X-ray, sent change request (patient or X-ray), and the Head Radiologist's decisions on those requests.
-- [ ] Sign-in, sign-out, registration and account changes are not logged, and "Signed in" is left out of AD-11 and AD-23. The log is not stored in `DiagnosisHistory`.
+- [ ] Logged actions, and nothing else: added patient, viewed patient, added clinical record, uploaded chest X-ray, viewed chest X-ray, sent change request (patient or X-ray), the Head Radiologist's decisions on those requests, and the Head Radiologist's account decisions (approved or rejected registration, suspended or reactivated account, changed permissions).
+- [ ] Sign-in, sign-out, sending a registration, and users changing their own profile or password are not logged, and "Signed in" is left out of AD-11 and AD-23. The log is not stored in `DiagnosisHistory`.
 - [ ] Read-only table, filters by radiologist, action and date, paging, Export CSV.
 - [ ] Empty and no-results states.
 
 Check each logged action when its feature is built (F9 to F13).
 
 **Claude Code verifies:**
-- **API:** each available logged action appears once; sign-in, sign-out and account changes never appear; filters, paging and CSV export work; a Radiologist gets 403.
+- **API:** each available logged action appears once; sign-in, sign-out, sending a registration, and users changing their own profile or password never appear; filters, paging and CSV export work; a Radiologist gets 403.
 - **Playwright:** performs the available logged actions as a radiologist, then filters the log by that radiologist as Head and finds them; approves and rejects change requests as Head and finds both decisions (once F10 is built); checks the empty and no-results states; compares each screen with its PNG, leaving out any sign-in or account entries shown in the design.
 
 ## F8 Dashboards
