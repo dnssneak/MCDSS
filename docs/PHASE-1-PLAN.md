@@ -55,7 +55,7 @@ REST over HTTPS, JSON. Every protected route checks role, ownership and permissi
 | Area | Endpoints | Who |
 | --- | --- | --- |
 | Auth | `POST /auth/register`, `/auth/login`, `/auth/logout`, `/auth/refresh`, `/auth/forgot-password`, `/auth/reset-password/check`, `/auth/reset-password` | Public |
-| Me | `GET /users/me`, `PATCH /users/me` (fields: D16), `POST /users/me/password` | Signed in |
+| Me | `GET /users/me`, `PATCH /users/me` (name and phone), `POST /users/me/password` | Signed in |
 | Registrations | `GET /admin/registrations?status=`, `POST /admin/registrations/{id}/approve`, `/reject` | Head |
 | Radiologists | `GET /admin/radiologists?status=&search=`, `GET /admin/radiologists/{id}`, `POST .../suspend`, `.../reactivate`, `PUT .../permissions` (the details include the current ones) | Head |
 | Change requests | `GET /admin/change-requests?status=`, `GET /admin/change-requests/{id}`, `POST .../approve`, `.../reject` | Head |
@@ -67,6 +67,8 @@ REST over HTTPS, JSON. Every protected route checks role, ownership and permissi
 | Assistant | `POST /assistant/messages` (message + this session's last few turns) | Signed in |
 
 ## Build order
+
+The user changed this order on 30 Nov 2026: after F8 come F14, F15 and the parts of F16 that do not need F9 to F13. The rest follows the table (`docs/DECISIONS.md`).
 
 | Step | Features | Suggested owner (D7) |
 | --- | --- | --- |
@@ -253,15 +255,15 @@ UC-07, SFR-008. Screens: XR-01, XR-02, XR-12, XR-13.
 
 ## F14 My profile
 SFR-003. Screens: AC-01 to AC-05.
-- [ ] Shows name, email, role, member since, last sign-in (D19) and status. Email cannot be changed. Name and phone: D16.
+- [ ] Shows name, email, role, member since, last active and status. Users can change their name and phone number, but not their email (`docs/DECISIONS.md`, 30 Nov 2026).
 - [ ] Change password card as in F3.
 
 **Claude Code verifies:**
-- **API:** email and role cannot be changed through `PATCH /users/me`; name and phone follow D16; signed-out users get 401.
-- **Playwright:** changes the password and signs in with the new one; checks name and phone as decided in D16; compares each screen and state with its PNG.
+- **API:** email and role cannot be changed through `PATCH /users/me`; name and phone follow `docs/DECISIONS.md`; signed-out users get 401.
+- **Playwright:** changes the password and signs in with the new one; checks name and phone as decided in `docs/DECISIONS.md`; compares each screen and state with its PNG.
 
 ## F15 Assistant (chatbot)
-Team decision. Screens: CH-01 to CH-07. Depends on: D1.
+Team decision. Screens: CH-01 to CH-07. Provider: Groq. Purpose and limits: `docs/DECISIONS.md` (30 Nov 2026).
 - [ ] Round teal button bottom-right on every signed-in page, none on auth pages; opens the solid teal chat box as designed.
 - [ ] Intro with example questions (CH-03), typing indicator with Send disabled (CH-04).
 - [ ] System prompt describes MCDSS, the user's role and the screens they can use, plus a short FAQ; no patient data is ever sent.

@@ -37,6 +37,9 @@ Status values: Not started, In progress, Blocked (say on what), Done (all accept
 
 List anything Claude Code asked that has not been answered yet. Remove it once the answer is in `docs/DECISIONS.md`.
 
+- **F14 and F15:** all the questions are answered (`docs/DECISIONS.md`). The user approved building F14 and then F15 on 30 Nov 2026, including the changes to `GET /users/me` and `PATCH /users/me`, and the new `POST /assistant/messages`.
+- **Groq (needed for real Assistant replies):** the user needs to check that it can be used from Pakistan, check the account's limits and turn on Zero Data Retention. They also need to create an API key, which is never shared in chat or committed.
+- **F16:** its questions are asked when it is built, after F15.
 - **PT-18 (D19, needed by F9):** remove "and is recorded in the activity log" (recommended, keeps the rule that the Head's direct deletions are not logged), or keep it and log them?
 - **Number cards on phones (optional, does not block F9):** when an odd number of them fits in two columns, such as 3 with one permission off, there is an empty space beside the last one. This comes from the design's own card grid. Keep it (recommended), or make the last card wider?
 - **Permission changes:** did someone on the team make the two changes on 30 Nov at 00:39? If not, check the radiologists' permissions. Also, can the old test server on port 8010 of this computer be stopped?
@@ -62,6 +65,38 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-11-30 · Muhammad Yahya (git user) · F14 to F16 answers
+
+**Asked:** answered the F14 to F16 questions, and asked how the Assistant's memory will work before it is built.
+**Done:** recorded the answers in `docs/DECISIONS.md`, updated the plan, and replaced the open questions with the ones that are left. Explained the memory design to the user, then recorded their answers to the follow-up questions (1A, 2A, 3B and 4A). No code was changed.
+**Verified by Claude Code:** nothing to run. Read Groq's official documents and how the app reads permissions:
+- `openai/gpt-oss-120b` supports strict JSON replies, low reasoning effort, and leaving its reasoning out of the reply.
+- Nothing in Groq's API reference says the chat API remembers earlier messages. It describes `messages` as "the conversation so far", so MCDSS must send the recent chat each time.
+- The limits page covers the Developer plan: 8,000 tokens a minute and 200,000 a day, shared by the whole account. The Free plan's limits are not listed there.
+- None of the pages read has a list of supported countries or mentions Pakistan. Part of the services agreement was only read as a summary, and Groq's terms of use were not read.
+**Decisions:** "F14 to F16 answers, 30 Nov 2026" in `docs/DECISIONS.md`.
+**Plan check:** no boxes ticked. The plan now has the new build order and the F14 and F15 changes.
+**Git:** committed with the password icon fix: `Hide Edge's extra password button`. Not pushed.
+**Next:** get the go-ahead, then build F14, followed by F15.
+
+### 2026-11-30 · Muhammad Yahya (git user) · Password icon fix, F14 and F15 planning
+
+**Asked:** remove the second, black show-password icon. Say whether the suspended message was corrected. Plan F14 and F15 before F9 to F13.
+**Done:**
+- **Password icon:** Microsoft Edge adds its own show-password button. `components.css` now hides it in every password field, so only the app's teal one is left. Confirm password and the My profile fields have no button, as designed.
+- **Suspended message:** already corrected in `2653062`. No change needed.
+- **F14 and F15:** listed the questions under "Open questions" and updated the D1 recommendation. No F14 or F15 code was written.
+**Verified by Claude Code:** used a faked API, so no real accounts, database or emails were used.
+- **Password icon:** compared the builds before and after the fix in real Edge 158 at desktop and phone size, and in Chromium at desktop size. Covered all 8 password fields on sign-in, register, reset password and My profile. All 48 pixel checks were as expected: the black icon was in all 16 Edge screenshots before and none after, and never in Chromium. Looked at the 16 Edge desktop screenshots by eye. The app's own button still shows and hides the password.
+- **Suspended message:** in Edge, at desktop and phone size, the heading, date and time, reason and contact line are each on their own line, and the page fits the screen. The API's reply was read in the code, but not tested again.
+- **Failed check:** 16 of the 74 browser checks failed because Edge does not let scripts read this button's style, in either build. They could not show whether the fix works, so the pixel checks replaced them. The other 58 passed, with no page errors.
+- **Not checked:** real phones, other browsers, the other mobile sizes, and the other screens. The new rule only affects Edge's own button.
+**Cleanup:** deleted the scripts, builds and screenshots. The test server stopped by itself, and the user's servers were not touched.
+**Decisions:** none yet.
+**Plan check:** no change.
+**Git:** committed: `Hide Edge's extra password button`. Not pushed.
+**Next:** commit the fix once the user agrees. Get the F14 and F15 answers and a go-ahead, then build F14 first.
 
 ### 2026-11-30 · Muhammad Yahya (git user) · F8 wrap-up
 

@@ -10,14 +10,12 @@ This file records what the team has decided, and what is still open. Where a dec
 
 | ID | Question | Options | Recommendation | SRDS impact | Needed by |
 | --- | --- | --- | --- | --- | --- |
-| D1 | Which LLM provider runs the Assistant? | Gemini API (free tier), Groq (free tier), OpenAI, Claude API, a local model | A provider with a free tier (Gemini or Groq), behind one small adapter so it can be swapped. API key in the server `.env` only. | None beyond the Assistant entry below | F15 |
 | D2 | Which chest X-ray formats and limits? | PNG + JPEG only, or PNG + JPEG + DICOM (.dcm, needs pydicom). Size and resolution limits. | The designs show PNG/JPEG, max 10 MB, min 1024 × 1024 px. The earlier plan suggested 10 KB to 20 MB and min 512 × 512 px, plus DICOM. Placeholders until decided. | None (SFR-006 does not fix formats) | F12 |
 | D7 | Who builds what? | Proposal split, or another | Yahya: auth, patients, clinical records, Assistant, dashboard UI. Talal: admin portal, approvals, permissions, X-ray upload and validation. | None | Planning |
 | D9 | Exact fields of a clinical record | Free text per SRDS (`symptoms`, `medicalHistory`, `smokingStatus`, `vitalSigns`, `labResults`), or the structured form in CL-03 stored inside those same fields | Build CL-03 as designed and store it inside the SRDS fields (vital signs and labs as structured text/JSON), so the SRDS does not change. Fields may change when the AI dataset is chosen in 8th semester. | None if stored in the SRDS fields | F11 |
 | D10 | Valid ranges for vital signs and labs | Any | Propose ranges when building F11 and get approval. | None | F11 |
 | D21 | How does editing a clinical record look, and which permission controls it? (Editing itself is decided.) The designs have no edit action or edit screen, and AD-14 has no permission for it. | Ask when building F11 | Add an Edit button to the CL-06 panel that opens the CL-03 form with the saved values, and use the permission for adding clinical records. | None | F11 |
 | D19 | Which designed details need storage that the ERD does not have? (Display IDs and the details of X-ray requests are decided: see 30 Nov 2026.) X-ray file details, who reviewed a change request, and the PT-18 text that says a deletion is recorded in the activity log. (SRDS V2 now covers patient change requests with `ChangeRequest`, and rejection and suspension reasons with `Radiologist.statusReason`.) | Ask when building each feature, and only if it cannot work with the ERD | Try existing data first. For the reviewer, use the `ActivityLog` entry for the decision, with the request's ID in its `details`. This needs no diagram change. | Ask then | F9, F10, F12 |
-| D16 | Who changes a user's name, and can the phone number be kept? (No email changes: decided.) | Ask when building F14 | SRDS V2 adds `phone` to AppUser, so the phone number can be stored. | Ask at F14 | F14 |
 
 ## Decided
 
@@ -52,6 +50,27 @@ Decided by the person running the session (git user Muhammad Yahya).
 - **`ChangeRequest.details`:** JSON text with the patient's name and ID, the old and new value of each changed field (updates), and the X-ray's UUID (X-ray deletions). The name is kept because `patient_id` is empty after a hard delete. The format is `ChangeRequestDetails` in `schemas/change_request.py`. Types: `UPDATE_PATIENT`, `DELETE_PATIENT`, `DELETE_CHEST_XRAY`. Statuses: `PENDING`, `APPROVED`, `REJECTED`.
 - **One empty dashboard card:** keep the card and show a short message, such as "No chest X-rays yet". RD-02 and AD-02 stay as designed.
 - **A view permission is off:** the API leaves out that data, the dashboard hides its cards, and the others fill the space. View patients controls My patients and Recently added patients. View clinical records controls Clinical records this week. View chest X-rays controls both X-ray cards. Radiologists always see their own change requests. Names still appear in X-ray and change request rows when View patients is off. RD-02 needs View patients to be on.
+
+### F14 to F16 answers, 30 Nov 2026
+Decided by the person running the session (git user Muhammad Yahya). Where the details differ from a design, these answers win.
+- **Order:** build F14, F15 and the parts of F16 that do not need F9 to F13, without changing how existing features work. Those F16 parts are the 404 and server error pages, the offline banner, the "taking longer" message and error toasts with Retry. The unsaved-changes dialog and the final check come after F9 to F13.
+- **Name (D16):** users change their own name in My profile. This changes AC-01: Full name goes above Phone in the Contact card, which is renamed "Your details". One Save button covers both, and the toast says "Your details were saved." The name is removed from the Account card, and so is the "Ask the Head Radiologist" sentence. The name is required, up to 100 characters, as on the registration form. The new name also appears as the person's name on old activity log entries, but names already written in an entry's details do not change. Profile changes are not logged, so the old name is not kept.
+- **Phone (D16):** stored in `AppUser.phone`. It can be empty. Otherwise it must have 7 to 15 digits. Spaces, hyphens and a `+` at the start are allowed.
+- **Last sign-in (part of D19):** My profile shows "Last active" instead, which is the last sign-in or dashboard visit (`ClinicianDashboard.lastAccessed`).
+- **Assistant provider (D1):** Groq, using `openai/gpt-oss-120b` as recommended, behind a small adapter so it can be swapped. The API key is only in the server's `.env`.
+- **What the Assistant does:** it helps radiologists and the Head Radiologist understand, find and use MCDSS, including someone new to it. It can explain why a user cannot do something, such as a permission the Head Radiologist has turned off.
+- **What the Assistant never does:** it never asks for details about patients, chest X-rays or anything else related to a patient, and never answers messages that contain them. General questions about using the app are allowed. The text below the chat box stays as designed, with no added warning about patient details.
+- **Example questions:** for now, they are about finished features. The designed ones come back when their features are built. Until then:
+  - **Examples:** "What can I do in MCDSS?", "How do I change my password?" and "Why can't I use a feature?", for both roles.
+  - **Intro:** "Ask me how to do something in MCDSS, such as changing your password."
+  - **Diagnosis refusal:** "I can't comment on images or diagnoses. I can help you use MCDSS, for example how to change your password."
+- **Other refusals (not in the design):** "I can't help with messages that include patient details. Remove them and ask how to use MCDSS." and "I can only help you use MCDSS."
+- **Language:** English only.
+- **Memory:** explained to the user, who chose to keep the recent chat in the browser page. Each question is sent to the AI with:
+  - **The app guide:** a short guide for the user's role, kept in the backend and updated with each feature. It says which features are not available yet. There is no RAG or AI training.
+  - **The user's access:** their role, and which of their permissions are on or off, read from the database for every question. MCDSS does not add names, emails or patient records. It cannot say why a permission is off, because no reason is stored.
+  - **The recent chat:** the last 3 help questions and answers, kept only in the open page. It stays when the user changes page, and is cleared when they refresh or sign out. Refused messages are not sent again as part of it.
+- **Checks:** up to 500 characters, and 5 messages a minute for each user (counted in the API's memory, so a restart resets it). Going over the limit shows CH-06. If the question or recent chat has a `PT-`, `XR-` or `CR-` ID, nothing is sent to Groq and the user sees the patient details refusal. Otherwise, Groq returns a reply and its type: help, patient details, diagnosis or off-topic. Only help replies are shown as written; the others get the fixed refusals. Patient details without an ID cannot be reliably detected, so they can reach Groq.
 
 ### Answers from 29 Nov 2026
 Decided by the person running the session (git user Muhammad Yahya). These replace any earlier decision they conflict with.
@@ -158,7 +177,7 @@ Decided by the team on 27 and 28 Nov 2026 unless a date says otherwise. Where th
 - The registration form has a licence number field (29 Nov 2026, replaces the earlier "no licence numbers" decision).
 - Password rules: at least 10 characters, upper and lower case, a number, a symbol. Shown as one small card, one rule per line, ticked when met, plus a strength meter.
 - Forgot password always shows a neutral message ("If this email is registered, a link was sent").
-- Change password lives in My profile. The user can edit their phone number. Email cannot be changed. Name changes and phone storage are in D16.
+- Change password lives in My profile. The user can edit their phone number. Email cannot be changed. Users can also change their own name, and the phone number is stored (30 Nov 2026).
 - Session expiry: 30 idle minutes, with a warning 2 minutes before.
 - No "Remember me", no Settings page, no notification bell.
 

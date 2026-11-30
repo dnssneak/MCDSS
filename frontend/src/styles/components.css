@@ -69,6 +69,8 @@
 .mc-input-icon > .mc-input { padding-left: 40px; }
 .mc-input-icon > .reveal { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); }
 .mc-input-icon > .mc-input:has(+ .reveal) { padding-right: 44px; }
+/* Microsoft Edge adds its own show-password button, which would appear beside ours */
+.mc-input::-ms-reveal { display: none; }
 .mc-link { color: var(--primary-strong); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
 .mc-link:hover { color: var(--primary-stronger); }
 
