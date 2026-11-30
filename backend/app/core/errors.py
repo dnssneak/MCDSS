@@ -1,8 +1,13 @@
 """Errors returned by the API: {"detail": ..., "code": ...}, plus any extra values."""
 
+import logging
+
 from fastapi import Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
+logger = logging.getLogger(__name__)
 
 
 class AppError(Exception):
@@ -34,3 +39,34 @@ async def handle_validation_error(_: Request, error: RequestValidationError) -> 
             "fields": fields,
         },
     )
+
+
+class ServerErrorMiddleware:
+    """Replies to unexpected errors. It must run inside the CORS middleware: FastAPI's own reply
+    has no CORS headers, so the browser would report a lost connection instead (GL-06)."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        started = False
+
+        async def track_start(message: Message) -> None:
+            nonlocal started
+            started = started or message["type"] == "http.response.start"
+            await send(message)
+
+        try:
+            await self.app(scope, receive, track_start)
+        except Exception:
+            if scope["type"] != "http" or started:
+                raise
+            logger.exception("Unexpected error")
+            response = JSONResponse(
+                status_code=500,
+                content={
+                    "detail": "There was a problem on our side. Try again in a few minutes.",
+                    "code": "SERVER_ERROR",
+                },
+            )
+            await response(scope, receive, send)

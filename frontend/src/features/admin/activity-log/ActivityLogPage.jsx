@@ -6,6 +6,7 @@ import { getActivity, getActivityCsv, getActivityOptions } from "../../../api/ac
 import PageLayout from "../../../components/layout/PageLayout.jsx";
 import Alert from "../../../components/ui/Alert.jsx";
 import LoadError from "../../../components/ui/LoadError.jsx";
+import StillLoading from "../../../components/ui/StillLoading.jsx";
 import TopLoader from "../../../components/ui/TopLoader.jsx";
 import { SMALL_ICON } from "../../../components/ui/iconProps.js";
 import useAction from "../../../hooks/useAction.js";
@@ -30,7 +31,7 @@ export default function ActivityLogPage() {
       wrongDates ? null : { filters, page, ...(await getActivity(filters, page)) },
     [filters, page, wrongDates],
   );
-  const { data, error, loading, reload } = useLoad(load);
+  const { data, error, loading, slow, reload } = useLoad(load, { isPage: true });
   const download = useAction(async () =>
     saveFile(await getActivityCsv(filters), "activity-log.csv"),
   );
@@ -71,6 +72,7 @@ export default function ActivityLogPage() {
       <div className="mc-table-wrap" aria-busy={loading}>
         <ActivityFilters filters={filters} options={options.data} onChange={changeFilters} />
         {loading && <TopLoader />}
+        {slow && <StillLoading onRetry={reload} />}
         {data?.total > 0 && <ActivityTable {...data} onPageChange={setPage} />}
         {data?.total === 0 && (
           <NoActivity

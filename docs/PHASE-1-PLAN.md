@@ -255,8 +255,8 @@ UC-07, SFR-008. Screens: XR-01, XR-02, XR-12, XR-13.
 
 ## F14 My profile
 SFR-003. Screens: AC-01 to AC-05.
-- [ ] Shows name, email, role, member since, last active and status. Users can change their name and phone number, but not their email (`docs/DECISIONS.md`, 30 Nov 2026).
-- [ ] Change password card as in F3.
+- [x] Shows name, email, role, member since, last active and status. Users can change their name and phone number, but not their email (`docs/DECISIONS.md`, 30 Nov 2026).
+- [x] Change password card as in F3.
 
 **Claude Code verifies:**
 - **API:** email and role cannot be changed through `PATCH /users/me`; name and phone follow `docs/DECISIONS.md`; signed-out users get 401.
@@ -264,11 +264,12 @@ SFR-003. Screens: AC-01 to AC-05.
 
 ## F15 Assistant (chatbot)
 Team decision. Screens: CH-01 to CH-07. Provider: Groq. Purpose and limits: `docs/DECISIONS.md` (30 Nov 2026).
-- [ ] Round teal button bottom-right on every signed-in page, none on auth pages; opens the solid teal chat box as designed.
-- [ ] Intro with example questions (CH-03), typing indicator with Send disabled (CH-04).
-- [ ] System prompt describes MCDSS, the user's role and the screens they can use, plus a short FAQ; no patient data is ever sent.
-- [ ] Diagnosis or off-topic questions get a polite refusal (CH-05); provider errors show CH-06; over 500 characters shows CH-07.
-- [ ] Key only on the server; per-user rate limit; nothing stored after sign-out.
+- [x] Round teal button bottom-right on every signed-in page, none on auth pages; opens the solid teal chat box as designed.
+- [x] Intro with example questions (CH-03), typing indicator with Send disabled (CH-04).
+- [x] System prompt describes MCDSS, the user's role, their permissions and what is not available yet. MCDSS never adds patient data, and messages with a patient, X-ray or record ID are not sent. Other details a user types cannot be reliably detected (`docs/DECISIONS.md`).
+- [ ] Real replies checked with the Groq key, and the designed example questions put back when F9 to F13 are built.
+- [x] Diagnosis or off-topic questions get a polite refusal (CH-05); provider errors show CH-06; over 500 characters shows CH-07.
+- [x] Key only on the server; per-user rate limit; nothing stored after sign-out.
 
 **Claude Code verifies** (a temporary stand-in outside the repository replaces the LLM; the report says that real replies were not checked):
 - **API:** normal reply, provider error, message too long and rate limit; the prompt contains the role and no patient data; signed-out users get 401, and users with the Assistant turned off get 403.
@@ -276,12 +277,14 @@ Team decision. Screens: CH-01 to CH-07. Provider: Groq. Purpose and limits: `doc
 
 ## F16 Global states and error pages
 NFR 4.1, 4.2. Screens: GL-01, GL-06 to GL-11, GL-13.
-- [ ] Splash while the session is checked; page loader with "taking longer" state.
-- [ ] Unsaved-changes dialog on every form; offline banner; error toast with Retry.
-- [ ] 404, Access denied and Server error pages as designed (large teal icon on white).
+- [x] Splash while the session is checked; progress bar, then "Still loading" after 10 seconds.
+- [ ] The GL-13 loader with the patient's name (with F9).
+- [x] Offline banner with Retry, then "Back online". Failed saves keep their message in the form or dialog (`docs/DECISIONS.md`).
+- [ ] Unsaved-changes dialog on every form (after F9 to F13).
+- [x] 404, Access denied and Server error pages as designed (large teal icon on white).
 - [ ] Final check that every screen works on both desktop and mobile and follows the phone boards (m-sign-in, m-dashboard, m-patients). Each feature already does this for its own screens.
 
-**Claude Code verifies** with Playwright: opens a wrong URL; edits a form and navigates away; turns the network off and on; forces slow loading, a failed save and a server error; checks every screen at the mobile sizes; compares each screen and state with its PNG. It also checks that the matching API errors return the right status and message.
+**Claude Code verifies** with Playwright: opens a wrong URL; edits a form and navigates away; turns the network off and on; forces slow loading, a failed save (message in the form) and a server error; checks every screen at the mobile sizes; compares each screen and state with its PNG. It also checks that the matching API errors return the right status and message.
 
 ## F17 Hardening, demo data, deployment dry run
 NFR 4.2, 4.3.

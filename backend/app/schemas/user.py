@@ -1,10 +1,12 @@
-"""User details returned by the API. They never include the password hash."""
+"""User details sent and returned by the API. They never include the password hash."""
 
 import uuid
+from datetime import datetime
 
 from pydantic import BaseModel
 
-from app.models import AppUser, Role
+from app.models import AccountStatus, AppUser, Role
+from app.schemas.fields import Phone, RequiredText
 
 
 class UserOut(BaseModel):
@@ -23,3 +25,19 @@ class UserOut(BaseModel):
             role=user.role,
             permissions=sorted(permissions),
         )
+
+
+class ProfileOut(UserOut):
+    """The user's own account (AC-01)."""
+
+    phone: str | None
+    account_status: AccountStatus
+    approved_at: datetime | None
+    last_active: datetime | None
+
+
+class ProfileIn(BaseModel):
+    """All that users can change. Their email, role and status cannot be changed here."""
+
+    full_name: RequiredText
+    phone: Phone

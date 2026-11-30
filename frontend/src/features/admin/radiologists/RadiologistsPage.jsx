@@ -5,6 +5,7 @@ import { getRadiologists } from "../../../api/radiologists.js";
 import PageLayout from "../../../components/layout/PageLayout.jsx";
 import EmptyState from "../../../components/ui/EmptyState.jsx";
 import LoadError from "../../../components/ui/LoadError.jsx";
+import StillLoading from "../../../components/ui/StillLoading.jsx";
 import TopLoader from "../../../components/ui/TopLoader.jsx";
 import { SMALL_ICON } from "../../../components/ui/iconProps.js";
 import useDebounce from "../../../hooks/useDebounce.js";
@@ -21,7 +22,7 @@ export default function RadiologistsPage() {
     async () => ({ search, status, radiologists: await getRadiologists({ search, status }) }),
     [search, status],
   );
-  const { data, error, loading, reload } = useLoad(load);
+  const { data, error, loading, slow, reload } = useLoad(load, { isPage: true });
 
   function clearFilters() {
     setSearchText("");
@@ -64,6 +65,7 @@ export default function RadiologistsPage() {
           </select>
         </div>
         {loading && <TopLoader />}
+        {slow && <StillLoading onRetry={reload} />}
         {data?.radiologists.length > 0 && <RadiologistTable radiologists={data.radiologists} />}
         {data?.radiologists.length === 0 && <NoMatches {...data} onClear={clearFilters} />}
       </div>

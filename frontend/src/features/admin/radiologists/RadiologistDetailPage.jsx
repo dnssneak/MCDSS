@@ -7,6 +7,7 @@ import { getRoleName } from "../../../auth/roles.js";
 import PageLayout from "../../../components/layout/PageLayout.jsx";
 import LoadError from "../../../components/ui/LoadError.jsx";
 import StatusBadge from "../../../components/ui/StatusBadge.jsx";
+import StillLoading from "../../../components/ui/StillLoading.jsx";
 import TopLoader from "../../../components/ui/TopLoader.jsx";
 import { SMALL_ICON } from "../../../components/ui/iconProps.js";
 import useLoad from "../../../hooks/useLoad.js";
@@ -27,7 +28,13 @@ const DIALOGS = {
 export default function RadiologistDetailPage() {
   const { userId } = useParams();
   const load = useCallback(() => getRadiologist(userId), [userId]);
-  const { data: radiologist, error, loading, reload } = useLoad(load);
+  const {
+    data: radiologist,
+    error,
+    loading,
+    slow,
+    reload,
+  } = useLoad(load, { isPage: true });
   const [open, setOpen] = useState(null);
   const Dialog = DIALOGS[open];
 
@@ -45,6 +52,7 @@ export default function RadiologistDetailPage() {
         Radiologists
       </Link>
       {error && <LoadError error={error} onRetry={reload} />}
+      {slow && <StillLoading onRetry={reload} />}
       {radiologist && (
         <>
           <Header radiologist={radiologist} onOpen={setOpen} />

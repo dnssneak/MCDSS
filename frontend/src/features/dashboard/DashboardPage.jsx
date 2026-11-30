@@ -5,6 +5,7 @@ import { isHead } from "../../auth/roles.js";
 import useAuth from "../../auth/useAuth.js";
 import PageLayout from "../../components/layout/PageLayout.jsx";
 import LoadError from "../../components/ui/LoadError.jsx";
+import StillLoading from "../../components/ui/StillLoading.jsx";
 import TopLoader from "../../components/ui/TopLoader.jsx";
 import useLoad from "../../hooks/useLoad.js";
 import { formatLongDate } from "../../lib/formatDate.js";
@@ -15,7 +16,7 @@ import RadiologistDashboard from "./RadiologistDashboard.jsx";
 
 export default function DashboardPage() {
   const { user } = useAuth();
-  const { data, error, loading, reload } = useLoad(getDashboard);
+  const { data, error, loading, slow, reload } = useLoad(getDashboard, { isPage: true });
   const today = formatLongDate(new Date());
   const clinician = data?.clinician;
   // RD-02. Without permission to view patients, "patients" is empty and RD-01 is shown.
@@ -37,6 +38,7 @@ export default function DashboardPage() {
         {clinician && !firstUse && <AddPatientLink />}
       </div>
       {error && <LoadError error={error} onRetry={reload} />}
+      {slow && <StillLoading onRetry={reload} />}
       {data?.admin && <HeadDashboard dashboard={data.admin} />}
       {clinician && firstUse && <FirstUse dashboard={clinician} />}
       {clinician && !firstUse && <RadiologistDashboard dashboard={clinician} />}

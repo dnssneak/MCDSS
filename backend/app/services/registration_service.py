@@ -13,6 +13,7 @@ from app.services.access_service import assign_default_permissions
 from app.services.activity_service import ActivityType, describe_account, record_activity
 from app.services.dashboard_service import update_pending_registrations
 from app.services.radiologist_service import get_radiologist
+from app.services.status_reason import get_sent_at
 
 # Newest first. A pending request's status_reason holds the time it was sent.
 NEWEST_FIRST = {
@@ -42,11 +43,16 @@ def approve(session: Session, head: AppUser, user_id: uuid.UUID) -> AppUser:
     return _save_decision(session, head, user, ActivityType.APPROVED_REGISTRATION)
 
 
-def reject(session: Session, head: AppUser, user_id: uuid.UUID, reason: str) -> AppUser:
+def reject(
+    session: Session, head: AppUser, user_id: uuid.UUID, reason: str
+) -> tuple[AppUser, datetime | None]:
+    """Also returns when the request was sent, because the reason replaces that date."""
     user = _get_request(session, user_id, {AccountStatus.PENDING})
+    sent_at = get_sent_at(user)
     user.account_status = AccountStatus.REJECTED
     user.status_reason = reason
-    return _save_decision(session, head, user, ActivityType.REJECTED_REGISTRATION)
+    _save_decision(session, head, user, ActivityType.REJECTED_REGISTRATION)
+    return user, sent_at
 
 
 def _get_request(

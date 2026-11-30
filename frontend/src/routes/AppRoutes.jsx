@@ -11,6 +11,7 @@ import RegisterPage from "../features/auth/RegisterPage.jsx";
 import ResetPasswordPage from "../features/auth/ResetPasswordPage.jsx";
 import SignInPage from "../features/auth/SignInPage.jsx";
 import DashboardPage from "../features/dashboard/DashboardPage.jsx";
+import NotFoundPage from "../features/errors/NotFoundPage.jsx";
 import ProfilePage from "../features/profile/ProfilePage.jsx";
 import RequireAuth from "./RequireAuth.jsx";
 import RequireHead from "./RequireHead.jsx";
@@ -41,6 +42,8 @@ export default function AppRoutes() {
           </Route>
         </Route>
       </Route>
+
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

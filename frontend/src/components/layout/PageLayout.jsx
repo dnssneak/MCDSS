@@ -6,6 +6,7 @@ import { getRoleName } from "../../auth/roles.js";
 import useAuth from "../../auth/useAuth.js";
 import { getInitials } from "../../lib/getInitials.js";
 import { SMALL_ICON } from "../ui/iconProps.js";
+import OfflineBanner from "./OfflineBanner.jsx";
 
 export default function PageLayout({ section, title, children }) {
   const { user } = useAuth();
@@ -36,6 +37,7 @@ export default function PageLayout({ section, title, children }) {
           </span>
         </div>
       </header>
+      <OfflineBanner />
       <main className="mc-content">{children}</main>
     </div>
   );

@@ -9,12 +9,14 @@ import { REGISTRATION_TABS } from "./registrationTabs.js";
 
 export default function RegistrationsPage() {
   const [status, setStatus] = useState("PENDING");
+  const [isFirst, setIsFirst] = useState(true);
   const [, setSearchParams] = useSearchParams();
   const { pendingRegistrations } = useAdminCounts();
 
   // Also clears the open request, so it does not open again on another tab.
   function selectTab(next) {
     setStatus(next);
+    setIsFirst(false);
     setSearchParams({}, { replace: true });
   }
 
@@ -33,7 +35,7 @@ export default function RegistrationsPage() {
       </div>
       <Tabs tabs={tabs} selected={status} onSelect={selectTab} />
       {/* The key clears the previous tab's rows. */}
-      <RegistrationList key={status} status={status} />
+      <RegistrationList key={status} status={status} isFirst={isFirst} />
     </PageLayout>
   );
 }

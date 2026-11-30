@@ -26,9 +26,9 @@ The team works one person at a time. This file is committed together with the co
 | F11 | Clinical records | Not started | |
 | F12 | Chest X-ray upload and validation | Not started | |
 | F13 | Chest X-ray list and viewer | Not started | |
-| F14 | My profile | Not started | |
-| F15 | Assistant (chatbot) | Not started | |
-| F16 | Global states and error pages | Not started | |
+| F14 | My profile | Done | 2026-11-30 |
+| F15 | Assistant (chatbot) | Built; real Groq replies not checked; update the guide and examples with F9 to F13 | 2026-11-30 |
+| F16 | Global states and error pages | In progress; unsaved-changes dialog, GL-13 patient loader and final check come with or after F9 to F13 | 2026-11-30 |
 | F17 | Hardening, seed data, deployment dry run | Not started | |
 
 Status values: Not started, In progress, Blocked (say on what), Done (all acceptance criteria met and verified by Claude Code).
@@ -37,15 +37,14 @@ Status values: Not started, In progress, Blocked (say on what), Done (all accept
 
 List anything Claude Code asked that has not been answered yet. Remove it once the answer is in `docs/DECISIONS.md`.
 
-- **F14 and F15:** all the questions are answered (`docs/DECISIONS.md`). The user approved building F14 and then F15 on 30 Nov 2026, including the changes to `GET /users/me` and `PATCH /users/me`, and the new `POST /assistant/messages`.
-- **Groq (needed for real Assistant replies):** the user needs to check that it can be used from Pakistan, check the account's limits and turn on Zero Data Retention. They also need to create an API key, which is never shared in chat or committed.
-- **F16:** its questions are asked when it is built, after F15.
+- **Groq:** a key is in this computer's `.env`, but it was pasted in the chat, so it needs replacing. Also turn on Zero Data Retention, check the account's limits and confirm that Groq works from Pakistan. Can one real question be sent to check it? Everyone needs their own key in `.env`.
+- **Wrap-up checks:** the last full run was stopped when the user chose to commit first and look at the checks later. What still needs checking is in the 2026-12-01 entry.
 - **PT-18 (D19, needed by F9):** remove "and is recorded in the activity log" (recommended, keeps the rule that the Head's direct deletions are not logged), or keep it and log them?
 - **Number cards on phones (optional, does not block F9):** when an odd number of them fits in two columns, such as 3 with one permission off, there is an empty space beside the last one. This comes from the design's own card grid. Keep it (recommended), or make the last card wider?
 - **Permission changes:** did someone on the team make the two changes on 30 Nov at 00:39? If not, check the radiologists' permissions. Also, can the old test server on port 8010 of this computer be stopped?
 - Figure 5.3 needs `updateClinicalData()` back in `ClinicalRecord`. Needed by F11; this does not block F0.
 - Before the viva: figure 5.4.3 needs `recordActivity()` back, pointing to `ActivityLog`, and the UC-04 text needs to allow approving a rejected request. Neither blocks F4.
-- The user still needs to confirm that the test reset email reached the Gmail inbox (check spam too).
+- The user still needs to confirm that emails arrive in a real inbox (check spam too). The new HTML emails have not been sent for real.
 - Everyone needs their own `JWT_SECRET` in `.env`, or the API will not start (see `.env.example`).
 - Other open decisions in `docs/DECISIONS.md` are asked when their feature is built.
 
@@ -66,6 +65,63 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-12-01 · Muhammad Yahya (git user) · Wrap-up (checks not finished)
+
+**Asked:** run `/wrap-up`. While the checks were running, the user asked to commit and push now and look at the checks later.
+**Done:** removed "F14" from a comment in `schemas/fields.py`, because planning names are not allowed in the code. No other code changed.
+**Verified by Claude Code:** the run on the final code was stopped before it finished.
+- **API:** all 16 checks passed, using temporary copies of the migrated tables (`0014`), a local stand-in for Groq and a fake mail server. They cover 401, 403 and 422, the suspended sign-in reply, the profile, the Assistant, and server errors. The comment was changed while this run was in progress.
+- **Layout:** no failures before the run was stopped. It had taken the desktop screenshots for 17 of the 22 states. These were not compared with the PNGs, and the layout checks do not count as complete.
+- **Project rules:** the largest new or changed code file is 192 lines. Nothing is outside the scope. There are no X-ray images, test files, test setup or screenshots. The only new image is the email logo. The Groq key is not in any file or commit.
+**Not checked on the final code (do these next):**
+- The remaining layout checks, including the Assistant button on 7 pages.
+- The flows on desktop, phone and in Edge, with the password reset and approved emails.
+- The other desktop screens before and after this session (compare with `3d64072`). This has not been done at all.
+- Earlier results still count for the code they checked: the F14 and F15 checks passed before F16 and the emails were added, and the F16 checks passed before the emails were added. Details are in the 2026-11-30 entries.
+- Real Groq replies, real inboxes, real phones, Safari and Firefox.
+**Cleanup:** stopped the run. The test servers are off, the temporary tables are gone, and the scripts, builds and screenshots were deleted.
+**Decisions:** commit and push now, and look at the remaining checks later.
+**Plan check:** no boxes changed. F15 has one box open (real replies and the designed examples). F16 has three (the GL-13 patient loader, the unsaved-changes dialog and the final check). F6's last two boxes and F7's first box stay open.
+**Git:** committed and pushed to main: `Add profile, Assistant, error pages and emails`. This also pushed `9de3fef`.
+**Next:** finish the checks above when the user is ready, and replace the Groq key. Start F9 after the PT-18 answer.
+
+### 2026-11-30 · Muhammad Yahya (git user) · Email templates
+
+**Asked:** use the 3 HTML templates from the `email templates` folder, then delete that folder.
+**Done:**
+- The templates and logo are in `backend/app/email_templates/`, with only the changes in `docs/DECISIONS.md`. `services/email_templates.py` fills them in. `email_service.py` sends HTML and plain text, with the logo attached. No new packages or settings.
+- The reset email now includes the name. The approved email includes who approved it and when. The rejected email includes when the request was sent and reviewed, so `registration_service.reject()` also returns the sent date.
+- Deleted the `email templates` folder, as asked. It held only the 3 files.
+**Verified by Claude Code:** used the real API, temporary copies of the migrated tables, and a fake mail server. No real email was sent.
+- **Emails:** all 17 checks passed. They cover each email's content and links, a reset link that works only once, HTML and placeholders typed into names and reasons, missing dates, the attached logo, the plain text version, an unknown email, 401 and 409, and a Gmail failure.
+- **Layout:** all 12 checks passed in Chromium (4 emails at 700, 390 and 320px). Compared the 3 emails with the original templates by eye at 700px. They match, except for the agreed changes and the filled-in details. Also looked at them at 390px.
+- **Not checked:** real inboxes and email apps, such as Gmail, Outlook and Apple Mail. These can show emails differently from a browser. The full F1 to F16 checks were not rerun.
+**Cleanup:** deleted the scripts and screenshots. The test API stopped by itself.
+**Decisions:** "Email templates" in `docs/DECISIONS.md` (30 Nov 2026).
+**Plan check:** no boxes changed.
+**Git:** committed and pushed to main: `Add profile, Assistant, error pages and emails`.
+**Next:** commit and push once the user agrees. Then start F9 after the PT-18 answer.
+
+### 2026-11-30 · Muhammad Yahya (git user) · F14, F15 and part of F16
+
+**Asked:** build F14 and F15, then continue with F16 without repeating every test. Add 3 HTML emails, but they arrived cut off.
+**Done:** no new tables, migrations, columns or packages.
+- **F14:** `GET /users/me` also returns the phone, status, approval date and last active time. `PATCH /users/me` saves the name and phone. My profile has the Account, "Your details" and Change password cards.
+- **F15:** `POST /assistant/messages` (`routes/chat.py`, `assistant_service.py`, `core/rate_limit.py`, `app/llm/`), and the chat in `features/assistant/`. The chat is kept in the open page while the user moves between pages. Added `GROQ_API_KEY` to `.env.example`.
+- **F16:** GL-06 and GL-11, the offline banner with "Back online", and "Still loading" after 10 seconds. `useLoad` passes first-load server errors to `ErrorBoundary`. GL-05 and the splash screen now use shared components.
+- **Fixed:** when the API crashed, its 500 reply had no CORS headers, so the browser reported a lost connection. `ServerErrorMiddleware` fixes this.
+**Verified by Claude Code:**
+- **F14 and F15 API:** all 35 checks passed, using Supabase's PostgreSQL and temporary copies of the migrated tables. They cover 401, 403 and 422, fields that cannot be changed, no logging, what is sent to the AI, live permissions, refusals, 11 kinds of bad AI reply, no connection or key, the rate limit, and saving no chats. A local server stood in for Groq, with a made-up key.
+- **F14 and F15 browser:** all 330 checks passed. Layout: 220 checks at the 3 desktop and 8 mobile sizes, covering 13 states and the Assistant button on 7 pages. Flows: 110 checks on desktop, phone and in Edge. There were no page errors.
+- **F16:** all 5 API checks and 130 browser checks passed at the same sizes, using Chromium. The browser checks used a faked API and real 10-second waits. A browser also read a real API crash as a 500. They include a short chat check on the final build, GL-05 and the splash screen. The only page messages were the expected ones from forced errors.
+- **Compared by eye:** AC-01, CH-01 to CH-07, GL-05, GL-06, GL-07, GL-11 and GL-13. They match, except for the approved changes and sample values. Looked at a selection of mobile states; the rest only had the automatic checks. GL-01's PNG was taken during its animation, so its final state could not be compared.
+- **Not checked:** real Groq replies, so how well it answers and refuses is not known. Also real emails, real phones, Safari, Firefox, several users at once, a before-and-after comparison of the other screens, and the full F1 to F8 checks. The F14 and F15 checks ran before F16 was added. After that, only the short chat check and the profile page's loading were checked again.
+**Cleanup:** the test servers stopped by themselves. Deleted the scripts, builds and screenshots. The user's Groq key is only in the ignored `.env`, and was not used.
+**Decisions:** the F16 answers, and the F14 to F16 details, are in `docs/DECISIONS.md`.
+**Plan check:** F14 is done. F15 has one box open: real replies and the designed examples. F16 has three open: the GL-13 patient loader, the unsaved-changes dialog and the final check.
+**Git:** committed and pushed to main: `Add profile, Assistant, error pages and emails`.
+**Next:** replace the Groq key. Commit once the user agrees, then start F9 after the PT-18 answer.
+
 ### 2026-11-30 · Muhammad Yahya (git user) · F14 to F16 answers
 
 **Asked:** answered the F14 to F16 questions, and asked how the Assistant's memory will work before it is built.
@@ -77,7 +133,7 @@ Copy this block for each new entry, newest first.
 - None of the pages read has a list of supported countries or mentions Pakistan. Part of the services agreement was only read as a summary, and Groq's terms of use were not read.
 **Decisions:** "F14 to F16 answers, 30 Nov 2026" in `docs/DECISIONS.md`.
 **Plan check:** no boxes ticked. The plan now has the new build order and the F14 and F15 changes.
-**Git:** committed with the password icon fix: `Hide Edge's extra password button`. Not pushed.
+**Git:** committed and pushed to main with the password icon fix: `Hide Edge's extra password button`.
 **Next:** get the go-ahead, then build F14, followed by F15.
 
 ### 2026-11-30 · Muhammad Yahya (git user) · Password icon fix, F14 and F15 planning
@@ -95,7 +151,7 @@ Copy this block for each new entry, newest first.
 **Cleanup:** deleted the scripts, builds and screenshots. The test server stopped by itself, and the user's servers were not touched.
 **Decisions:** none yet.
 **Plan check:** no change.
-**Git:** committed: `Hide Edge's extra password button`. Not pushed.
+**Git:** committed and pushed to main: `Hide Edge's extra password button`.
 **Next:** commit the fix once the user agrees. Get the F14 and F15 answers and a go-ahead, then build F14 first.
 
 ### 2026-11-30 · Muhammad Yahya (git user) · F8 wrap-up

@@ -59,9 +59,9 @@ def forgot_password(
     details: ForgotPasswordIn, session: DbSession, background: BackgroundTasks
 ) -> None:
     """Gives the same reply whether or not the email is registered."""
-    link = password_service.create_reset_link(session, details.email)
-    if link:
-        background.add_task(email_service.send_reset_email, details.email, link)
+    reset = password_service.create_reset_link(session, details.email)
+    if reset:
+        background.add_task(email_service.send_reset_email, details.email, *reset)
 
 
 @router.post("/reset-password/check")

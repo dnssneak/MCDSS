@@ -1,6 +1,7 @@
 """Registration requests and decisions, for the Head Radiologist (UC-04, SFR-017)."""
 
 import uuid
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, BackgroundTasks, Depends
 
@@ -28,7 +29,13 @@ def approve(
     user_id: uuid.UUID, head: CurrentHead, session: DbSession, background: BackgroundTasks
 ) -> None:
     user = registration_service.approve(session, head, user_id)
-    background.add_task(email_service.send_approval_email, user.email, user.full_name)
+    background.add_task(
+        email_service.send_approval_email,
+        user.email,
+        user.full_name,
+        head.full_name,
+        user.approved_at,
+    )
 
 
 @router.post("/{user_id}/reject", status_code=204)
@@ -39,7 +46,12 @@ def reject(
     session: DbSession,
     background: BackgroundTasks,
 ) -> None:
-    user = registration_service.reject(session, head, user_id, details.reason)
+    user, sent_at = registration_service.reject(session, head, user_id, details.reason)
     background.add_task(
-        email_service.send_rejection_email, user.email, user.full_name, details.reason
+        email_service.send_rejection_email,
+        user.email,
+        user.full_name,
+        details.reason,
+        sent_at,
+        datetime.now(UTC),
     )

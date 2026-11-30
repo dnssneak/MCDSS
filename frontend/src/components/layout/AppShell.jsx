@@ -1,8 +1,10 @@
-// Layout for signed-in pages: the sidebar or phone menu, the page and the sign-out dialog (GL-03).
+// Layout for signed-in pages: the sidebar or phone menu, the page, the Assistant and the
+// sign-out dialog (GL-03).
 import { LogOut } from "lucide-react";
 import { useCallback, useState } from "react";
 import { Outlet } from "react-router";
 import useAuth from "../../auth/useAuth.js";
+import Assistant from "../../features/assistant/Assistant.jsx";
 import { SMALL_ICON } from "../ui/iconProps.js";
 import Modal from "../ui/Modal.jsx";
 import MobileMenu from "./MobileMenu.jsx";
@@ -25,6 +27,7 @@ export default function AppShell() {
     <div className="mc-shell">
       <Sidebar user={user} onSignOut={askToSignOut} />
       <Outlet context={{ openMenu }} />
+      <Assistant />
       {menuOpen && <MobileMenu user={user} onSignOut={askToSignOut} onClose={closeMenu} />}
       {confirming && (
         <Modal

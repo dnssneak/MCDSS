@@ -10,14 +10,14 @@ from app.core.tokens import TokenType, create_token, matches_password, read_user
 from app.models import AppUser
 
 
-def create_reset_link(session: Session, email: str) -> str | None:
-    """Returns None if no account uses this email."""
+def create_reset_link(session: Session, email: str) -> tuple[str, str] | None:
+    """Returns the user's name and the link, or None if no account uses this email."""
     user = session.scalar(select(AppUser).where(AppUser.email == email))
     if user is None:
         return None
     # After "#", the token is not sent to web servers, so it stays out of their logs.
     token = create_token(user, TokenType.RESET)
-    return f"{get_settings().frontend_origin}/reset-password#{token}"
+    return user.full_name, f"{get_settings().frontend_origin}/reset-password#{token}"
 
 
 def get_reset_user(session: Session, token: str, lock: bool = False) -> AppUser:

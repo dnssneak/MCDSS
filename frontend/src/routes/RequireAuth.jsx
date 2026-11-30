@@ -4,7 +4,10 @@ import { AdminCountsProvider } from "../auth/AdminCounts.jsx";
 import { END } from "../auth/AuthContext.jsx";
 import SessionWarning from "../auth/SessionWarning.jsx";
 import useAuth from "../auth/useAuth.js";
+import { ConnectionProvider } from "../components/layout/ConnectionProvider.jsx";
 import SplashScreen from "../components/ui/SplashScreen.jsx";
+import { AssistantProvider } from "../features/assistant/AssistantContext.jsx";
+import ErrorBoundary from "../features/errors/ErrorBoundary.jsx";
 
 export default function RequireAuth() {
   const { status, reason } = useAuth();
@@ -17,7 +20,13 @@ export default function RequireAuth() {
   }
   return (
     <AdminCountsProvider>
-      <Outlet />
+      <AssistantProvider>
+        <ConnectionProvider>
+          <ErrorBoundary pathname={pathname}>
+            <Outlet />
+          </ErrorBoundary>
+        </ConnectionProvider>
+      </AssistantProvider>
       <SessionWarning />
     </AdminCountsProvider>
   );

@@ -2,6 +2,8 @@
 
 /* Button */
 .fab { position: fixed; right: var(--space-6); bottom: var(--space-6); z-index: 6; display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; padding: 0; border: 0; border-radius: var(--radius-full); background: var(--primary-strong); color: var(--on-primary); box-shadow: 0 6px 16px rgba(4, 108, 108, 0.28); cursor: pointer; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease; }
+/* Room to scroll the last button on a page clear of the Assistant button */
+.mc-shell:has(> .fab, > .chat-dock) .mc-content { padding-bottom: 108px; }
 .fab:hover { background: var(--primary-stronger); transform: translateY(-2px) scale(1.04); box-shadow: 0 10px 22px rgba(4, 108, 108, 0.36); }
 .fab:active { transform: scale(0.96); }
 .fab .mc-icon { width: 30px; height: 30px; }

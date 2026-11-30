@@ -7,15 +7,19 @@ import { getRegistrations } from "../../../api/registrations.js";
 import { useAdminCounts } from "../../../auth/AdminCounts.jsx";
 import EmptyState from "../../../components/ui/EmptyState.jsx";
 import LoadError from "../../../components/ui/LoadError.jsx";
+import StillLoading from "../../../components/ui/StillLoading.jsx";
 import TopLoader from "../../../components/ui/TopLoader.jsx";
 import useLoad from "../../../hooks/useLoad.js";
 import RegistrationDrawer from "./RegistrationDrawer.jsx";
 import RegistrationTable from "./RegistrationTable.jsx";
 import { REGISTRATION_TABS } from "./registrationTabs.js";
 
-export default function RegistrationList({ status }) {
+// The first list is the page's main data. If another tab fails, the page stays open.
+export default function RegistrationList({ status, isFirst }) {
   const load = useCallback(() => getRegistrations(status), [status]);
-  const { data: registrations, error, loading, reload } = useLoad(load);
+  const { data: registrations, error, loading, slow, reload } = useLoad(load, {
+    isPage: isFirst,
+  });
   const { refreshCounts } = useAdminCounts();
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedId = searchParams.get("request");
@@ -35,6 +39,7 @@ export default function RegistrationList({ status }) {
       {(registrations || loading) && (
         <div className="mc-table-wrap" aria-busy={loading}>
           {loading && <TopLoader />}
+          {slow && <StillLoading onRetry={reload} />}
           {registrations?.length > 0 && (
             <RegistrationTable
               registrations={registrations}

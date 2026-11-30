@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     frontend_origin: str = "http://localhost:5173"
     gmail_address: str = ""
     gmail_app_password: SecretStr = SecretStr("")
+    groq_api_key: SecretStr = SecretStr("")
 
     @property
     def sqlalchemy_url(self) -> str:

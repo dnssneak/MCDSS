@@ -9,14 +9,22 @@ from app.api.routes import (
     admin_radiologists,
     admin_registrations,
     auth,
+    chat,
     dashboard,
     health,
     users,
 )
 from app.core.config import get_settings
-from app.core.errors import AppError, handle_app_error, handle_validation_error
+from app.core.errors import (
+    AppError,
+    ServerErrorMiddleware,
+    handle_app_error,
+    handle_validation_error,
+)
 
 app = FastAPI(title="MCDSS API")
+# The last one added runs first, so this one runs inside the CORS middleware.
+app.add_middleware(ServerErrorMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[get_settings().frontend_origin],
@@ -33,3 +41,4 @@ app.include_router(dashboard.router)
 app.include_router(admin_registrations.router)
 app.include_router(admin_radiologists.router)
 app.include_router(admin_activity.router)
+app.include_router(chat.router)
