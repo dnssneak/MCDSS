@@ -40,6 +40,16 @@ PERMISSION_GROUPS: dict[str, dict[Action, str]] = {
     },
 }
 
+# Off for a newly approved radiologist until the Head Radiologist turns them on (DECISIONS.md,
+# 2 Dec 2026). The Head Radiologist's own permissions are always on.
+OFF_BY_DEFAULT = frozenset(
+    {
+        Action.REQUEST_PATIENT_UPDATES,
+        Action.REQUEST_PATIENT_DELETIONS,
+        Action.REQUEST_CHEST_XRAY_DELETIONS,
+    }
+)
+
 PERMISSION_NAMES = {
     action: name for group in PERMISSION_GROUPS.values() for action, name in group.items()
 }

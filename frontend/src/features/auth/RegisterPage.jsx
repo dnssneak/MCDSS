@@ -1,16 +1,19 @@
-// AU-08 to AU-10 Register for access (UC-02, SFR-001).
+// AU-08 to AU-10 Register for access (UC-02, SFR-001), then the email code step.
 import { Lock } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
-import { register } from "../../api/auth.js";
+import { sendRegistrationCode } from "../../api/auth.js";
 import AuthLayout from "../../components/layout/AuthLayout.jsx";
 import Alert from "../../components/ui/Alert.jsx";
 import PasswordStrength from "../../components/ui/PasswordStrength.jsx";
+import SplashScreen from "../../components/ui/SplashScreen.jsx";
 import SubmitButton from "../../components/ui/SubmitButton.jsx";
 import TextField from "../../components/ui/TextField.jsx";
 import useForm from "../../hooks/useForm.js";
+import useWelcomeSplash from "../../hooks/useWelcomeSplash.js";
 import { meetsEveryRule } from "../../lib/passwordRules.js";
-import { getEmailError, getMatchError } from "../../lib/validators.js";
+import { getEmailError, getLicenseError, getMatchError } from "../../lib/validators.js";
+import EmailCodeStep from "./EmailCodeStep.jsx";
 import RegistrationSent from "./RegistrationSent.jsx";
 
 // Field names match the API, so its errors can be shown under the right field.
@@ -19,7 +22,9 @@ const EMPTY = { full_name: "", email: "", license_number: "", password: "", conf
 const validate = (values) => ({
   full_name: values.full_name.trim() ? undefined : "Enter your full name.",
   email: getEmailError(values.email),
-  license_number: values.license_number.trim() ? undefined : "Enter your licence number.",
+  license_number: values.license_number.trim()
+    ? getLicenseError(values.license_number)
+    : "Enter your licence number.",
   // The rules card already shows what is missing, so there is no message (AU-09).
   password: !meetsEveryRule(values.password),
   confirmation: getMatchError(values.password, values.confirmation),
@@ -28,21 +33,42 @@ const validate = (values) => ({
 export default function RegisterPage() {
   const [sent, setSent] = useState(null);
   const [failure, setFailure] = useState(null);
+  const [codeFor, setCodeFor] = useState(null);
   const { values, errors, field, submit, busy, setErrors } = useForm(EMPTY);
+  const welcome = useWelcomeSplash();
+
+  // Errors from either step show on this form. One registration per email (DECISIONS.md).
+  function showRefusal(error) {
+    setCodeFor(null);
+    if (error.code === "EMAIL_EXISTS") setFailure(error);
+    else if (error.fields) setErrors(error.fields);
+    else setFailure(error);
+  }
 
   async function send({ confirmation: _, ...details }) {
     setFailure(null);
     try {
-      await register(details);
-      setSent({ name: details.full_name.trim(), email: details.email.trim(), at: new Date() });
+      await sendRegistrationCode(details);
+      setCodeFor(details);
     } catch (error) {
-      if (error.code === "EMAIL_EXISTS") setFailure(error);
-      else if (error.fields) setErrors(error.fields);
-      else setFailure(error);
+      showRefusal(error);
     }
   }
 
+  if (welcome) return <SplashScreen />;
   if (sent) return <RegistrationSent {...sent} />;
+  if (codeFor) {
+    return (
+      <EmailCodeStep
+        details={codeFor}
+        onSent={() =>
+          setSent({ name: codeFor.full_name.trim(), email: codeFor.email.trim(), at: new Date() })
+        }
+        onRefused={showRefusal}
+        onBack={() => setCodeFor(null)}
+      />
+    );
+  }
 
   const emailTaken = failure?.code === "EMAIL_EXISTS";
   const emailField = field("email");
@@ -85,7 +111,13 @@ export default function RegisterPage() {
             emailField.onChange(event);
           }}
         />
-        <TextField {...field("license_number")} label="Licence number" maxLength={100} />
+        <TextField
+          {...field("license_number")}
+          label="Licence number"
+          placeholder="LN-XXX"
+          autoCapitalize="characters"
+          maxLength={20}
+        />
         <TextField
           {...field("password")}
           label="Password"

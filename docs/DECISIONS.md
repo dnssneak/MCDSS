@@ -51,6 +51,96 @@ Decided by the person running the session (git user Muhammad Yahya).
 - **One empty dashboard card:** keep the card and show a short message, such as "No chest X-rays yet". RD-02 and AD-02 stay as designed.
 - **A view permission is off:** the API leaves out that data, the dashboard hides its cards, and the others fill the space. View patients controls My patients and Recently added patients. View clinical records controls Clinical records this week. View chest X-rays controls both X-ray cards. Radiologists always see their own change requests. Names still appear in X-ray and change request rows when View patients is off. RD-02 needs View patients to be on.
 
+### Registration safeguards, 2 Dec 2026
+Decided by the person running the session (git user Muhammad Yahya).
+- **No SRDS changes** for these safeguards, and **no third-party sign-in** (Google, GitHub and so on). Single sign-on with a hospital's own identity system can be mentioned as future work.
+- **One registration per email, not per device** (user, 2 Dec 2026, replaces the per-browser lock built earlier that day): each email can be registered only once, and the same device can register other emails. The email must be unique in `app_user`, and a taken email shows AU-10 before any code is sent. The per-browser lock and its cookie were removed.
+- **Email check by one-time code (OTP):** the user registers, then proves the email with a code. Only then does the request reach the Head Radiologist's list. Supabase Auth makes and checks the code, so nothing about it is stored in MCDSS's tables.
+  - **Agreed with the user:** a 6-digit code that works for 10 minutes, with "Send the code again" after 60 seconds. The code screen uses the AU-13 style, because there is no design for it.
+  - **MCDSS sends the code email (user, 2 Dec 2026, Q3 option A, replaces Supabase sending it):** Supabase's admin `generate_link` returns the code without emailing it. The backend then sends it through Gmail, in the shared layout with the attached logo.
+  - **How it works:**
+    - `POST /auth/register/code` checks that the email is not taken and allows one code a minute for each email. It gets the code from Supabase and emails it.
+    - `POST /auth/register` takes the same details plus the code. Supabase checks the code, and only then is the pending account created.
+    - Errors: `WRONG_CODE` (400, shown under the field), `CODE_SENT_RECENTLY` (429), `EMAIL_CODE_UNAVAILABLE` (503).
+  - **Setup:**
+    - `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in `.env`. The secret key stays on the server only, and is sent only in the `apikey` header. An older `service_role` key also works.
+    - In Supabase, the email code length set to 6 and its expiry to 600 seconds.
+    - Custom SMTP and the Supabase email templates are no longer needed.
+  - **Side effect:** Supabase lists each email that asks for a code under Authentication > Users. These are Supabase's own records, not MCDSS tables.
+  - **Details Claude Code chose:** "Change your details" keeps the form's values. The Supabase client uses Python's standard library, so there is no new package.
+
+### Only one Head Radiologist, 2 Dec 2026
+Decided by the person running the session (git user Muhammad Yahya): **MCDSS has exactly one Head Radiologist. Never create a second one**, not even for tests, seed data or checks. Use radiologist accounts, or the existing Head, instead.
+- **Database:** migration `0017` adds the partial unique index `uq_app_user_one_head` (at most one row with the `HEAD_RADIOLOGIST` role). Any second Head is refused, whatever creates it. This was checked with a rolled-back insert.
+- **App:** registration only ever creates radiologists, and `seed_head_radiologist` does nothing if a Head exists.
+- **Tests:** checks that need a Head use temporary tables with their own single Head, or the real one.
+
+### Welcome splash and test radiologists, 2 Dec 2026
+Decided by the person running the session (git user Muhammad Yahya).
+- **Welcome splash:** the GL-01 splash shows for 6 seconds (the user asked for 5 to 7) every time the sign-in or register page opens. That includes moving between them and arriving after signing out. Signed-in users who open the sign-in page go straight to their dashboard. The code is `hooks/useWelcomeSplash.js` (`WELCOME_SPLASH_MS`).
+- **Test radiologists:** the earlier radiologist accounts (alijutt, Ayan, zesty) and the whole activity log about them were cleared. Seven test radiologists with `@example.com` addresses and licences LN-101 to LN-107 were added through the app's services:
+  - **Approved:** Sana Malik, Bilal Ahmed (every permission on) and Nadia Iqbal (X-ray uploads, the Assistant and the request permissions off).
+  - **Pending:** Omar Farooq and Hina Qureshi.
+  - **Rejected:** Usman Ghani.
+  - **Suspended:** Ayesha Siddiqui.
+
+  They share one test password, which the team keeps outside git. The Head Radiologist account is unchanged.
+
+### Banner, loading screen, suspended card, licence numbers and logo, 2 Dec 2026
+Decided by the person running the session (git user Muhammad Yahya), with the approach Claude Code chose where the user left it open.
+- **"Your account is approved" (RD-02) shows only once:** on the first dashboard view after a radiologist's first sign-in, with an X to close it. It never comes back: not on later sign-ins, other devices, refreshes or later visits.
+  - **Approach (Claude Code's choice):** no new column. `ClinicianDashboard.lastAccessed` is empty only before the first sign-in, so `POST /auth/login` returns `show_approval_notice` before it records the visit. Refreshed sessions never have it.
+  - **No migration needed:** every existing approved radiologist had already signed in (checked 2 Dec).
+  - This differs from RD-02, which shows the banner whenever there are no patients.
+- **Loading screen (GL-01):** the "Version 1.0" footer is removed. No other screen shows a version. FastAPI's developer-only `/docs` page still shows "0.1.0".
+- **Suspended sign-in (AU-06, replaces the 29 Nov "large red alert"):** a card that replaces the sign-in form, in the same style as the other sign-in screens.
+  - **Layout:** the heading "Account suspended", one line of text, and the standard details box (date and reason) with a 3px left bar in the `--error` token.
+  - **Action:** "Contact the Head Radiologist to restore access.", and one secondary button, "Back to sign in".
+  - **Style:** no new colours, no filled header and no large icon. The app has a light theme only.
+- **Licence numbers:** `LN-` and 3 digits (placeholder `LN-XXX`), trimmed and in capitals before checking and saving.
+  - **Where it is checked:** `LicenseNumber` in `schemas/fields.py`, with the frontend twin `getLicenseError()`.
+  - **Unique:** the API checks before sending a code, and maps the database's unique error to the same 409 `LICENSE_EXISTS`, "This licence number is already registered.", shown under the field.
+  - **Migration `0016`:** adds `uq_app_user_license_number`. It was run on 2 Dec 2026, after the user changed Ayan's licence number from the duplicate LN-005 to LN-006.
+  - **Test accounts:** the seven "Dr Temp …" test accounts with old `LIC-…` numbers were deleted on the user's request, with their own rows.
+  - **Profile:** My profile cannot change the licence number, so no profile check is needed.
+- **Email logo:** the official 128px PNG is hosted in a public Supabase Storage bucket, `email-assets` (`/storage/v1/object/public/email-assets/mcdss-logo.png`, created 2 Dec). Every email links to it over HTTPS (40×40, alt text, `display:block`), so no email carries an attachment. If `SUPABASE_URL` is empty, the logo is attached inline instead, with a matching Content-ID and no file name.
+
+### Permissions, phone numbers and emails, 2 Dec 2026
+Decided by the person running the session (git user Muhammad Yahya).
+- **Request permissions off by default (Q1, option A):** patients have no accounts, so these are radiologists' permissions.
+  - **Which ones:** "Request patient updates", "Request patient deletions" and "Request chest X-ray deletions" (`OFF_BY_DEFAULT` in `core/permissions.py`).
+  - **When they apply:** approving a radiologist links them as off. The Head Radiologist turns them on for each radiologist on AD-14.
+  - **Existing radiologists:** migration `0015` turned them off (run on the shared database on 2 Dec 2026; 11 links changed).
+  - **The Head Radiologist:** their own permissions stay on.
+  - **When F10 and F12 build these actions:** the API refuses them with 403 when the permission is off. The page hides or disables the button and says "This action is not enabled for your account."
+- **Phone numbers (Q2, replaces the D16 rule):** only Pakistani mobile numbers: `03XXXXXXXXX`, or `923XXXXXXXXX` with or without `+`. Nothing else is allowed: no spaces, dashes or other lengths.
+  - **Saved as:** `+923XXXXXXXXX`.
+  - **Where it is checked:** `normalise_phone()` in `schemas/fields.py` is the one backend rule, with `getPhoneError()` as its frontend twin. Only My profile takes a phone number.
+  - **Numbers saved before:** these stay as they are, and must be corrected the next time the profile is saved.
+  - **Detail Claude Code chose:** numbers must be mobiles (`03…`, `923…`), to match the saved `+923…` format.
+- **Emails:** one shared layout (`email_templates/base.html`) and a content file for each email, all sent by the backend through Gmail with the logo attached inline (CID).
+  - **What every email has:** the same greeting ("Dear <name>,"), sign-off ("Regards, MCDSS"), hidden preheader and footer, plus a plain text version built the same way.
+  - **The four emails:**
+    - the registration code;
+    - password reset;
+    - registration approved;
+    - registration rejected.
+    There are no welcome or notification emails.
+  - **Footer contact (Q4):** "contact the Head Radiologist", with no support address.
+
+### Assistant replies, 2 Dec 2026
+Decided by the person running the session (git user Muhammad Yahya). These replace the earlier "Be brief" wording.
+- **Tone:** friendly and natural, like a helpful colleague. Greetings, "How are you?", "Who are you?", thanks and goodbyes get a short, normal reply, then an offer to help.
+- **Length:** answer only what was asked, in one or two short sentences, under 60 words. Steps only for "how do I" questions: at most 5, one action each. Lists have at most 5 points. If more detail could help, the Assistant offers it instead of giving it.
+- **Speed:** the reply should come faster. The prompt now asks for shorter replies, and the permissions are read once per message instead of twice (Claude Code's choice).
+- **Real Groq replies:** the user asked for the checks to use real Groq replies.
+- **How Claude Code applied this (not confirmed separately):**
+  - **Can do now:** each role's guide in `backend/app/llm/guide.py` has a "Can do now" line. Update it with every feature, like "Not available yet".
+  - **Empty help reply:** shows "Happy to help! What would you like to know about MCDSS?" instead of CH-06. Groq sometimes answers thanks with nothing.
+  - **Permission check:** "Use the Assistant" is checked in `assistant_service.reply_to()`, with the same query that builds the prompt. It still returns 403 `ACCESS_DENIED`.
+  - **Refusals:** the fixed refusal texts are unchanged.
+- **Patients, clinical records and chest X-rays (user, 2 Dec 2026):** the Assistant still never asks for or shows patient data. It does answer general questions about how these features work. Until they are built, it says they are "coming soon" and explains how they will work, without steps or buttons. The guide's "Coming soon" section (`backend/app/llm/guide.py`) holds only decided facts from the plan and the designs. It leaves out open decisions, such as the X-ray formats and limits (D2), and tells the Assistant never to name them. Move each part into the role guides when its feature is built.
+
 ### F14 to F16 answers, 30 Nov 2026
 Decided by the person running the session (git user Muhammad Yahya). Where the details differ from a design, these answers win.
 - **Order:** build F14, F15 and the parts of F16 that do not need F9 to F13, without changing how existing features work. Those F16 parts are the 404 and server error pages, the offline banner, and the "taking longer" message. The unsaved-changes dialog and the final check come after F9 to F13.
@@ -62,7 +152,7 @@ Decided by the person running the session (git user Muhammad Yahya). Where the d
   - **Contact address:** left out. The emails only say to contact the Head Radiologist.
   - **University name:** removed from the footer, as on the screens.
 - **Name (D16):** users change their own name in My profile. This changes AC-01: Full name goes above Phone in the Contact card, which is renamed "Your details". One Save button covers both, and the toast says "Your details were saved." The name is removed from the Account card, and so is the "Ask the Head Radiologist" sentence. The name is required, up to 100 characters, as on the registration form. The new name also appears as the person's name on old activity log entries, but names already written in an entry's details do not change. Profile changes are not logged, so the old name is not kept.
-- **Phone (D16):** stored in `AppUser.phone`. It can be empty. Otherwise it must have 7 to 15 digits. Spaces, hyphens and a `+` at the start are allowed.
+- **Phone (D16):** stored in `AppUser.phone`. It can be empty. The format rule was replaced on 2 Dec 2026 (see "Permissions, phone numbers and emails").
 - **Last sign-in (part of D19):** My profile shows "Last active" instead, which is the last sign-in or dashboard visit (`ClinicianDashboard.lastAccessed`).
 - **Assistant provider (D1):** Groq, using `openai/gpt-oss-120b` as recommended, behind a small adapter so it can be swapped. The API key is only in the server's `.env`.
 - **What the Assistant does:** it helps radiologists and the Head Radiologist understand, find and use MCDSS, including someone new to it. It can explain why a user cannot do something, such as a permission the Head Radiologist has turned off.

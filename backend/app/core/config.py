@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     gmail_address: str = ""
     gmail_app_password: SecretStr = SecretStr("")
     groq_api_key: SecretStr = SecretStr("")
+    # Supabase Auth sends and checks the registration email codes (DECISIONS.md).
+    supabase_url: str = ""
+    supabase_secret_key: SecretStr = SecretStr("")  # server only: it can manage every account
 
     @property
     def sqlalchemy_url(self) -> str:

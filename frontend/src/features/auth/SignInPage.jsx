@@ -10,8 +10,10 @@ import SplashScreen from "../../components/ui/SplashScreen.jsx";
 import SubmitButton from "../../components/ui/SubmitButton.jsx";
 import TextField from "../../components/ui/TextField.jsx";
 import useForm from "../../hooks/useForm.js";
+import useWelcomeSplash from "../../hooks/useWelcomeSplash.js";
 import { getEmailError } from "../../lib/validators.js";
 import SignInAlert from "./SignInAlert.jsx";
+import SuspendedAlert from "./SuspendedAlert.jsx";
 
 const validate = ({ email, password }) => ({
   email: getEmailError(email),
@@ -23,8 +25,10 @@ export default function SignInPage() {
   const location = useLocation();
   const [signInError, setSignInError] = useState(null);
   const { field, submit, busy, setValues } = useForm({ email: "", password: "" });
+  const welcome = useWelcomeSplash();
 
-  if (status === "loading") return <SplashScreen />;
+  // Signed-in users go straight to their dashboard, without the welcome splash.
+  if (status === "loading" || (welcome && status !== "signedIn")) return <SplashScreen />;
   // Back to the page they asked for, or to their dashboard.
   if (status === "signedIn") return <Navigate to={location.state?.from ?? "/dashboard"} replace />;
 
@@ -40,6 +44,18 @@ export default function SignInPage() {
   }
 
   const error = signInError ?? endError;
+  // AU-06 replaces the form, so the user reads it before trying again.
+  if (error?.code === "ACCOUNT_SUSPENDED") {
+    const back = () => {
+      setSignInError(null);
+      dismissEnd();
+    };
+    return (
+      <AuthLayout>
+        <SuspendedAlert error={error} onBack={back} />
+      </AuthLayout>
+    );
+  }
   return (
     <AuthLayout>
       <form className="mc-auth__card" onSubmit={submit(validate, send)} noValidate>

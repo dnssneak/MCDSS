@@ -213,6 +213,7 @@ UC-05 (team approval rule). Screens: PT-10 to PT-14, XR-16, AD-17 to AD-22. Pati
 - [ ] Head sees requests in AD-17; detail (AD-19) shows old and new values or what will be removed.
 - [ ] Approve applies the change (or hard-deletes the record); reject needs a reason, shown on PT-14.
 - [ ] Radiologists cannot change a patient directly through the API (403).
+- [ ] The three request permissions are off by default (`docs/DECISIONS.md`, 2 Dec 2026). With one off, the API refuses that request (403), and the page hides or disables the button and says "This action is not enabled for your account."
 
 Check the X-ray deletion flow when F12 and F13 are built.
 

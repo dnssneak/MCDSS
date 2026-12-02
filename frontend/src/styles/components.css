@@ -137,6 +137,7 @@
 .mc-alert strong { display: block; font-weight: 600; }
 .mc-alert p { margin: 0; }
 .mc-alert > div { min-width: 0; }
+.mc-alert__dismiss { flex: none; margin: -6px -8px -6px auto; }
 .mc-alert--info { background: var(--info-tint); border-color: var(--info); }
 .mc-alert--info .mc-icon { color: var(--info); }
 .mc-alert--success { background: var(--success-tint); border-color: var(--success); }

@@ -53,7 +53,7 @@ export default function DetailsCard({ profile }) {
           label="Phone"
           type="tel"
           autoComplete="tel"
-          maxLength={30}
+          maxLength={13}
         />
       </div>
       <div className="mc-card__foot">

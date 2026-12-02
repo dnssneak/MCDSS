@@ -15,11 +15,22 @@ const signedOut = (reason, error) => ({ status: "signedOut", user: null, reason,
 export function AuthProvider({ children }) {
   const [auth, setAuth] = useState(LOADING);
 
+  // A refreshed session never has the approval banner, so it cannot come back after a reload.
   const startSession = useCallback((session) => {
     setAccessToken(session.access_token);
     recordActivity();
-    setAuth({ status: "signedIn", user: session.user });
+    setAuth({
+      status: "signedIn",
+      user: session.user,
+      approvalNotice: Boolean(session.show_approval_notice),
+    });
   }, []);
+
+  // The dashboard takes the banner once, so it does not show again in this session.
+  const takeApprovalNotice = useCallback(
+    () => setAuth((current) => ({ ...current, approvalNotice: false })),
+    [],
+  );
 
   const endSession = useCallback((reason, error) => {
     setAccessToken(null);
@@ -75,8 +86,17 @@ export function AuthProvider({ children }) {
   }, [startSession, signOut, endSession]);
 
   const value = useMemo(
-    () => ({ ...auth, signIn, signOut, startSession, endSession, updateUser, dismissEnd }),
-    [auth, signIn, signOut, startSession, endSession, updateUser, dismissEnd],
+    () => ({
+      ...auth,
+      signIn,
+      signOut,
+      startSession,
+      endSession,
+      updateUser,
+      dismissEnd,
+      takeApprovalNotice,
+    }),
+    [auth, signIn, signOut, startSession, endSession, updateUser, dismissEnd, takeApprovalNotice],
   );
   return <AuthContext value={value}>{children}</AuthContext>;
 }

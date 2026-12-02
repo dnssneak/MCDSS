@@ -5,6 +5,7 @@ import re
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
+from app.core.permissions import Action
 from app.core.rate_limit import RateLimiter
 from app.llm import groq
 from app.llm.prompt import REPLY_SCHEMA, ReplyKind, build_messages
@@ -29,9 +30,15 @@ REFUSALS = {
     ),
     ReplyKind.OFF_TOPIC: "I can only help you use MCDSS.",
 }
+EMPTY_HELP = "Happy to help! What would you like to know about MCDSS?"
 
 
 def reply_to(session: Session, user: AppUser, details: AssistantMessageIn) -> AssistantReplyOut:
+    # Read for every question, so a permission change applies at once. One query serves both the
+    # permission check and the prompt, because each database round trip delays the reply.
+    allowed = get_allowed_actions(session, user.user_id)
+    if Action.USE_ASSISTANT not in allowed:
+        raise AppError(403, "ACCESS_DENIED", "You do not have permission to do this.")
     if not limiter.allow(user.user_id):
         raise _unavailable(429, "TOO_MANY_MESSAGES")
 
@@ -40,8 +47,6 @@ def reply_to(session: Session, user: AppUser, details: AssistantMessageIn) -> As
     if any(RECORD_ID.search(text) for text in texts):
         return _refuse(ReplyKind.PATIENT_DETAILS)  # nothing is sent to the AI
 
-    # Read for every question, so the Assistant always knows the user's current access.
-    allowed = get_allowed_actions(session, user.user_id)
     messages = build_messages(user.role, allowed, history, details.message)
     session.rollback()  # frees the database connection while waiting for the AI
     try:
@@ -54,9 +59,8 @@ def reply_to(session: Session, user: AppUser, details: AssistantMessageIn) -> As
         return _refuse(kind)  # the AI's own words are never shown
     if RECORD_ID.search(reply):
         return _refuse(ReplyKind.PATIENT_DETAILS)
-    if not reply:
-        raise _unavailable(503, "ASSISTANT_UNAVAILABLE")
-    return AssistantReplyOut(kind=kind, reply=reply[:MAX_ANSWER])
+    # The AI sometimes answers thanks or a greeting with nothing, which is not an error.
+    return AssistantReplyOut(kind=kind, reply=reply[:MAX_ANSWER] or EMPTY_HELP)
 
 
 def _refuse(kind: ReplyKind) -> AssistantReplyOut:

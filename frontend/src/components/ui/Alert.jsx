@@ -1,5 +1,6 @@
-// Message box. The title is optional. Only problems interrupt screen readers.
-import { CircleAlert } from "lucide-react";
+// Message box. The title is optional, and so is the dismiss button. Only problems interrupt
+// screen readers.
+import { CircleAlert, X } from "lucide-react";
 import { SMALL_ICON } from "./iconProps.js";
 
 export default function Alert({
@@ -7,6 +8,7 @@ export default function Alert({
   icon: Icon = CircleAlert,
   iconProps = SMALL_ICON,
   title,
+  onDismiss,
   children,
 }) {
   const quiet = tone === "info" || tone === "success";
@@ -17,6 +19,16 @@ export default function Alert({
         {title && <strong>{title}</strong>}
         {children && <p>{children}</p>}
       </div>
+      {onDismiss && (
+        <button
+          className="mc-btn mc-btn--ghost mc-btn--icon mc-btn--sm mc-alert__dismiss"
+          type="button"
+          aria-label="Dismiss"
+          onClick={onDismiss}
+        >
+          <X {...SMALL_ICON} />
+        </button>
+      )}
     </div>
   );
 }

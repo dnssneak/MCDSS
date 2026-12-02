@@ -13,22 +13,22 @@ The team works one person at a time. This file is committed together with the co
 | # | Phase 1 feature (see docs/PHASE-1-PLAN.md) | Status | Last touched |
 | --- | --- | --- | --- |
 | F0 | Project setup and tooling | Done | 2026-11-29 |
-| F1 | Sign in, sign out, sessions, role routing | Done | 2026-11-29 |
-| F2 | Registration and account states | Done | 2026-11-29 |
-| F3 | Password recovery and change password | Done | 2026-11-29 |
+| F1 | Sign in, sign out, sessions, role routing | Done (suspended card redesigned 2 Dec) | 2026-12-02 |
+| F2 | Registration and account states | Done; email code (OTP) and licence rules added 2 Dec | 2026-12-02 |
+| F3 | Password recovery and change password | Done (emails redesigned 2 Dec) | 2026-12-02 |
 | F4 | Head Radiologist: registrations | Done | 2026-11-29 |
 | F5 | Head Radiologist: radiologists, suspend, reactivate | Done | 2026-11-29 |
-| F6 | Head Radiologist: permissions | Built; check each permission with its feature (F9 to F15) | 2026-11-29 |
+| F6 | Head Radiologist: permissions | Built; request permissions off by default (2 Dec); check each permission with its feature (F9 to F15) | 2026-12-02 |
 | F7 | Activity log | Built; check each patient action with its feature (F9 to F13) | 2026-11-29 |
-| F8 | Dashboards (Radiologist and Head) | Built; check each count and list with its feature (F9 to F13) | 2026-11-30 |
+| F8 | Dashboards (Radiologist and Head) | Built; approval banner shows once (2 Dec); check each count and list with its feature (F9 to F13) | 2026-12-02 |
 | F9 | Patients: add, list, search, view | Not started | |
 | F10 | Patient change requests and Head approval | Not started | |
 | F11 | Clinical records | Not started | |
 | F12 | Chest X-ray upload and validation | Not started | |
 | F13 | Chest X-ray list and viewer | Not started | |
-| F14 | My profile | Done | 2026-11-30 |
-| F15 | Assistant (chatbot) | Built; real Groq replies not checked; update the guide and examples with F9 to F13 | 2026-11-30 |
-| F16 | Global states and error pages | In progress; unsaved-changes dialog, GL-13 patient loader and final check come with or after F9 to F13 | 2026-11-30 |
+| F14 | My profile | Done (phone rule changed 2 Dec) | 2026-12-02 |
+| F15 | Assistant (chatbot) | Built; real Groq replies checked; update the guide and examples with F9 to F13 | 2026-12-02 |
+| F16 | Global states and error pages | In progress; welcome splash added (2 Dec); unsaved-changes dialog, GL-13 patient loader and final check come with or after F9 to F13 | 2026-12-02 |
 | F17 | Hardening, seed data, deployment dry run | Not started | |
 
 Status values: Not started, In progress, Blocked (say on what), Done (all acceptance criteria met and verified by Claude Code).
@@ -37,8 +37,9 @@ Status values: Not started, In progress, Blocked (say on what), Done (all accept
 
 List anything Claude Code asked that has not been answered yet. Remove it once the answer is in `docs/DECISIONS.md`.
 
-- **Groq:** a key is in this computer's `.env`, but it was pasted in the chat, so it needs replacing. Also turn on Zero Data Retention, check the account's limits and confirm that Groq works from Pakistan. Can one real question be sent to check it? Everyone needs their own key in `.env`.
-- **Wrap-up checks:** the last full run was stopped when the user chose to commit first and look at the checks later. What still needs checking is in the 2026-12-01 entry.
+- **Supabase email codes:** registration needs `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in `.env` (Project Settings > API Keys > Secret keys), and in Supabase the code length 6 and expiry 600 seconds. Until then, sending a registration shows "The code could not be sent".
+- **Groq:** a key is in this computer's `.env`, but it was pasted in the chat, so it needs replacing. Also turn on Zero Data Retention. Real replies work from Pakistan (checked 2 Dec). The account allows 8,000 tokens a minute and 1,000 requests a day, which is about 5 messages a minute for everyone together. Everyone needs their own key in `.env`.
+- **Wrap-up checks:** most were done on 2 Dec. The phone and Edge flows were stopped at the user's request; see the 2026-12-02 entry.
 - **PT-18 (D19, needed by F9):** remove "and is recorded in the activity log" (recommended, keeps the rule that the Head's direct deletions are not logged), or keep it and log them?
 - **Number cards on phones (optional, does not block F9):** when an odd number of them fits in two columns, such as 3 with one permission off, there is an empty space beside the last one. This comes from the design's own card grid. Keep it (recommended), or make the last card wider?
 - **Permission changes:** did someone on the team make the two changes on 30 Nov at 00:39? If not, check the radiologists' permissions. Also, can the old test server on port 8010 of this computer be stopped?
@@ -64,6 +65,217 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-02 · Muhammad Yahya (git user) · Wrap-up
+
+**Asked:** commit, wrap up and push all the work from 2 Dec.
+**Done:** updated the status table (F1, F2, F3, F6, F8, F14 and F16).
+- **Checked before committing:** no test files, screenshots, `.env` or secrets (Supabase, Groq or database values, or the test password) in the changes. The largest changed code file is 193 lines. Nothing is outside the scope.
+- **Database:** at `0017`, run on the shared database.
+**Verified by Claude Code:** each change was checked when it was built; see the entries below. The full screen-by-screen checks of every feature were not rerun, at the user's earlier request to keep testing short. The phone flows from 1 Dec are also still not checked.
+**Still open:**
+- the user has not yet confirmed the sample emails in Gmail;
+- replace the Groq key;
+- the Assistant's "How do I add a patient?" check against Groq;
+- the F9 questions.
+**Git:** committed and pushed to main: `Add email codes, licence rules and UI fixes`.
+**Next:** F9 (patients), after the four questions in the 2 Dec `/start` reply. Everyone needs `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in `.env`, and must run `alembic upgrade head` (it is already at `0017` on the shared database).
+
+### 2026-12-02 · Muhammad Yahya (git user) · Only one Head Radiologist
+
+**Asked:** make sure there is only ever one Head Radiologist.
+**Done:** migration `0017_AppUser_one_head_radiologist.py`, a partial unique index on `app_user.role` for `HEAD_RADIOLOGIST`, also declared in the `AppUser` model. **Run on the shared database**, which is at `0017`. No columns changed.
+**Verified by Claude Code:** the index exists, and `alembic check` finds no difference between the models and the database. A second Head inserted directly in SQL, inside a transaction that was rolled back, was refused with `UniqueViolation`. The only Head is Muhammad Yahya Tamimy.
+**Decisions:** "Only one Head Radiologist, 2 Dec 2026" in `docs/DECISIONS.md`. Never create a second Head, even in tests.
+**Git:** not committed.
+**Next:** check the sample emails in Gmail, then commit everything from 2 Dec.
+
+### 2026-12-02 · Muhammad Yahya (git user) · Welcome splash, test radiologists
+
+**Asked:** show the loading screen for 5 to 7 seconds on every visit to the sign-in and register pages. Clear the radiologist records and add test records with meaningful names.
+**Done:**
+- **Splash:** `hooks/useWelcomeSplash.js` keeps the GL-01 splash on screen for 6 seconds, used by `SignInPage` and `RegisterPage`.
+- **Shared database:** deleted alijutt, Ayan and zesty, with 33 permission links, 3 dashboards and all 9 activity log entries about them. Then added seven test radiologists through the app's services (no emails sent), so the log, permissions and pending count (2) are consistent.
+  - **Approved:** Dr Sana Malik, Dr Bilal Ahmed and Dr Nadia Iqbal.
+  - **Pending:** Dr Omar Farooq and Dr Hina Qureshi.
+  - **Rejected:** Dr Usman Ghani.
+  - **Suspended:** Dr Ayesha Siddiqui.
+  - **Details:** licences LN-101 to LN-107, `firstname.lastname@example.com`, and one shared test password given to the user in chat, not in git.
+**Verified by Claude Code:**
+- **Splash, against the user's running dev servers (Chromium, 1280 and 390px):** after a page change, the form appears at 6.0 to 6.5 seconds. Opened directly, it appears at about 7 seconds, including loading the page. There is no sideways scrolling and no page errors. Signing in was not tested, so the seeded accounts' first-sign-in banner is untouched.
+- **Database:** the accounts, statuses, phones, log entries (4 approved, 1 rejected, 1 suspended, 2 permission changes) and the pending count (2) were read back.
+**Decisions:** "Welcome splash and test radiologists, 2 Dec 2026" in `docs/DECISIONS.md`.
+**Git:** not committed.
+**Next:** check the sample emails in Gmail, then commit everything from 2 Dec.
+
+### 2026-12-02 · Muhammad Yahya (git user) · Licence fix, test accounts removed, migration 0016
+
+**Asked:** change Ayan's licence number to LN-006, and delete the temporary test accounts.
+**Done:** in one transaction on the shared database:
+- Ayan's licence number changed from LN-005 to LN-006. This was a direct data fix, so it is not in the activity log.
+- The seven "Dr Temp …" accounts (`temp-check-…@example.com`, `LIC-…`) were deleted, with their own rows: 34 permission links, 1 admin dashboard, and 4 activity log entries made by the fake Head about "Dr Temp Rad". Nothing else pointed to them. The saved pending count was recalculated: 0, which matches.
+- **Migration `0016` was then run.** `uq_app_user_license_number` now exists, and the database is at `0016`.
+**Verified by Claude Code:** read the database afterwards. Three accounts are left: Muhammad Yahya Tamimy (Head, LN-005), alijutt (suspended, LN-002) and Ayan (LN-006). The constraint exists.
+**Decisions:** recorded in "Banner, loading screen, suspended card, licence numbers and logo" in `docs/DECISIONS.md`.
+**Git:** not committed.
+**Next:** check the sample emails in Gmail, then commit everything from 2 Dec.
+
+### 2026-12-02 · Muhammad Yahya (git user) · Banner, loading screen, suspended card, licence, logo
+
+**Asked:**
+- show the approval banner only once;
+- remove the version from the loading screen;
+- redesign the suspended card;
+- add the licence number format and make it unique;
+- show the email logo inline instead of as an attachment.
+**Done:** no new columns or packages.
+- **Banner:** `show_approval_notice` comes from `POST /auth/login` (`dashboard_service.has_visited()`). `AuthContext` keeps it, `FirstUse` shows it once, and `Alert` now has an optional X.
+- **Loading screen:** the version footer and its styles are removed.
+- **Suspended card:** `SuspendedAlert` replaces the form, with a new style in `auth.css`.
+- **Licence:** `LicenseNumber` and `getLicenseError()`, `account_service.check_can_register()` (email and licence), the model is now unique, and migration `0016` is written but **not run**.
+- **Logo:** uploaded to the public Supabase bucket `email-assets`, and `email_templates.get_logo_url()` points to it.
+**Verified by Claude Code:**
+- **Real Supabase, with the user's secret key:** `generate_link` returned a 6-digit code without sending an email. A wrong code got 400, the right code was accepted, and reusing it got 400. The hosted logo answers 200 as a PNG.
+- **Stand-in checks:** 39 of 41 checks passed on temporary tables (with the `0016` constraint added), with stand-ins for Supabase and Gmail, in Chromium.
+  - **Licence:** normalising and the bad formats; 409 before a code is sent; 409 from the database constraint for two requests at once; the email error still separate; the placeholder, inline error and taken message on the form.
+  - **Banner:** first sign-in only (API); in the browser at 1280 and 390px it shows once, not after leaving and returning, a refresh or another device; the X closes it; the Head never gets it.
+  - **Loading screen:** shows no version.
+  - **Suspended card:** at 1280 and 390px it shows the date, reason (line breaks kept) and contact; the accent bar is the `--error` colour; no sideways scrolling; Back to sign in works.
+  - **Emails:** none of the 11 has an image attachment, and the hosted logo loads in the browser.
+  - **The 2 failures** were in the check: "Sign in" also matched "Back to sign in". The screenshots show the card replacing the form.
+- **Compared by eye:** the screenshots of the banner, the suspended card at both sizes, and the code email.
+- **Real Gmail:** one sample code email was sent to the project's Gmail, to confirm the logo shows and there is no attachment. Not yet looked at.
+- **Not checked:** Outlook and real phones.
+**Decisions:** "Banner, loading screen, suspended card, licence numbers and logo, 2 Dec 2026" in `docs/DECISIONS.md`.
+**Git:** not committed.
+**Next:** done in the entry above (LN-006, test accounts deleted, `0016` run).
+
+### 2026-12-02 · Muhammad Yahya (git user) · Request permissions off, phone rule, emails
+
+**Asked:** turn the request permissions off by default, accept only Pakistani mobile numbers, and make every email share one professional layout with a working logo. Answers: Q1 option A, Q2 OK, Q3 option A, Q4 keep "contact the Head Radiologist".
+**Done:** no new tables, columns or packages.
+- **Permissions:** `OFF_BY_DEFAULT` in `core/permissions.py`, used by `assign_default_permissions()`. **Migration `0015` was run on the shared database** and turned off 11 radiologist links. The Head's permissions are unchanged. F10 in the plan now says how the 403 and the "This action is not enabled for your account." note must work.
+- **Phone:** `normalise_phone()` in `schemas/fields.py` and `getPhoneError()` in `validators.js`. Numbers are saved as `+923XXXXXXXXX`. One number saved before does not match, and is left as it is.
+- **Emails:** `email_templates/base.html` and four content files, built by `email_templates.render()` and `plain_text()`. The backend now sends the code email itself.
+  - `email_code_service` gets the code from Supabase's admin `generate_link`, and allows one code a minute for each email.
+  - `send_email()` reports failures.
+  - `SUPABASE_PUBLISHABLE_KEY` is replaced by `SUPABASE_SECRET_KEY`.
+  - `docs/supabase/` was removed, because Supabase no longer sends any email.
+**Verified by Claude Code:**
+- **Stand-in checks:** all 45 checks passed, with stand-ins for Supabase and Gmail and the test API on temporary tables, in Chromium.
+  - **The code email:** sent by the backend, with the secret key in `apikey` only. It has the code, name, expiry, security note, logo (CID, alt text, 40×40), preheader and plain text. A second code within a minute is refused (429), a wrong code gives 400, and the right code gives 201.
+  - **Approval:** the three permissions are off and the other 8 are on. The Head's permissions are all on, the Head can turn one on, and a radiologist gets 403 on permissions.
+  - **Phone:** 4 accepted formats saved correctly, and 6 refused (422). On the profile at 1280 and 390px, the inline error shows and the saved number reads `+923001234567`.
+  - **All four emails:** each has the shared layout, sign-off, footer, preheader, plain text, no university text and no unfilled placeholders. Each was looked at at 600 and 375px, with no sideways scrolling and the logo loading. A rejection reason keeps its line break and is escaped.
+- **Real Gmail:** one sample of each email was sent to the project's own Gmail, and Gmail accepted all four. How they look in Gmail has not been seen yet.
+- **Not checked:** the real Supabase `generate_link`, because `.env` has no `SUPABASE_SECRET_KEY` yet; Outlook; real phones.
+**Decisions:** "Permissions, phone numbers and emails, 2 Dec 2026" in `docs/DECISIONS.md`. The OTP section and D16 are updated.
+**Git:** not committed.
+**Next:**
+- The user adds `SUPABASE_SECRET_KEY` to `.env` and restarts the backend.
+- Check one real registration, and check the four sample emails in Gmail.
+- Then commit everything from 2 Dec.
+
+### 2026-12-02 · Muhammad Yahya (git user) · One registration per email, not per device
+
+**Asked:** after registering once from their laptop, the user could not register again. The rule should be one registration per email, not one per device.
+**Done:** removed the per-browser lock completely.
+- **Deleted:** `api/registration_cookie.py`, `useWaitingRequest.js`, the `REGISTRATION` token type, `GET /auth/registration`, `RegistrationRequestOut` and the `REQUEST_ALREADY_SENT` error. `tokens.py` and `RegistrationSent.jsx` are back as they were in the last commit.
+- **Kept:** the email code step. `account_service.check_email_is_free()` checks the email before a code is sent and again before the account is created. The unique email in `app_user` still stops two registrations of the same email at the same moment.
+- **The Assistant's guide:** now says "Each email can be registered only once".
+- **Leftover cookie:** a browser that registered with the earlier code still has an unused `registration_request` cookie. It is ignored, and it expires on its own.
+**Verified by Claude Code:** against a local stand-in for Supabase, with the test API on temporary tables, in Chromium. All 9 checks passed. Two emails registered from the same browser and both reached the Head's list. The same email again showed AU-10 before any code was sent. No cookie was set, the old status endpoint returns 404, and there were no page errors. The backend loads and the frontend builds.
+**Decisions:** "Registration safeguards" in `docs/DECISIONS.md` now says one registration per email.
+**Git:** not committed.
+**Next:** the user does the Supabase setup. Then check one real registration and commit everything from 2 Dec.
+
+### 2026-12-02 · Muhammad Yahya (git user) · One registration per browser (removed later the same day)
+
+**Asked:** a browser that has sent a registration must keep showing the waiting screen, and must not register again until the Head Radiologist decides. It must work on localhost. Add an email code (OTP) through Supabase, with no new tables. No SRDS changes and no third-party sign-in.
+**Done (browser lock):** no new tables, columns, packages or screens.
+- **Backend:** `api/registration_cookie.py` sets the cookie, and `TokenType.REGISTRATION` lasts 90 days. `account_service.register()` refuses a second waiting request (409 `REQUEST_ALREADY_SENT`). `GET /auth/registration` returns the waiting request, or 204 and clears the cookie.
+- **Frontend:** `useWaitingRequest.js`, and `RegisterPage` shows AU-11 while a request waits. AU-11 shows "Not recorded" when an older request has no sent time.
+**Verified by Claude Code:** a test API on temporary copies of the tables, with the frontend and API on different localhost ports like the local setup. Playwright used Chromium. All 19 checks passed:
+- **The lock:** AU-11 after registering, after reopening Register, and from the sign-in link. It shows the saved name, email and time.
+- **The cookie:** it is httpOnly, SameSite Strict, path `/auth`, and lasts 90 days.
+- **The API:** it refuses a second request (409), and no account is created. The status endpoint works, and a missing or forged cookie gives 204. AU-04 still shows on sign-in.
+- **After a decision:** approval clears the cookie and the form comes back. On a phone (390px), rejection does the same, and the page has no sideways scrolling.
+- **Limit confirmed:** another browser still sees the form.
+- **Not checked:** other browsers, real phones, and an expired 90-day cookie.
+- **Compared by eye:** AU-11 at desktop and phone size, against the design, which is unchanged.
+**Decisions:** "Registration safeguards, 2 Dec 2026" in `docs/DECISIONS.md`.
+**Git:** not committed. The Assistant changes below are not committed either.
+
+**Email code (OTP), the same day.** The user agreed to the flow, the AU-13 style and the template.
+- **Done:** no new tables, columns or packages.
+  - **Backend:** `services/email_code_service.py` calls Supabase Auth's `/auth/v1/otp` and `/auth/v1/verify`. `POST /auth/register/code` sends the code, and `POST /auth/register` now needs it. There are two new settings, `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` (renamed from the anon key, because Supabase now calls it the publishable key and is phasing out anon keys in early 2027; it is sent only in the `apikey` header), also in `.env.example`.
+  - **Frontend:** `EmailCodeStep.jsx`, opened from `RegisterPage`.
+  - **The email:** `docs/supabase/email-code-template.html` (moved from the backend on the user's request, because only Supabase uses it).
+  - **The Assistant's guide:** now covers the code step and the browser lock.
+- **Verified by Claude Code:** against a local stand-in for Supabase (one code a minute per email, 10-minute expiry), with the test API on temporary tables. All 28 checks passed:
+  - **API:** 202 when a code is sent, and no account exists before the code is confirmed. A second code within a minute gives 429. Register without a code, or with a badly formed one, gives 422. A wrong code gives 400 with a field message and creates no account. The right code gives 201 and the request appears in the Head's list. A code for another email fails. A taken email gets 409 before any code is sent. A Supabase failure gives 503.
+  - **Browser:** the message when no code can be sent. On desktop: the code screen, the resend countdown, the empty and wrong code errors, the right code leading to AU-11, the Head's list, and the browser lock. "Change your details" keeps the values. A second send shows the wait message, and a taken email shows AU-10. On a phone (390px): the code screen without sideways scrolling, then AU-11. No page errors.
+  - **Compared by eye:** the code screen at 1280 and 390px, against the AU-13 design. The email was looked at at 700 and 390px, with a sample code.
+  - **Not checked:** the real Supabase service, its emails and its error codes. `.env` has no Supabase values yet, so registration does not work until the setup below is done.
+**Moved:** the code email template is now `docs/supabase/email-code-template.html` (user chose option A), because only Supabase uses it. `CONVENTIONS.md` lists the new folder.
+**Next:** the user sets up Supabase (custom SMTP, the Magic Link template, code length 6 and expiry 600 seconds) and adds `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` to `.env`. Then Claude Code checks one real registration from start to finish.
+
+### 2026-12-02 · Muhammad Yahya (git user) · Assistant replies: tone, length and speed
+
+**Asked:** make the Assistant friendly and natural, keep replies short with points only when needed, make it faster, and check it with real Groq replies, on a phone too.
+**Done:** no new packages, settings, tables or screens.
+- `llm/prompt.py`: new rules for tone, small talk, length (under 60 words, at most 5 steps or points), follow-ups and features that are not available yet. The weather and general knowledge are named as off-topic.
+- `llm/guide.py`: a "Can do now" line for each role, so the Assistant never lists features that are not built.
+- `services/assistant_service.py`: an empty help reply gets a friendly line instead of CH-06. The permissions are read once, and the "Use the Assistant" check moved here from `routes/chat.py`.
+**Verified by Claude Code:** used real Groq replies from the key in `.env`, as the user asked. The app ran on temporary copies of the tables, and no emails were sent.
+- **Before:**
+  - **Thanks:** "Thanks, that helped!" gave an empty reply, so users saw "The assistant is not responding".
+  - **Wrong answers:** "What can I do?" listed features that are not built, and a follow-up ("What are the rules?") was refused as off-topic.
+  - **Length:** replies ran up to 83 words.
+- **After:** 21 sample questions for both roles all got the right kind of reply. They covered small talk, thanks, steps, follow-ups, "why can't I", features that are not built, diagnosis, off-topic and an attempt to override the rules. The longest reply was 49 words. The greeting and the tricky cases were checked again after the last prompt change.
+- **Speed (same method before and after):** the API's time per message went from 3.1–3.4s to 1.7–2.0s. Groq takes 0.6–1.1s, and the rest is round trips to Supabase in Tokyo. In the browser, a reply appeared after 2.1–3.4s, on a test server that handles one database request at a time.
+- **In the browser (real app, Chromium):** 18 checks passed: 6 questions on a phone (390px) as a radiologist, and 3 on desktop as the Head. With the permission off, the API returned 403 `ACCESS_DENIED` and the button was hidden. Signed-out users got 401. There were no page errors. Looked at the phone and desktop screenshots.
+- **Not checked:** other browsers, real phones, several users at once. The full F15 layout checks were not rerun; no frontend code changed.
+- **Groq limits:** the account allows 8,000 tokens a minute and 1,000 requests a day, shared by everyone. Each message uses about 1,500 tokens, so about 5 messages a minute in total. One check hit the limit (429).
+**Cleanup:** stopped the test servers. Deleted the scripts, build and screenshots.
+**Decisions:** "Assistant replies, 2 Dec 2026" in `docs/DECISIONS.md`.
+**Plan check:** F15 still has one box open. Real replies are now checked, but the designed example questions come back with F9 to F13.
+**Git:** not committed.
+**Next:** commit once the user agrees. Replace the Groq key, because it was pasted in the chat.
+
+**Follow-up, the same day: questions about patients, records and X-rays.** The user asked for the Assistant to explain how these features work, without exposing any patient data.
+- **Before:** the Assistant made things up. It said X-rays are uploaded as DICOM (D2 is open), listed "diagnosis and treatment plan" as clinical record fields, and refused "What happens after I upload an X-ray?" as a diagnosis question.
+- **Changes:** `guide.py` now has a "Coming soon" section, which replaces "Not available yet", with the decided facts about patients, change requests, clinical records and X-rays. `prompt.py` treats general questions about these as help. It must start with "… is coming soon", give no steps or buttons, and never name X-ray formats or limits.
+- **Checked with real Groq replies:** 12 questions before the last two changes. The clinical record fields, who can see patients, what happens after an upload, deleting through the Head Radiologist, and "why can't I add a patient" were all right. A message with a patient's name and age was still refused, and so was a diagnosis question.
+- **Still wrong at that point:** "How do I add a patient?" got numbered steps without "coming soon", and the X-ray formats question named JPEG, PNG and DICOM. Both rules were tightened afterwards. The formats fix was checked once: it now says the formats are not decided yet. The steps fix is **not checked**.
+- **Groq's daily limit stopped the checks:** the account allows 200,000 tokens a day, and today's testing used 198,365. The prompt is now 7,844 characters, about 1,870 tokens a message, which is about 107 messages a day for the whole team.
+- **Next:** when the daily tokens have freed up, check "How do I add a patient?" and the other patient and X-ray questions again, then commit. Decide whether to shorten the prompt or move to Groq's Developer plan.
+
+### 2026-12-02 · Muhammad Yahya (git user) · Checks missed on 1 Dec
+
+**Asked:** run the checks left over from the last wrap-up, without coding. Then stop testing and move on.
+**Done:** no code or design changes. Only this file changed.
+**Verified by Claude Code:** used a test API on port 8011, with temporary copies of the tables, a fake mail server and a local stand-in for Groq. Playwright used Chromium and Edge. The shared tables had the same counts before and after.
+- **Other desktop screens, before and after (`3d64072` against the current code):** 34 screens at 1024, 1280 and 1440px, including the dialogs and drawers, with the same API replies for both builds. All are the same, apart from these expected differences:
+  - **Bottom space:** about 84px of plain background at the bottom of the pages that scroll. This is the agreed space for the Assistant button.
+  - **Activity log at 1280x800:** the page now scrolls, so the text in the table moves 1 to 2px to the side.
+  - **Rendering noise:** up to 590 faint pixels on a few pages.
+- **Layout:** 382 of 396 checks passed. They covered 23 profile, Assistant and error states at the 3 desktop and 8 mobile sizes, and the Assistant button on 9 pages. The 14 failures were faults in the checks, not the app:
+  - **Hidden text:** 3 flagged the screen-reader-only "(done)" text on the password rules, which is meant to be hidden.
+  - **Assistant button:** 11 flagged the button sitting over a control before the page is scrolled. At the bottom of every page it covers nothing, as agreed.
+- **Compared with the designs by eye:** AC-01, CH-03, CH-04, CH-06, CH-07 and GL-06, plus "Still loading", the offline banner on a sideways phone, and the splash on a phone. They match, apart from the agreed changes. The API replies for these layout checks were recorded once and then replayed.
+- **Flows, real test API:**
+  - **Desktop:** all 47 checks passed. They cover registration, the pending message, approval in the UI, the approved email (names, link, logo, plain text, no university text), and signing in from its link. They also cover the reset email and link, a used link, the old password and other sessions, name and phone, a wrong and a correct current password, profile changes not being logged, and sign-out. For the Assistant: the reply, what is sent to the AI, the diagnosis refusal, a patient ID that is never sent, CH-06, the chat kept between pages and cleared after sign-out, and Head turning the Assistant off (button hidden, API 403). Also GL-05, GL-11, the offline banner, "Back online", GL-06 and Try again. The only console error came from the forced 500.
+  - **Edge:** 46 of 47 checks passed in the earlier run. The one failure was in the check: it reopened the used reset link in the same tab. The desktop run with the corrected check passed.
+- **Not checked:**
+  - **Phone flows:** stopped at the user's request, after faults in the checks.
+  - **Real services and devices:** real Groq replies, real inboxes, real phones, Safari and Firefox.
+**Problems during the run:** this computer's internet connection dropped once. The test API then started again with empty temporary tables, as designed, and nothing shared was touched. The run was repeated.
+**Cleanup:** stopped the test servers. Deleted the scripts, builds, emails and screenshots.
+**Decisions:** stop testing here and move on (user).
+**Plan check:** no boxes changed.
+**Git:** not committed.
+**Next:** the user chooses what to work on next. F9 is waiting for the four questions in the 2 Dec `/start` reply (PT-18 and PT-17 text, where F9 stops, the duplicate check, the PT-01 subtitle).
 
 ### 2026-12-01 · Muhammad Yahya (git user) · Wrap-up (checks not finished)
 

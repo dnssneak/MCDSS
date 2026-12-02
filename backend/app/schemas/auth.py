@@ -6,7 +6,7 @@ from typing import Annotated
 from pydantic import AfterValidator, BaseModel, StringConstraints
 
 from app.core.security import check_password_rules
-from app.schemas.fields import RequiredText
+from app.schemas.fields import LicenseNumber, RequiredText
 from app.schemas.user import UserOut
 
 
@@ -36,13 +36,21 @@ class LoginIn(BaseModel):
 class SessionOut(BaseModel):
     access_token: str
     user: UserOut
+    # True only in the reply to a radiologist's first sign-in (RD-02 approval banner).
+    show_approval_notice: bool = False
 
 
 class RegisterIn(BaseModel):
     full_name: RequiredText
     email: Email
-    license_number: RequiredText
+    license_number: LicenseNumber
     password: NewPassword
+
+
+class RegisterWithCodeIn(RegisterIn):
+    """The same details again, with the code Supabase emailed (DECISIONS.md)."""
+
+    code: Annotated[str, StringConstraints(strip_whitespace=True, pattern=r"^\d{6}$")]
 
 
 class ForgotPasswordIn(BaseModel):

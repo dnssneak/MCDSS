@@ -25,6 +25,16 @@ def update_pending_registrations(session: Session) -> None:
         dashboard.pending_registrations = pending
 
 
+def has_visited(session: Session, user_id: uuid.UUID) -> bool:
+    """False only before a radiologist's first sign-in, because every sign-in records a visit."""
+    return (
+        session.scalar(
+            select(ClinicianDashboard.last_accessed).where(ClinicianDashboard.user_id == user_id)
+        )
+        is not None
+    )
+
+
 def record_visit(session: Session, user_id: uuid.UUID) -> None:
     """Saved at each sign-in and dashboard visit, and shown as "Last active" (DECISIONS.md)."""
     session.execute(

@@ -14,7 +14,9 @@ COOKIE_NAME = "refresh_token"
 COOKIE_PATH = "/auth"
 
 
-def start_session(response: Response, session: Session, user: AppUser) -> SessionOut:
+def start_session(
+    response: Response, session: Session, user: AppUser, show_approval_notice: bool = False
+) -> SessionOut:
     response.set_cookie(
         COOKIE_NAME,
         create_token(user, TokenType.REFRESH),
@@ -28,6 +30,7 @@ def start_session(response: Response, session: Session, user: AppUser) -> Sessio
     return SessionOut(
         access_token=create_token(user, TokenType.ACCESS),
         user=UserOut.from_user(user, permissions),
+        show_approval_notice=show_approval_notice,
     )
 
 

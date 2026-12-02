@@ -5,13 +5,30 @@ It is sent with every question, so keep it short: the provider limits the tokens
 
 from app.models import Role
 
-# When one of these is built, move it to the guides below.
-NOT_AVAILABLE = """\
-- Adding, finding, viewing, changing or deleting patients. The Patients page has only a heading.
-- Adding, viewing or changing clinical records.
-- Uploading, viewing or deleting chest X-rays.
-- Sending or deciding change requests. The Change requests page has only a heading.
-- AI analysis, diagnosis and reports."""
+# Planned features, from the plan and the final designs. Only what is decided: open decisions
+# (such as the X-ray formats, D2) are left out. When one is built, move it to the guides below.
+COMING_SOON = """\
+Patients: add a patient with name, age (0 to 120) and gender (Female, Male or Other). MCDSS gives \
+each one a patient ID. If the same name, age and gender already exist, a warning offers the \
+existing patient or Save anyway. Patients lists them with search by name or patient ID. A \
+radiologist sees only the patients they added; the Head Radiologist sees all. A patient's page \
+has Overview, Clinical records, Chest X-rays and History tabs.
+Changing or deleting a patient: a radiologist sends an update or deletion request with a reason, \
+and the Head Radiologist approves or rejects it. Nothing changes until then. The Head \
+Radiologist can edit or delete directly. Deleting removes the patient with all their records and \
+X-rays, and cannot be undone.
+Clinical records: added on the patient's Clinical records tab, with symptoms, vital signs \
+(temperature, heart rate, blood pressure, breathing rate, oxygen level), smoking status, lab \
+results and medical history. Values outside the allowed range are flagged. Saved records can be \
+edited.
+Chest X-rays: uploaded on the patient's Chest X-rays tab. MCDSS checks the file type, size, that \
+the file is not damaged, and the resolution, and says what is wrong if a check fails. The \
+accepted file types, size and resolution are not decided yet, so never name any. A valid X-ray \
+is stored and can be \
+opened in a viewer with zoom and full screen. Deleting an X-ray needs the Head Radiologist's \
+approval.
+Change requests: the Head Radiologist decides them on the Change requests page.
+Not in this version: AI analysis, diagnosis, heatmaps and reports."""
 
 EVERYONE = """\
 About: MCDSS (Multimodal Clinical Decision Support System) is a web app for a radiology \
@@ -28,7 +45,9 @@ case, a number and a symbol. The user stays signed in on this device, and is sig
 Forgotten password: on the sign-in page, select Forgot password and enter the email. If it is \
 registered, a link is sent. It works for 30 minutes and only once. Check the spam folder too.
 Sign-out: users are signed out after 30 minutes without activity, with a warning 2 minutes before.
-Accounts: new radiologists register and wait for the Head Radiologist's approval. Pending, \
+Accounts: new radiologists register, enter the 6-digit code emailed to them (it works for 10 \
+minutes, and a new one can be sent after a minute), then wait for the Head Radiologist's \
+approval. Each email can be registered only once. Pending, \
 rejected and suspended accounts cannot sign in. The sign-in page shows the reason for a rejection \
 or suspension.
 Permissions: the Head Radiologist can turn each one on or off for each radiologist. A change \
@@ -39,14 +58,19 @@ Messages can have up to 500 characters, with up to 5 a minute. It cannot see pat
 records, open pages or change anything."""
 
 RADIOLOGIST = """\
-Dashboard cards: some cards are hidden if the permission to view their data is off. With no \
-patients, the dashboard shows when the account was approved.
+Can do now: see the dashboard, change their name and phone in My profile, change their password \
+and ask the Assistant. The rest is coming soon.
+Dashboard cards: some cards are hidden if the permission to view their data is off. After the \
+first sign-in, the dashboard shows once that the account was approved; the X closes it.
 Only the Head Radiologist can open the Administration pages, decide registrations, suspend or \
 reactivate accounts, change permissions and see the activity log. A radiologist sees Access \
 denied on those pages.
 To ask for a permission or account change, contact the Head Radiologist outside MCDSS."""
 
 HEAD_RADIOLOGIST = """\
+Can do now: see the dashboard, use My profile and the Assistant, decide registrations, view, \
+suspend and reactivate radiologists, change their permissions, and read the activity log. \
+The rest is coming soon.
 The Administration pages are in the sidebar, which also shows how many items are waiting. The \
 dashboard shows what is waiting, the latest additions and the radiologists.
 Registrations: has Pending, Approved and Rejected tabs. Select Review, check the details, then \

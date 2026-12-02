@@ -5,8 +5,8 @@ import uuid
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.permissions import PERMISSION_NAMES, Action
-from app.models import AccessControl, AppUser, Permission
+from app.core.permissions import OFF_BY_DEFAULT, PERMISSION_NAMES, Action
+from app.models import AccessControl, AppUser, Permission, Role
 
 
 def get_allowed_actions(session: Session, user_id: uuid.UUID) -> set[str]:
@@ -25,13 +25,21 @@ def check_permission(session: Session, user_id: uuid.UUID, action: str) -> bool:
 
 
 def assign_default_permissions(session: Session, user: AppUser) -> None:
-    """Allows every permission for the user's role (assignPermission() in figure 5.4.3)."""
-    permission_ids = session.scalars(
-        select(AccessControl.permission_id).where(AccessControl.role == user.role)
+    """Links every permission for the user's role (assignPermission() in figure 5.4.3). A
+    radiologist's change and deletion requests start off (OFF_BY_DEFAULT)."""
+    is_radiologist = user.role == Role.RADIOLOGIST
+    permissions = session.execute(
+        select(AccessControl.permission_id, AccessControl.action).where(
+            AccessControl.role == user.role
+        )
     )
     session.add_all(
-        Permission(user_id=user.user_id, permission_id=permission_id, is_allowed=True)
-        for permission_id in permission_ids
+        Permission(
+            user_id=user.user_id,
+            permission_id=permission_id,
+            is_allowed=not (is_radiologist and action in OFF_BY_DEFAULT),
+        )
+        for permission_id, action in permissions
     )
 
 

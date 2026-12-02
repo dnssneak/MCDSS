@@ -18,9 +18,6 @@ export default function SplashScreen() {
           <span>Starting up</span>
         </div>
       </div>
-      <div className="splash3__foot">
-        <span className="mono">Version 1.0</span>
-      </div>
     </div>
   );
 }

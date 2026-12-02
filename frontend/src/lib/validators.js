@@ -5,13 +5,21 @@ export function getEmailError(email) {
     : "Enter a full email address, for example name@hospital.pk.";
 }
 
-// Can be empty. Must match _check_phone() in backend/app/schemas/fields.py.
+// Pakistani mobile numbers only: 03XXXXXXXXX, or 923XXXXXXXXX with or without "+". Can be empty.
+// Must match normalise_phone() in backend/app/schemas/fields.py, which saves +923XXXXXXXXX.
 export function getPhoneError(phone) {
   const text = phone.trim();
-  const { length } = text.replace(/[^0-9]/g, "");
-  return !text || (/^\+?[0-9 -]+$/.test(text) && length >= 7 && length <= 15)
+  return !text || /^03[0-9]{9}$/.test(text) || /^\+?923[0-9]{9}$/.test(text)
     ? undefined
-    : "Enter 7 to 15 digits, for example 0300 1234567.";
+    : "Enter a mobile number, for example 03001234567 or +923001234567.";
+}
+
+// LN- and 3 digits, for example LN-123. Trimmed and in capitals first, as the API does.
+// Must match _check_license() in backend/app/schemas/fields.py.
+export function getLicenseError(licenseNumber) {
+  return /^LN-[0-9]{3}$/.test(licenseNumber.trim().toUpperCase())
+    ? undefined
+    : "Enter LN- and 3 digits, for example LN-123.";
 }
 
 export const getMatchError = (password, confirmation, message = "Passwords do not match.") =>
