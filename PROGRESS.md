@@ -40,7 +40,11 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 - **Supabase email codes:** registration needs `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in `.env` (Project Settings > API Keys > Secret keys), and in Supabase the code length 6 and expiry 600 seconds. Until then, sending a registration shows "The code could not be sent".
 - **Groq:** a key is in this computer's `.env`, but it was pasted in the chat, so it needs replacing. Also turn on Zero Data Retention. Real replies work from Pakistan (checked 2 Dec). The account allows 8,000 tokens a minute and 1,000 requests a day, which is about 5 messages a minute for everyone together. Everyone needs their own key in `.env`.
 - **Wrap-up checks:** most were done on 2 Dec. The phone and Edge flows were stopped at the user's request; see the 2026-12-02 entry.
-- **PT-18 (D19, needed by F9):** remove "and is recorded in the activity log" (recommended, keeps the rule that the Head's direct deletions are not logged), or keep it and log them?
+- **F9 questions (asked 3 Dec, not answered yet):**
+  1. **PT-17 and PT-18 text (D19):** remove "recorded in the activity log" from both (recommended, keeps the rule that the Head's direct edits and deletions are not logged), or keep it and log them?
+  2. **Where F9 stops:** build all four patient tabs with their empty states and leave the Request update and deletion buttons out until F10 (recommended), or show them disabled now?
+  3. **Duplicate check:** a radiologist's own patients only, and all patients for the Head, ignoring case and extra spaces (recommended), or always all patients?
+  4. **PT-01 subtitle:** "Patients you added. N in total." for radiologists and "All patients. N in total." for the Head (recommended), or keep "added or examined"?
 - **Number cards on phones (optional, does not block F9):** when an odd number of them fits in two columns, such as 3 with one permission off, there is an empty space beside the last one. This comes from the design's own card grid. Keep it (recommended), or make the last card wider?
 - **Permission changes:** did someone on the team make the two changes on 30 Nov at 00:39? If not, check the radiologists' permissions. Also, can the old test server on port 8010 of this computer be stopped?
 - Figure 5.3 needs `updateClinicalData()` back in `ClinicalRecord`. Needed by F11; this does not block F0.
@@ -65,6 +69,16 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-03 · Muhammad Yahya (git user) · Head Radiologist account details
+
+**Asked:** the user changed the `HEAD_*` values in `.env`, and asked for the Head account to use them.
+**Done:** the existing Head row in the shared database was updated in place, so its ID, permissions, dashboards and activity log entries are kept. The name is now "MCDSS", and the email and password are the new ones from `.env`. The licence number (LN-005) did not change. This was a one-off script outside the repository. No code changed. The seed script still only adds a Head when there is none.
+**Verified by Claude Code:** before the change, the new values passed the app's password and licence rules, and no other account used the email. Afterwards, the row was read back, and signing in through `auth_service.login` worked with the new details. The old email is refused. Changing the password ends the Head's earlier sessions. No screens or endpoints changed, so no Playwright or layout checks were needed. The wrap-up found only `PROGRESS.md` changed, with no test files, screenshots or secrets, and the temporary script was deleted.
+**Decisions:** none.
+**Plan check:** no boxes changed; nothing was built for a feature.
+**Git:** not committed.
+**Next:** the four F9 questions from today's `/start` reply (PT-17 and PT-18 text, where F9 stops, duplicate check scope, PT-01 subtitle), then build F9. The other team member needs the new `HEAD_*` values in their own `.env`.
 
 ### 2026-12-02 · Muhammad Yahya (git user) · Wrap-up
 
