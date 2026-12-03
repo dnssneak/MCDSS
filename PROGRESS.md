@@ -77,7 +77,7 @@ Copy this block for each new entry, newest first.
 **Verified by Claude Code:** before the change, the new values passed the app's password and licence rules, and no other account used the email. Afterwards, the row was read back, and signing in through `auth_service.login` worked with the new details. The old email is refused. Changing the password ends the Head's earlier sessions. No screens or endpoints changed, so no Playwright or layout checks were needed. The wrap-up found only `PROGRESS.md` changed, with no test files, screenshots or secrets, and the temporary script was deleted.
 **Decisions:** none.
 **Plan check:** no boxes changed; nothing was built for a feature.
-**Git:** not committed.
+**Git:** committed and pushed to main: `Update progress log after Head account change`.
 **Next:** the four F9 questions from today's `/start` reply (PT-17 and PT-18 text, where F9 stops, duplicate check scope, PT-01 subtitle), then build F9. The other team member needs the new `HEAD_*` values in their own `.env`.
 
 ### 2026-12-02 · Muhammad Yahya (git user) · Wrap-up
