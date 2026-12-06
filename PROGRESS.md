@@ -96,7 +96,7 @@ Copy this block for each new entry, newest first.
 - **Cleaned up:** all test patients and the log entries the checks made (93, then 24) were deleted; nothing else was changed. The scripts, sessions and screenshots were deleted, and nothing outside the repository was kept.
 **Decisions:** the four F9 answers, the History tab source, the Head's buttons on PT-08, and logging the Head's direct edits and deletions (user; reverses the PT-17/PT-18 answer and the 29 Nov rule, so the other team member should know); smaller build choices are listed under "Patients (F9), 6 Dec 2026" in `docs/DECISIONS.md`.
 **Plan check:** all six F9 boxes ticked; the "Claude Code verifies" lines are covered as above.
-**Git:** committed: `Add patients and log Head edits and deletions` (not pushed).
+**Git:** committed and pushed to main: `Add patients and log Head edits and deletions`.
 **Next:** the user reviews F9; then commit, and build F10 (change requests), which adds Request update and Request deletion to PT-08.
 
 ### 2026-12-03 · Muhammad Yahya (git user) · Head Radiologist account details
