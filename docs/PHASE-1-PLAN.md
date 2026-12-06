@@ -234,11 +234,11 @@ UC-06, SFR-005. Screens: CL-01 to CL-06. Depends on: D9, D10, D21.
 
 ## F12 Chest X-ray upload and validation
 UC-07, SFR-006. Screens: XR-03 to XR-11. Depends on: D2.
-- [ ] Drop zone and file picker show the accepted formats and limits.
-- [ ] Upload progress with Cancel (XR-04), then validation steps (XR-05).
-- [ ] Rejections with the exact value found and the rule: unsupported format (XR-06), too large (XR-07), damaged (XR-08), resolution too low (XR-09). Upload failure keeps nothing (XR-10).
-- [ ] Backend checks: the user owns the patient and has the permission; extension and real file type (magic bytes) agree; size; decodes fully; minimum resolution; any further checks agreed in D2.
-- [ ] Valid files are stored with a random name outside the web root, `processing_status = VALIDATED`, toast XR-11, logged.
+- [x] Drop zone and file picker show the accepted formats and limits.
+- [x] Upload progress with Cancel (XR-04), then validation steps (XR-05).
+- [x] Rejections with the exact value found and the rule: unsupported format (XR-06), too large (XR-07), damaged (XR-08), resolution too low (XR-09). Upload failure keeps nothing (XR-10).
+- [x] Backend checks: the user owns the patient and has the permission; extension and real file type (magic bytes) agree; size; decodes fully; minimum resolution; any further checks agreed in D2.
+- [x] Valid files are stored with a random name outside the web root, `processing_status = VALIDATED`, toast XR-11, logged.
 
 **Claude Code verifies** (with X-ray images generated in a temporary folder outside the repository, deleted afterwards and never committed):
 - **API:** a valid upload and every rejection rule, with the problem named each time; a failed upload keeps nothing; storage paths cannot be guessed; uploads to another radiologist's patient or with the permission off get 403, and signed-out users get 401.

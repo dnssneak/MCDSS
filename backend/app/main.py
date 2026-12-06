@@ -11,6 +11,7 @@ from app.api.routes import (
     admin_registrations,
     auth,
     chat,
+    chest_xrays,
     clinical_records,
     dashboard,
     health,
@@ -43,6 +44,7 @@ app.include_router(users.router)
 app.include_router(dashboard.router)
 app.include_router(patients.router)
 app.include_router(clinical_records.router)
+app.include_router(chest_xrays.router)
 app.include_router(admin_registrations.router)
 app.include_router(admin_radiologists.router)
 app.include_router(admin_activity.router)

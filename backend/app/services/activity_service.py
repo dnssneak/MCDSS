@@ -41,8 +41,11 @@ def describe_account(user: AppUser) -> str:
 
 
 def split_record(details: str) -> tuple[str, str]:
-    """Patient work is logged as "ID · patient name" (AD-23). IDs never contain " · "."""
+    """Patient work is logged as "ID · patient name" (AD-23). IDs never contain " · ". An upload
+    ends with the file name (D19), which never contains "·": "XR-00311 · Ayesha Khan · scan.png"."""
     display_id, _, patient_name = details.partition(" · ")
+    if display_id.startswith("XR-") and " · " in patient_name:
+        patient_name = patient_name.rpartition(" · ")[0]
     return display_id, patient_name
 
 

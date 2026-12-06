@@ -18,16 +18,16 @@ The team works one person at a time. This file is committed together with the co
 | F3 | Password recovery and change password | Done (emails redesigned 2 Dec) | 2026-12-02 |
 | F4 | Head Radiologist: registrations | Done | 2026-11-29 |
 | F5 | Head Radiologist: radiologists, suspend, reactivate | Done | 2026-11-29 |
-| F6 | Head Radiologist: permissions | Built; patients (F9), patient requests (F10) and clinical records (F11) checked; check the rest with F12 to F15 | 2026-12-06 |
-| F7 | Activity log | Built; patient work (F9), change requests (F10) and adding and editing clinical records (F11) checked; check the rest with F12 and F13 | 2026-12-06 |
+| F6 | Head Radiologist: permissions | Built; patients (F9), patient requests (F10), clinical records (F11) and uploads (F12) checked; check the rest with F13 to F15 | 2026-12-06 |
+| F7 | Activity log | Built; patient work (F9), change requests (F10), clinical records (F11) and uploads (F12) checked; check the rest with F13 | 2026-12-06 |
 | F8 | Dashboards (Radiologist and Head) | Built; approval banner shows once (2 Dec); check each count and list with its feature (F9 to F13) | 2026-12-02 |
 | F9 | Patients: add, list, search, view | Done | 2026-12-06 |
 | F10 | Patient change requests and Head approval | Done; X-ray deletion requests moved to F13 | 2026-12-06 |
 | F11 | Clinical records | Done | 2026-12-06 |
-| F12 | Chest X-ray upload and validation | Not started | |
+| F12 | Chest X-ray upload and validation | Done | 2026-12-06 |
 | F13 | Chest X-ray list and viewer | Not started | |
 | F14 | My profile | Done (phone rule changed 2 Dec) | 2026-12-02 |
-| F15 | Assistant (chatbot) | Built; real Groq replies checked; guide updated for F9 to F11, update it with F12 and F13 | 2026-12-06 |
+| F15 | Assistant (chatbot) | Built; real Groq replies checked; guide updated for F9 to F12, update it with F13 | 2026-12-06 |
 | F16 | Global states and error pages | In progress; GL-13 patient loader done (6 Dec); unsaved-changes dialog and final check come with or after F10 to F13 | 2026-12-06 |
 | F17 | Hardening, seed data, deployment dry run | Not started | |
 
@@ -37,7 +37,7 @@ Status values: Not started, In progress, Blocked (say on what), Done (all accept
 
 List anything Claude Code asked that has not been answered yet. Remove it once the answer is in `docs/DECISIONS.md`.
 
-- **Supabase email codes:** registration needs `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in `.env` (Project Settings > API Keys > Secret keys), and in Supabase the code length 6 and expiry 600 seconds. Until then, sending a registration shows "The code could not be sent".
+- **Supabase email codes and X-ray storage:** registration and chest X-ray uploads need `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in `.env` (Project Settings > API Keys > Secret keys), and in Supabase the code length 6 and expiry 600 seconds. Until then, sending a registration shows "The code could not be sent".
 - **Groq:** a key is in this computer's `.env`, but it was pasted in the chat, so it needs replacing. Also turn on Zero Data Retention. Real replies work from Pakistan (checked 2 Dec). The account allows 8,000 tokens a minute and 1,000 requests a day, which is about 5 messages a minute for everyone together. Everyone needs their own key in `.env`.
 - **Wrap-up checks:** most were done on 2 Dec. The phone and Edge flows were stopped at the user's request; see the 2026-12-02 entry.
 - **Number cards on phones (optional, does not block F9):** when an odd number of them fits in two columns, such as 3 with one permission off, there is an empty space beside the last one. This comes from the design's own card grid. Keep it (recommended), or make the last card wider?
@@ -64,6 +64,56 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-06 · Talal · F12 Chest X-ray upload and validation
+
+**Asked:** commit and push F11, then build F12.
+**Decisions (Talal):** in `docs/DECISIONS.md`, "Chest X-ray upload (F12), 6 Dec 2026":
+- D2: PNG or JPEG, up to 10 MB, at least 1024 × 1024 px.
+- Files go in a private Supabase Storage bucket.
+- D19 is closed: the file name goes in the upload's log entry, and size and resolution are read from the file.
+- Pillow and python-multipart are added; OpenCV is not.
+Smaller choices made by Claude Code are listed under the same heading.
+**Done:**
+- **Backend:**
+  - `POST /patients/{id}/chest-xrays` (multipart). It needs "Upload chest X-rays" and is for the radiologist who added the patient or the Head.
+  - Checks in `xray_checks.py`: size, real file type against the name, a full decode, and resolution, each with the XR-06 to XR-09 message.
+  - Files are stored with a random name in the private `chest-xrays` bucket (`xray_storage.py`), and the row is saved as `VALIDATED` (`xray_service.py`). A failure keeps neither the row nor the file.
+  - The upload is logged as "XR-NNNNN · name · file name". The dashboards and History still show only the patient's name.
+  - The shared Supabase helper is `core/supabase.py`; the email code service uses it too.
+  - No migration and no new columns. `pyproject.toml` gains Pillow and python-multipart.
+- **Frontend** (`features/chest-xrays/`):
+  - XR-03 upload page, drop zone and dragging look; the browser checks the file as soon as it is chosen.
+  - XR-04 progress with Cancel; XR-05 validating; XR-06 to XR-09 rejections with Choose another; XR-10 with Retry upload; XR-11 toast.
+  - Upload chest X-ray appears in "Add to this patient" and in XR-02, only with the permission.
+  - On phones, the button under a file moves below its details.
+- **Assistant guide:** uploading moved out of "coming soon", with the limits and messages.
+- `.env.example` says the Supabase keys are also needed for uploads.
+**Verified by Claude Code** (temporary API and frontend; generated images in a temporary folder, deleted afterwards):
+- **API, 35 of 35 passed** (two failed at first because of mistakes in the test script, then passed when checked again):
+  - a DICOM file, a text file named .png, a PDF, a PNG named .jpg, a 12.0 MB file, a cut-off JPEG and PNG, an image of 12000 × 12000 px, 640 × 640 and 1024 × 900 are each refused with the right message;
+  - an empty file and a request with no file are refused;
+  - refused files keep no row and no file;
+  - a PNG, a JPEG and exactly 1024 × 1024 are accepted;
+  - the stored name is random, the bucket is private and there is no public link;
+  - file names are cleaned;
+  - 401 when signed out, 403 for another radiologist and with the permission off, 404 for an unknown patient; the Head may upload;
+  - with storage down or a database failure, nothing is kept;
+  - the log has the file name; counts, History and the Head dashboard are right.
+- **Playwright, 30 of 30 passed:**
+  - the entry points; XR-03 empty, dragging, a dropped file, Remove file;
+  - each rejection in the browser; a cut-off PNG ends as XR-08;
+  - Choose another opens the picker;
+  - XR-04 on a slowed network, where Cancel saves nothing; XR-10 after a dropped connection, then Retry upload with XR-05 and the XR-11 toast;
+  - the Chest X-rays tab opens, and History shows the upload;
+  - at 390 px the page fits;
+  - with the permission off, the buttons are hidden and the server refuses with "You do not have permission to do this.".
+- **Compared with the designs** (xr03, xr02): XR-03 to XR-11 and the PT-08 "Add to this patient" card match. The phone file row was cramped when rejected and was fixed.
+- All test patients, X-rays, stored files, log entries and permission changes were removed. No files are left in the bucket.
+**Plan check:** all five F12 boxes ticked. F6 (upload permission) and F7 (upload logging) are checked for uploads.
+**Open:** the Chest X-rays tab still shows XR-02 after an upload until F13 builds the list and viewer.
+**Git:** not committed.
+**Next:** commit "Add chest X-ray upload and validation" and push once Talal agrees; then F13.
 
 ### 2026-12-06 · Talal · F11 Clinical records
 
@@ -113,8 +163,8 @@ Smaller choices made by Claude Code are listed under the same heading.
 - **Compared with the designs** (cl01, cl02, cl03, cl06, pt08): they match. The vital-sign gap (20 px) and the CL-04 alert spacing were fixed after the first comparison. The CL-01 "cannot be edited" line is left out, as decided.
 - All test patients, records, log entries and permission changes were removed, and Sana's permissions were restored.
 **Plan check:** all four F11 boxes ticked. F6 and F7 are checked for clinical records.
-**Git:** not committed.
-**Next:** commit "Add clinical records" and push once Talal agrees; then F12 (chest X-ray upload, which needs D2).
+**Git:** committed and pushed to main: `ba771a4 Add clinical records`.
+**Next:** F12 chest X-ray upload.
 
 ### 2026-12-06 · Talal · F10 Patient change requests
 

@@ -3,17 +3,14 @@ so MCDSS stores nothing about it. MCDSS sends the email itself, in the shared em
 
 import json
 import logging
-import urllib.error
-import urllib.request
 
-from app.core.config import get_settings
 from app.core.errors import AppError
 from app.core.rate_limit import RateLimiter
+from app.core.supabase import SupabaseUnavailable, call_supabase
 from app.services.email_service import send_code_email
 
 logger = logging.getLogger(__name__)
 
-TIMEOUT_SECONDS = 15
 # Must match "Email OTP expiration" (600 seconds) in the Supabase dashboard.
 CODE_MINUTES = 10
 WRONG_CODE = "This code is wrong or has expired. Check it, or send a new code."
@@ -54,26 +51,13 @@ def _unavailable() -> AppError:
 
 
 def _call(path: str, body: dict) -> tuple[int, dict]:
-    settings = get_settings()
-    key = settings.supabase_secret_key.get_secret_value()
-    if not settings.supabase_url or not key:
-        logger.error("Email codes not available: Supabase URL or secret key missing in .env.")
-        raise _unavailable()
-    headers = {"apikey": key, "Content-Type": "application/json"}
-    if key.startswith("eyJ"):
-        # The older service_role key is a token, and also goes in "Authorization". The newer
-        # secret keys (sb_secret_...) go only in "apikey".
-        headers["Authorization"] = f"Bearer {key}"
-    request = urllib.request.Request(
-        settings.supabase_url.rstrip("/") + path, data=json.dumps(body).encode(), headers=headers
-    )
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
-            return response.status, json.load(response)
-    except urllib.error.HTTPError as error:
-        # Only the status is logged: the reply could repeat the email address.
-        logger.warning("Supabase refused the request: HTTP %s", error.code)
-        return error.code, {}
-    except (OSError, ValueError) as error:
-        logger.error("Supabase could not be reached: %s", type(error).__name__)
+        status, reply = call_supabase(
+            path, data=json.dumps(body).encode(), content_type="application/json"
+        )
+    except SupabaseUnavailable as error:
+        raise _unavailable() from error
+    try:
+        return status, json.loads(reply) if status == 200 else {}
+    except ValueError as error:
         raise _unavailable() from error

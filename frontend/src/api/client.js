@@ -84,3 +84,40 @@ export async function request(path, options) {
     }
   }
 }
+
+// Sends a file with progress, for XR-04 (fetch cannot report upload progress). "onProgress"
+// gets the bytes sent and the total; "onSent" runs once every byte has arrived. The signal
+// cancels it. As with request(), an expired access token is refreshed and the upload sent again.
+export async function uploadFile(path, form, { onProgress, onSent, signal }) {
+  const attempt = () =>
+    new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", BASE_URL + path);
+      xhr.withCredentials = true;
+      if (accessToken) xhr.setRequestHeader("Authorization", `Bearer ${accessToken}`);
+      xhr.upload.onprogress = (event) => onProgress(event.loaded, event.total);
+      xhr.upload.onload = onSent;
+      xhr.onload = () => {
+        const isJson = xhr.getResponseHeader("Content-Type")?.includes("json");
+        const data = isJson && xhr.responseText ? JSON.parse(xhr.responseText) : null;
+        if (xhr.status >= 200 && xhr.status < 300) resolve(data);
+        else reject(new ApiError(xhr.status, data ?? {}));
+      };
+      xhr.onerror = () => reject(new ApiError(0, { code: "NO_CONNECTION" }));
+      xhr.onabort = () => reject(new ApiError(0, { code: "CANCELLED" }));
+      signal.addEventListener("abort", () => xhr.abort(), { once: true });
+      xhr.send(form);
+    });
+  try {
+    return await attempt();
+  } catch (error) {
+    if (error.status !== 401 || !accessToken) throw error;
+    try {
+      await refreshSession();
+      return await attempt();
+    } catch (retryError) {
+      if (retryError.status === 401) onSessionEnded(retryError);
+      throw retryError;
+    }
+  }
+}

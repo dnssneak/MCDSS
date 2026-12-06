@@ -1,8 +1,9 @@
-// CL-02 No clinical records and XR-02 No chest X-rays, on the patient's tabs. Add clinical
-// record shows for users who may add records; the upload button comes with chest X-ray upload
-// (UC-07).
+// CL-02 No clinical records and XR-02 No chest X-rays, on the patient's tabs. Their Add clinical
+// record and Upload chest X-ray buttons show only for users with the permission.
 import { ClipboardList, Image } from "lucide-react";
 import { Link } from "react-router";
+import { can } from "../../auth/roles.js";
+import useAuth from "../../auth/useAuth.js";
 import EmptyState from "../../components/ui/EmptyState.jsx";
 import { patientLink } from "./patientLink.js";
 
@@ -31,10 +32,26 @@ export function NoRecords({ patient, canAdd }) {
   );
 }
 
+export function UploadLink({ patient, tone = "primary", block = false, children }) {
+  return (
+    <Link
+      className={`mc-btn mc-btn--${tone} ${block ? "mc-btn--block" : "mc-btn--sm"}`}
+      {...patientLink(patient, "/chest-xrays/new")}
+    >
+      {children ?? "Upload chest X-ray"}
+    </Link>
+  );
+}
+
 export function NoXRays({ patient }) {
+  const { user } = useAuth();
   return (
     <div className="mc-card">
-      <EmptyState icon={Image} title="No chest X-rays">
+      <EmptyState
+        icon={Image}
+        title="No chest X-rays"
+        link={can(user, "UPLOAD_CHEST_XRAYS") && <UploadLink patient={patient} />}
+      >
         {`Upload a chest X-ray for ${patient.patient_name}.`}
       </EmptyState>
     </div>

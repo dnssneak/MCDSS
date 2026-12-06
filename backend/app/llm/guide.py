@@ -8,12 +8,8 @@ from app.models import Role
 # Planned features, from the plan and the final designs. Only what is decided: open decisions
 # (such as the X-ray formats, D2) are left out. When one is built, move it to the guides below.
 COMING_SOON = """\
-Chest X-rays: uploaded on the patient's Chest X-rays tab. MCDSS checks the file type, size, that \
-the file is not damaged, and the resolution, and says what is wrong if a check fails. The \
-accepted file types, size and resolution are not decided yet, so never name any. A valid X-ray \
-is stored and can be \
-opened in a viewer with zoom and full screen. Deleting an X-ray needs the Head Radiologist's \
-approval.
+Chest X-rays: the list of a patient's X-rays and the viewer with zoom and full screen. \
+Deleting an X-ray needs the Head Radiologist's approval.
 Not in this version: AI analysis, diagnosis, heatmaps and reports."""
 
 EVERYONE = """\
@@ -38,6 +34,15 @@ to 100, WBC 0.1 to 100.0, CRP 0 to 500. A value outside its range is marked with
 and the record is not saved until it is fixed. Each record gets an ID such as CR-00291. The \
 Clinical records tab lists them newest first; View opens one, and Edit record changes it with \
 the same checks. Records cannot be deleted on their own. Adding and editing are logged.
+Uploading a chest X-ray: on the patient's page, select Upload chest X-ray (Overview or Chest \
+X-rays tab), then drag one image onto the box or select "choose a file". Accepted: PNG or JPEG, \
+up to 10 MB, at least 1024 x 1024 px, one image at a time. MCDSS checks the format (the file \
+name must match the real type), that the file opens, and the size and resolution, then Upload \
+chest X-ray sends it, with a progress bar and Cancel. If a check fails, the message says what \
+was found and what is allowed; select Choose another. If the connection drops, nothing is \
+saved; select Retry upload. A valid X-ray gets an ID such as XR-00311. Check the image belongs \
+to the patient: removing a wrong upload needs the Head Radiologist's approval. DICOM files are \
+not accepted; export the image as PNG or JPEG. Uploads are logged.
 Dashboard: numbers and recent items for the user's role. "This week" means Monday to today.
 My profile: shows the email, role, status, member since and last active. Users can change their \
 name and phone number under "Your details", then select Save changes. The email cannot be changed.
@@ -61,8 +66,8 @@ records, open pages or change anything."""
 
 RADIOLOGIST = """\
 Can do now: see the dashboard, add, find and open their patients, add and edit clinical \
-records, ask for a patient to be updated or deleted, change their name and phone in My \
-profile, change their password and ask the Assistant. The rest is coming soon.
+records, upload chest X-rays, ask for a patient to be updated or deleted, change their name \
+and phone in My profile, change their password and ask the Assistant. The rest is coming soon.
 Change a patient: a radiologist cannot change or delete a patient directly. On the patient's \
 page, Request update opens a form: change the details, give a reason, then Send change request. \
 Request deletion asks for a reason. The Head Radiologist approves or rejects; nothing changes \
@@ -79,7 +84,7 @@ To ask for a permission or account change, contact the Head Radiologist outside 
 
 HEAD_RADIOLOGIST = """\
 Can do now: see the dashboard, add, find, open, edit and delete patients, add and edit \
-clinical records for any patient, decide change \
+clinical records and upload chest X-rays for any patient, decide change \
 requests, use My profile and the Assistant, decide registrations, view, suspend and reactivate \
 radiologists, change their permissions, and read the activity log. The rest is coming soon.
 Edit or delete a patient: open the patient, then select Edit patient or Delete patient. Changes \

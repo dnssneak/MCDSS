@@ -1,17 +1,19 @@
 // Overview tab of the patient page (PT-08): the latest clinical record (UC-06), the chest X-ray
-// card (its latest X-ray comes with uploads, UC-07), "Add to this patient" and the details.
-import { ClipboardList } from "lucide-react";
+// card, "Add to this patient" (only the actions the user may take) and the details.
+import { ClipboardList, Upload } from "lucide-react";
 import { Link } from "react-router";
 import { can } from "../../auth/roles.js";
 import useAuth from "../../auth/useAuth.js";
 import { SMALL_ICON } from "../../components/ui/iconProps.js";
 import { formatDateTime } from "../../lib/formatDate.js";
 import LatestRecordCard from "../clinical-records/LatestRecordCard.jsx";
-import { NoXRays } from "./NoPatientData.jsx";
+import { NoXRays, UploadLink } from "./NoPatientData.jsx";
 import { patientLink } from "./patientLink.js";
 
 export default function OverviewTab({ patient, onSelectTab }) {
   const { user } = useAuth();
+  const canAdd = can(user, "ADD_CLINICAL_RECORDS");
+  const canUpload = can(user, "UPLOAD_CHEST_XRAYS");
   return (
     <div className="split">
       <div className="stack-6">
@@ -19,19 +21,27 @@ export default function OverviewTab({ patient, onSelectTab }) {
         <NoXRays patient={patient} />
       </div>
       <div className="stack-6">
-        {can(user, "ADD_CLINICAL_RECORDS") && (
+        {(canAdd || canUpload) && (
           <div className="mc-card">
             <div className="mc-card__head">
               <h3>Add to this patient</h3>
             </div>
             <div className="mc-card__body stack-2">
-              <Link
-                className="mc-btn mc-btn--secondary mc-btn--block"
-                {...patientLink(patient, "/clinical-records/new")}
-              >
-                <ClipboardList {...SMALL_ICON} />
-                Add clinical record
-              </Link>
+              {canAdd && (
+                <Link
+                  className="mc-btn mc-btn--secondary mc-btn--block"
+                  {...patientLink(patient, "/clinical-records/new")}
+                >
+                  <ClipboardList {...SMALL_ICON} />
+                  Add clinical record
+                </Link>
+              )}
+              {canUpload && (
+                <UploadLink patient={patient} tone="secondary" block>
+                  <Upload {...SMALL_ICON} />
+                  Upload chest X-ray
+                </UploadLink>
+              )}
             </div>
           </div>
         )}

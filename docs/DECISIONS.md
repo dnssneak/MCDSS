@@ -10,11 +10,24 @@ This file records what the team has decided, and what is still open. Where a dec
 
 | ID | Question | Options | Recommendation | SRDS impact | Needed by |
 | --- | --- | --- | --- | --- | --- |
-| D2 | Which chest X-ray formats and limits? | PNG + JPEG only, or PNG + JPEG + DICOM (.dcm, needs pydicom). Size and resolution limits. | The designs show PNG/JPEG, max 10 MB, min 1024 × 1024 px. The earlier plan suggested 10 KB to 20 MB and min 512 × 512 px, plus DICOM. Placeholders until decided. | None (SFR-006 does not fix formats) | F12 |
 | D7 | Who builds what? | Proposal split, or another | Yahya: auth, patients, clinical records, Assistant, dashboard UI. Talal: admin portal, approvals, permissions, X-ray upload and validation. | None | Planning |
-| D19 | Which designed details need storage that the ERD does not have? (Display IDs and the details of X-ray requests are decided: see 30 Nov 2026.) X-ray file details. (Who reviewed a change request is decided: see 6 Dec 2026, F10. The PT-17 and PT-18 text is decided: see 6 Dec 2026.) (SRDS V2 now covers patient change requests with `ChangeRequest`, and rejection and suspension reasons with `Radiologist.statusReason`.) | Ask when building each feature, and only if it cannot work with the ERD | Try existing data first. For the reviewer, use the `ActivityLog` entry for the decision, with the request's ID in its `details`. This needs no diagram change. | Ask then | F12 |
 
 ## Decided
+
+### Chest X-ray upload (F12), 6 Dec 2026
+Decided by Talal Ahmed Tarar.
+- **D2, formats and limits:** PNG or JPEG only, up to 10 MB, at least 1024 × 1024 px, as on the boards. DICOM is refused (XR-06), so pydicom is not used.
+- **Storage:** a private Supabase Storage bucket, reached only by the backend with `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. Each file gets a random name, kept in `image_path`. An X-ray uploaded on one computer opens on the other.
+- **D19, file details:** no new columns. The original file name is kept in the "Chest X-ray uploaded" log entry ("XR-NNNNN · patient name · file name"), as F10 does with the `REQ-` ID. Size and resolution are read from the stored file.
+- **Libraries:** Pillow (real file type, full decode, resolution) and python-multipart (file uploads in FastAPI). OpenCV is not added, because Pillow covers every check.
+- **Smaller choices (Claude Code, following the above):**
+  - The browser runs the XR-03 checks as soon as a file is chosen, so a bad file is refused before it is sent. The server runs every check again and is the one that counts.
+  - Messages not on the boards, in the same style: "This is a .pdf file. Chest X-rays must be PNG or JPEG." (any other file type), and "The file is a PNG image but its name ends in .jpg. Rename it to .png and retry." (the name and the real type disagree). An empty file counts as an unsupported format. An image over 100 million pixels is refused as damaged, so a small file cannot fill the server's memory.
+  - If several files are dropped, the first is used.
+  - The file name is cleaned before it is shown or logged: folders and control characters are dropped, and "·" becomes "-".
+  - Any failure that is not a check (connection lost, storage down, permission refused) shows XR-10 with its reason, and nothing is kept. A row the database could not save has its file removed.
+  - The first upload makes the private `chest-xrays` bucket. The registration email code service now uses the same Supabase helper (`core/supabase.py`).
+  - After saving, the patient page opens on the Chest X-rays tab. Until F13 builds the list, that tab still shows XR-02.
 
 ### Clinical records (F11), 6 Dec 2026
 Decided by Talal Ahmed Tarar.

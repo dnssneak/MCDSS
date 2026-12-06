@@ -38,3 +38,19 @@
 /* Light scroll bar on the dark viewer */
 .mc-viewer * { scrollbar-color: rgba(255, 255, 255, 0.35) transparent; }
 .mc-viewer ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border: 0; }
+
+/* Upload page (XR-03 to XR-10) */
+.drop-link { cursor: pointer; }
+.drop-link[aria-disabled="true"] { cursor: not-allowed; color: var(--text-muted); }
+.mc-sr:focus-visible + .mc-drop .drop-link { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: var(--radius-xs); }
+.mc-thumb--error { background: var(--error-tint); color: var(--error); }
+.thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.check-spinner { width: 12px; height: 12px; }
+.mc-row.end { justify-content: flex-end; }
+
+/* Phones: a text button or badge goes under the file details, so a long message keeps its width. */
+@media (max-width: 720px) {
+  .mc-filerow { grid-template-columns: 48px minmax(0, 1fr) auto; }
+  .mc-filerow .mc-thumb { width: 48px; height: 48px; }
+  .mc-filerow > .mc-btn:not(.mc-btn--icon), .mc-filerow > .mc-badge { grid-column: 2 / -1; justify-self: start; }
+}
