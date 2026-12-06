@@ -7,13 +7,17 @@ import EmptyState from "../../components/ui/EmptyState.jsx";
 import LoadError from "../../components/ui/LoadError.jsx";
 import TopLoader from "../../components/ui/TopLoader.jsx";
 import { SMALL_ICON } from "../../components/ui/iconProps.js";
+import { can } from "../../auth/roles.js";
+import useAuth from "../../auth/useAuth.js";
 import useLoad from "../../hooks/useLoad.js";
+import { AddRecordLink } from "./NoPatientData.jsx";
 import { formatDateTime } from "../../lib/formatDate.js";
 
 const EVENTS = {
   ADDED_PATIENT: { label: "Patient added", icon: Plus, group: "" },
   EDITED_PATIENT: { label: "Patient edited", icon: Pencil, group: "changes" },
   ADDED_CLINICAL_RECORD: { label: "Clinical record added", icon: ClipboardList, group: "records" },
+  EDITED_CLINICAL_RECORD: { label: "Clinical record edited", icon: Pencil, group: "records" },
   UPLOADED_CHEST_XRAY: { label: "Chest X-ray uploaded", icon: Image, group: "xrays" },
   APPROVED_CHANGE_REQUEST: { label: "Record changed", icon: Pencil, group: "changes" },
 };
@@ -22,10 +26,19 @@ export default function HistoryTab({ patient }) {
   const { display_id: displayId } = patient;
   const load = useCallback(() => getPatientHistory(displayId), [displayId]);
   const { data, error, loading, reload } = useLoad(load);
+  const { user } = useAuth();
   if (data?.every((event) => event.action === "ADDED_PATIENT")) {
     return (
       <div className="mc-card">
-        <EmptyState icon={History} title="No history yet">
+        <EmptyState
+          icon={History}
+          title="No history yet"
+          link={
+            can(user, "ADD_CLINICAL_RECORDS") && (
+              <AddRecordLink patient={patient} tone="secondary" />
+            )
+          }
+        >
           Clinical records and chest X-rays for this patient will be listed here by date.
         </EmptyState>
       </div>

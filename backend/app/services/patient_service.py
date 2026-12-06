@@ -26,6 +26,7 @@ HISTORY = (
     ActivityType.ADDED_PATIENT,
     ActivityType.EDITED_PATIENT,
     ActivityType.ADDED_CLINICAL_RECORD,
+    ActivityType.EDITED_CLINICAL_RECORD,
     ActivityType.UPLOADED_CHEST_XRAY,
     ActivityType.APPROVED_CHANGE_REQUEST,
 )

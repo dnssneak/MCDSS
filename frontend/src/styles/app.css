@@ -8,6 +8,7 @@
 @import "./assistant.css";
 @import "./patients.css";
 @import "./change-requests.css";
+@import "./clinical-records.css";
 @import "./responsive.css";
 
 *, *::before, *::after { box-sizing: border-box; }

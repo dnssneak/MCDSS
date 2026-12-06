@@ -1,0 +1,9 @@
+/* Clinical records (CL-01 to CL-06), from the cl01, cl03, cl06 and pt08 boards. */
+.legend-note { font-weight: 400; font-size: 13px; color: var(--text-muted); }
+.mc-row.choices { gap: var(--space-5); }
+.reading { font: 500 18px/26px var(--font-sans); font-variant-numeric: tabular-nums; }
+.reading--text { font-size: 15px; }
+.self-start { align-self: flex-start; }
+.records-table td.symptoms { min-width: 200px; }
+.drawer__head .ov .drawer__id { text-transform: none; font-weight: 400; letter-spacing: 0; }
+.vitals-grid { gap: var(--space-4) var(--space-5); }

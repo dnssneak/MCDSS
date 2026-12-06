@@ -12,12 +12,22 @@ This file records what the team has decided, and what is still open. Where a dec
 | --- | --- | --- | --- | --- | --- |
 | D2 | Which chest X-ray formats and limits? | PNG + JPEG only, or PNG + JPEG + DICOM (.dcm, needs pydicom). Size and resolution limits. | The designs show PNG/JPEG, max 10 MB, min 1024 × 1024 px. The earlier plan suggested 10 KB to 20 MB and min 512 × 512 px, plus DICOM. Placeholders until decided. | None (SFR-006 does not fix formats) | F12 |
 | D7 | Who builds what? | Proposal split, or another | Yahya: auth, patients, clinical records, Assistant, dashboard UI. Talal: admin portal, approvals, permissions, X-ray upload and validation. | None | Planning |
-| D9 | Exact fields of a clinical record | Free text per SRDS (`symptoms`, `medicalHistory`, `smokingStatus`, `vitalSigns`, `labResults`), or the structured form in CL-03 stored inside those same fields | Build CL-03 as designed and store it inside the SRDS fields (vital signs and labs as structured text/JSON), so the SRDS does not change. Fields may change when the AI dataset is chosen in 8th semester. | None if stored in the SRDS fields | F11 |
-| D10 | Valid ranges for vital signs and labs | Any | Propose ranges when building F11 and get approval. | None | F11 |
-| D21 | How does editing a clinical record look, and which permission controls it? (Editing itself is decided.) The designs have no edit action or edit screen, and AD-14 has no permission for it. | Ask when building F11 | Add an Edit button to the CL-06 panel that opens the CL-03 form with the saved values, and use the permission for adding clinical records. | None | F11 |
 | D19 | Which designed details need storage that the ERD does not have? (Display IDs and the details of X-ray requests are decided: see 30 Nov 2026.) X-ray file details. (Who reviewed a change request is decided: see 6 Dec 2026, F10. The PT-17 and PT-18 text is decided: see 6 Dec 2026.) (SRDS V2 now covers patient change requests with `ChangeRequest`, and rejection and suspension reasons with `Radiologist.statusReason`.) | Ask when building each feature, and only if it cannot work with the ERD | Try existing data first. For the reviewer, use the `ActivityLog` entry for the decision, with the request's ID in its `details`. This needs no diagram change. | Ask then | F12 |
 
 ## Decided
+
+### Clinical records (F11), 6 Dec 2026
+Decided by Talal Ahmed Tarar.
+- **D9, fields and storage:** CL-03 is built as designed and stored in the ERD's five columns, with no new columns. `vital_signs` holds JSON with temperature, heart rate, blood pressure, respiratory rate and SpO₂. `lab_results` holds JSON with WBC, CRP and other results. `smoking_status` holds one of Never smoked, Former smoker, Current smoker or Unknown. Symptoms, all five vital signs and smoking status are required. Lab results ("if available") and medical history are optional.
+- **D10, allowed ranges:** temperature 30.0 to 45.0 °C (one decimal); heart rate 20 to 250 bpm; blood pressure written as systolic/diastolic, systolic 50 to 260 and diastolic 20 to 160 mmHg, with systolic higher; respiratory rate 4 to 60 /min; SpO₂ 50 to 100 % (whole numbers for these four); WBC 0.1 to 100.0 ×10⁹/L (one decimal); CRP 0 to 500 mg/L (up to one decimal). Text fields take up to 2000 characters. Each message gives the range and unit, as CL-04 does, for example "Enter a heart rate between 20 and 250 bpm."
+- **D21, editing:** an "Edit record" button in the CL-06 panel opens the CL-03 form, titled "Edit clinical record", with the saved values and the same checks. The "Add clinical records" permission controls it, so AD-14 does not change. The toast says "Clinical record updated".
+- **Editing is logged:** "Edited clinical record" is added to the activity log, and the History tab shows it as "Clinical record edited". This adds one action to the logging rule (see "Team decisions, 29 Nov 2026").
+- **Smaller choices (Claude Code, following the above):**
+  - Each record gets a `CR-NNNNN` ID made like the patient ID. The log entries read "CR-NNNNN · patient name". An edit that changes nothing is not logged.
+  - The edit form's button reads "Save changes" and its toast "Clinical record updated", with the same "For {name}, {CR ID}" line as CL-05.
+  - After saving, the patient page opens on the Clinical records tab.
+  - With "View clinical records" off, the Clinical records tab says it is not enabled and the Overview leaves out the Latest clinical record card. With "Add clinical records" off, the Add buttons and the "Add to this patient" card are hidden. Upload chest X-ray joins that card with F12.
+  - PT-16 (no history yet) and CL-02 get the Add clinical record button for users who may add records.
 
 ### Change requests (F10), 6 Dec 2026
 Decided by Talal Ahmed Tarar.
@@ -28,7 +38,7 @@ Decided by Talal Ahmed Tarar.
 - **A pending request when the Head Radiologist opens the patient:** the Head can still edit or delete directly. The patient page shows the Head a note naming the radiologist and the requested change, with a Review request link. If the Head deletes the patient anyway, the request stays pending; its panel says the patient was deleted, and only Reject works.
 - **Request permission off:** the Request update or Request deletion button stays in the header but is disabled, and a short line under the header says which one is not enabled for the account. This also works on a phone.
 - **Smaller choices (Claude Code, following the above):**
-  - Each request gets a `CR-NNNNN` ID made like the patient ID (the 30 Nov rule). The log entries for sending, approving and rejecting a request end with it, for example "PT-2026-00145 · Tariq Mehmood · CR-12345", so the reviewer is found without showing a long UUID on AD-23.
+  - Each request gets a `REQ-NNNNN` ID made like the patient ID (the 30 Nov rule). The log entries for sending, approving and rejecting a request end with it, for example "PT-2026-00145 · Tariq Mehmood · REQ-12345", so the reviewer is found without showing a long UUID on AD-23. (First built as `CR-NNNNN`, which the clinical record designs already use; changed to `REQ-` by Talal on 6 Dec 2026, before any real request existed.)
   - Only one pending request per patient. A second one is refused with "A request for this patient is already waiting for the Head Radiologist."
   - A Request update with nothing changed is refused with "Change at least one detail."
   - The Head Radiologist edits directly, so the API refuses a change request from the Head (403).
@@ -67,7 +77,7 @@ Decided by the team on 29 Nov 2026. These replace any earlier decision they conf
 - The activity log records only:
   - adding a patient
   - viewing a patient
-  - adding a clinical record
+  - adding a clinical record, and editing one (user, 6 Dec 2026)
   - uploading a chest X-ray
   - viewing a chest X-ray
   - sending a change request for a patient or X-ray

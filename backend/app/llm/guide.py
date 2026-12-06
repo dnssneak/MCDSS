@@ -8,10 +8,6 @@ from app.models import Role
 # Planned features, from the plan and the final designs. Only what is decided: open decisions
 # (such as the X-ray formats, D2) are left out. When one is built, move it to the guides below.
 COMING_SOON = """\
-Clinical records: added on the patient's Clinical records tab, with symptoms, vital signs \
-(temperature, heart rate, blood pressure, breathing rate, oxygen level), smoking status, lab \
-results and medical history. Values outside the allowed range are flagged. Saved records can be \
-edited.
 Chest X-rays: uploaded on the patient's Chest X-rays tab. MCDSS checks the file type, size, that \
 the file is not damaged, and the resolution, and says what is wrong if a check fails. The \
 accepted file types, size and resolution are not decided yet, so never name any. A valid X-ray \
@@ -32,6 +28,16 @@ gender exists, a warning offers Open existing patient or Save anyway. Patients l
 search by name or patient ID, a gender filter and sorting. A radiologist sees only the patients \
 they added; the Head Radiologist sees all, with who added each. A patient's page has Overview, \
 Clinical records, Chest X-rays and History tabs. Adding and opening a patient are logged.
+Clinical records: on the patient's page, select Add clinical record (Overview or Clinical \
+records tab). Enter the presenting symptoms, the five vital signs (temperature in °C, heart \
+rate in bpm, blood pressure as systolic/diastolic such as 118/76, respiratory rate per minute \
+and SpO2 in %) and the smoking status; these are required. Lab results (WBC, CRP, other \
+results) and medical history are optional. Allowed ranges: temperature 30.0 to 45.0, heart \
+rate 20 to 250, systolic 50 to 260 and diastolic 20 to 160, respiratory rate 4 to 60, SpO2 50 \
+to 100, WBC 0.1 to 100.0, CRP 0 to 500. A value outside its range is marked with its range, \
+and the record is not saved until it is fixed. Each record gets an ID such as CR-00291. The \
+Clinical records tab lists them newest first; View opens one, and Edit record changes it with \
+the same checks. Records cannot be deleted on their own. Adding and editing are logged.
 Dashboard: numbers and recent items for the user's role. "This week" means Monday to today.
 My profile: shows the email, role, status, member since and last active. Users can change their \
 name and phone number under "Your details", then select Save changes. The email cannot be changed.
@@ -54,9 +60,9 @@ Messages can have up to 500 characters, with up to 5 a minute. It cannot see pat
 records, open pages or change anything."""
 
 RADIOLOGIST = """\
-Can do now: see the dashboard, add, find and open their patients, ask for a patient to be \
-updated or deleted, change their name and phone in My profile, change their password and ask \
-the Assistant. The rest is coming soon.
+Can do now: see the dashboard, add, find and open their patients, add and edit clinical \
+records, ask for a patient to be updated or deleted, change their name and phone in My \
+profile, change their password and ask the Assistant. The rest is coming soon.
 Change a patient: a radiologist cannot change or delete a patient directly. On the patient's \
 page, Request update opens a form: change the details, give a reason, then Send change request. \
 Request deletion asks for a reason. The Head Radiologist approves or rejects; nothing changes \
@@ -72,7 +78,8 @@ denied on those pages.
 To ask for a permission or account change, contact the Head Radiologist outside MCDSS."""
 
 HEAD_RADIOLOGIST = """\
-Can do now: see the dashboard, add, find, open, edit and delete patients, decide change \
+Can do now: see the dashboard, add, find, open, edit and delete patients, add and edit \
+clinical records for any patient, decide change \
 requests, use My profile and the Assistant, decide registrations, view, suspend and reactivate \
 radiologists, change their permissions, and read the activity log. The rest is coming soon.
 Edit or delete a patient: open the patient, then select Edit patient or Delete patient. Changes \

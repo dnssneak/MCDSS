@@ -18,16 +18,16 @@ The team works one person at a time. This file is committed together with the co
 | F3 | Password recovery and change password | Done (emails redesigned 2 Dec) | 2026-12-02 |
 | F4 | Head Radiologist: registrations | Done | 2026-11-29 |
 | F5 | Head Radiologist: radiologists, suspend, reactivate | Done | 2026-11-29 |
-| F6 | Head Radiologist: permissions | Built; view and add patients (F9) and patient update and deletion requests (F10) checked; check the rest with F11 to F15 | 2026-12-06 |
-| F7 | Activity log | Built; patient work (F9) and sending and deciding change requests (F10) checked; check the rest with F11 to F13 | 2026-12-06 |
+| F6 | Head Radiologist: permissions | Built; patients (F9), patient requests (F10) and clinical records (F11) checked; check the rest with F12 to F15 | 2026-12-06 |
+| F7 | Activity log | Built; patient work (F9), change requests (F10) and adding and editing clinical records (F11) checked; check the rest with F12 and F13 | 2026-12-06 |
 | F8 | Dashboards (Radiologist and Head) | Built; approval banner shows once (2 Dec); check each count and list with its feature (F9 to F13) | 2026-12-02 |
 | F9 | Patients: add, list, search, view | Done | 2026-12-06 |
 | F10 | Patient change requests and Head approval | Done; X-ray deletion requests moved to F13 | 2026-12-06 |
-| F11 | Clinical records | Not started | |
+| F11 | Clinical records | Done | 2026-12-06 |
 | F12 | Chest X-ray upload and validation | Not started | |
 | F13 | Chest X-ray list and viewer | Not started | |
 | F14 | My profile | Done (phone rule changed 2 Dec) | 2026-12-02 |
-| F15 | Assistant (chatbot) | Built; real Groq replies checked; update the guide and examples with F9 to F13 | 2026-12-02 |
+| F15 | Assistant (chatbot) | Built; real Groq replies checked; guide updated for F9 to F11, update it with F12 and F13 | 2026-12-06 |
 | F16 | Global states and error pages | In progress; GL-13 patient loader done (6 Dec); unsaved-changes dialog and final check come with or after F10 to F13 | 2026-12-06 |
 | F17 | Hardening, seed data, deployment dry run | Not started | |
 
@@ -42,7 +42,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 - **Wrap-up checks:** most were done on 2 Dec. The phone and Edge flows were stopped at the user's request; see the 2026-12-02 entry.
 - **Number cards on phones (optional, does not block F9):** when an odd number of them fits in two columns, such as 3 with one permission off, there is an empty space beside the last one. This comes from the design's own card grid. Keep it (recommended), or make the last card wider?
 - **Permission changes:** did someone on the team make the two changes on 30 Nov at 00:39? If not, check the radiologists' permissions. Also, can the old test server on port 8010 of this computer be stopped?
-- Figure 5.3 needs `updateClinicalData()` back in `ClinicalRecord`. Needed by F11; this does not block F0.
+- Figure 5.3 needs `updateClinicalData()` back in `ClinicalRecord` (SRDS change 6 in `docs/DECISIONS.md`). Editing is built in F11; the diagram still needs the change before the viva.
 - Before the viva: figure 5.4.3 needs `recordActivity()` back, pointing to `ActivityLog`, and the UC-04 text needs to allow approving a rejected request. Neither blocks F4.
 - The user still needs to confirm that emails arrive in a real inbox (check spam too). The new HTML emails have not been sent for real.
 - Everyone needs their own `JWT_SECRET` in `.env`, or the API will not start (see `.env.example`).
@@ -64,6 +64,57 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-06 · Talal · F11 Clinical records
+
+**Asked:** commit and push F10, then build F11.
+**Decisions (Talal):** in `docs/DECISIONS.md`, "Clinical records (F11), 6 Dec 2026":
+- D9: the five ERD columns are used and no columns are added. Vital signs and lab results are stored as JSON. Symptoms, the five vital signs and smoking status are required.
+- D10: the proposed ranges.
+- D21: "Edit record" in the CL-06 panel, controlled by the Add clinical records permission.
+- Edits are logged.
+- Change request IDs are now `REQ-NNNNN` (first built as `CR-` in F10), so `CR-NNNNN` is free for clinical records.
+Smaller choices made by Claude Code are listed under the same heading.
+**Done:**
+- **Backend:**
+  - `GET` and `POST /patients/{id}/clinical-records`, plus `GET` and `PUT .../{CR-id}`. Viewing needs "View clinical records" and adding or editing needs "Add clinical records". Both are for the radiologist who added the patient or for the Head. There is no delete route.
+  - Schema `clinical_record.py` with the D10 checks and messages; service `clinical_record_service.py`; route `clinical_records.py`. No migration.
+  - Adding and editing are logged as "CR-NNNNN · name", and the History tab shows both.
+  - `format_request_id()` now gives `REQ-`.
+- **Frontend** (`features/clinical-records/`):
+  - CL-01 list, CL-02 empty state, CL-03 form (add and edit), CL-04 summary and field messages, CL-03 saving state, CL-05 toast, and the CL-06 panel with Edit record.
+  - PT-08 Overview has the Latest clinical record card and "Add to this patient".
+  - PT-16 has an Add clinical record button.
+  - New `UnitField` and `TextAreaField` components.
+- **Assistant guide:** clinical records moved out of "coming soon", with the ranges.
+**Verified by Claude Code** (temporary API and frontend, test patients, cleaned up afterwards):
+- **API, 49 of 49 passed:**
+  - every field's check when adding and editing (out of range, too many decimals, empty, bad blood pressure format, systolic not higher, too long);
+  - optional labs and history;
+  - JSON storage in the ERD columns;
+  - newest first;
+  - an edit is kept when the record is read again, and an edit that changes nothing is not logged;
+  - 401 when signed out, and 403 for another radiologist and for each permission turned off, on add, view and edit;
+  - the Head may add, view and edit;
+  - DELETE gives 405;
+  - log entries, History and counts are right.
+- **Playwright, 33 of 33 passed:**
+  - the empty states on Overview, Clinical records and History;
+  - 60 °C, 118-76 and an SpO₂ of 193 show CL-04 "Fix 3 values to save", and the count falls as values are fixed;
+  - an empty form shows "Fix 7 values to save";
+  - saving shows the CL-03 saving state (Cancel disabled), then the CL-05 toast, then the CL-01 row;
+  - the CL-06 content;
+  - Edit record, with 45.5 refused, then 37.2 saved and shown in the list and the panel;
+  - the Overview card and "All clinical records";
+  - History shows "Clinical record added" and "Clinical record edited";
+  - the Head sees Add and Edit;
+  - with the permissions off, the cards are hidden and the tab says "not enabled";
+  - at 390 px, CL-01, CL-03, CL-06 and the Overview fit without sideways scrolling.
+- **Compared with the designs** (cl01, cl02, cl03, cl06, pt08): they match. The vital-sign gap (20 px) and the CL-04 alert spacing were fixed after the first comparison. The CL-01 "cannot be edited" line is left out, as decided.
+- All test patients, records, log entries and permission changes were removed, and Sana's permissions were restored.
+**Plan check:** all four F11 boxes ticked. F6 and F7 are checked for clinical records.
+**Git:** not committed.
+**Next:** commit "Add clinical records" and push once Talal agrees; then F12 (chest X-ray upload, which needs D2).
 
 ### 2026-12-06 · Talal · F10 Patient change requests
 

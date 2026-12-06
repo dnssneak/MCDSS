@@ -8,6 +8,7 @@ from datetime import datetime
 from app.core.local_time import LOCAL_TIME
 
 PATIENT_ID_FORMAT = r"PT-[0-9]{4}-[0-9]{5}"
+RECORD_ID_FORMAT = r"CR-[0-9]{5}"
 
 
 def _get_number(record_id: uuid.UUID) -> str:
@@ -25,11 +26,16 @@ def format_patient_id(patient_id: uuid.UUID, created_at: datetime) -> str:
     return f"PT-{created_at.astimezone(LOCAL_TIME).year}-{_get_number(patient_id)}"
 
 
+def format_record_id(record_id: uuid.UUID) -> str:
+    """A clinical record, for example "CR-00291" (CL-01)."""
+    return f"CR-{_get_number(record_id)}"
+
+
 def format_xray_id(xray_id: uuid.UUID) -> str:
     """For example "XR-00311"."""
     return f"XR-{_get_number(xray_id)}"
 
 
 def format_request_id(request_id: uuid.UUID) -> str:
-    """For example "CR-12345". Ends each log entry about the request (DECISIONS.md, 6 Dec 2026)."""
-    return f"CR-{_get_number(request_id)}"
+    """For example "REQ-12345". Ends each log entry about the request (DECISIONS.md, 6 Dec 2026)."""
+    return f"REQ-{_get_number(request_id)}"

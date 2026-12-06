@@ -223,10 +223,10 @@ Check the X-ray deletion flow when F12 and F13 are built.
 
 ## F11 Clinical records
 UC-06, SFR-005. Screens: CL-01 to CL-06. Depends on: D9, D10, D21.
-- [ ] Add a record with symptoms, vital signs with units, smoking status, labs, medical history, as CL-03.
-- [ ] Out-of-range or wrongly formatted values show CL-04 with the allowed range.
-- [ ] Records list by date (CL-01), detail panel (CL-06), toast on save (CL-05).
-- [ ] Saved records can be edited, with the same validation as adding one (screen and permission: D21). The CL-01 "cannot be edited" text is left out. There is no separate delete option.
+- [x] Add a record with symptoms, vital signs with units, smoking status, labs, medical history, as CL-03.
+- [x] Out-of-range or wrongly formatted values show CL-04 with the allowed range.
+- [x] Records list by date (CL-01), detail panel (CL-06), toast on save (CL-05).
+- [x] Saved records can be edited, with the same validation as adding one (screen and permission: D21). The CL-01 "cannot be edited" text is left out. There is no separate delete option.
 
 **Claude Code verifies:**
 - **API:** validation of each field when adding and editing; saved edits appear when the record is read again; for adding, viewing and editing, another radiologist gets 403 and signed-out users get 401; there is no delete route.

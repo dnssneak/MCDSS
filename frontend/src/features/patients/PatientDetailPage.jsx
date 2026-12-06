@@ -4,7 +4,7 @@
 // radiologist who added the patient sends change requests instead.
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { isHead } from "../../auth/roles.js";
 import useAuth from "../../auth/useAuth.js";
 import PageLayout from "../../components/layout/PageLayout.jsx";
@@ -17,7 +17,8 @@ import { PatientAccessDenied } from "../errors/AccessDeniedPage.jsx";
 import DeletePatientDialog from "./DeletePatientDialog.jsx";
 import HeadActions from "./HeadActions.jsx";
 import HistoryTab from "./HistoryTab.jsx";
-import { NoRecords, NoXRays } from "./NoPatientData.jsx";
+import RecordsTab from "../clinical-records/RecordsTab.jsx";
+import { NoXRays } from "./NoPatientData.jsx";
 import OverviewTab from "./OverviewTab.jsx";
 import PatientLoading from "./PatientLoading.jsx";
 import PatientNotFound from "./PatientNotFound.jsx";
@@ -26,14 +27,16 @@ import RequestBanners from "./RequestBanners.jsx";
 import RequestDeletionDialog from "./RequestDeletionDialog.jsx";
 import usePatient from "./usePatient.js";
 
-const TABS = { overview: OverviewTab, records: NoRecords, xrays: NoXRays, history: HistoryTab };
+const TABS = { overview: OverviewTab, records: RecordsTab, xrays: NoXRays, history: HistoryTab };
 
 export default function PatientDetailPage() {
   const { displayId } = useParams();
   const { user } = useAuth();
   const navigate = useNavigate();
   const { data: patient, error, slow, reload, name, notFound, denied } = usePatient(displayId);
-  const [tab, setTab] = useState("overview");
+  const location = useLocation();
+  // A link can open a tab, for example Clinical records after saving a record.
+  const [tab, setTab] = useState(location.state?.tab ?? "overview");
   const [deleting, setDeleting] = useState(false);
   const Tab = TABS[tab];
   const head = isHead(user);
@@ -89,7 +92,7 @@ export default function PatientDetailPage() {
               onSelect={setTab}
             />
           </div>
-          <Tab patient={patient} />
+          <Tab patient={patient} onSelectTab={setTab} />
           {deleting && head && (
             <DeletePatientDialog
               patient={patient}

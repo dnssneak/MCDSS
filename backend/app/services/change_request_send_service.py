@@ -16,7 +16,7 @@ from app.services.patient_service import FIELD_NAMES, describe, get_row
 
 
 def _new_request_id(session: Session) -> uuid.UUID:
-    """Picks new digits if the CR- ID is already in use, as for patient IDs (DECISIONS.md)."""
+    """Picks new digits if the REQ- ID is already in use, as for patient IDs (DECISIONS.md)."""
     while True:
         request_id = new_record_id()
         number = str(request_id)[-5:]

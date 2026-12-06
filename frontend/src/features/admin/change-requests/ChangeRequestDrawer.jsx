@@ -70,7 +70,7 @@ export default function ChangeRequestDrawer({ request, onClose }) {
       <Drawer
         label={REQUEST_TYPES[request.request_type].name}
         title={request.patient_name}
-        meta={request.patient_display_id}
+        meta={<span className="mono">{request.patient_display_id}</span>}
         onClose={onClose}
         actions={actions}
       >

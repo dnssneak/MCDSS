@@ -80,7 +80,7 @@ backend/
 ```
 
 - Routes stay thin: parse input, call a service, return a schema. Rules (ownership, status checks, approvals) live in services.
-- The activity log records only these actions: adding or viewing a patient, adding a clinical record, uploading or viewing a chest X-ray, sending a change request for a patient or X-ray, the Head Radiologist's decisions on those requests, and the Head Radiologist's account decisions (approving or rejecting a registration, suspending or reactivating an account, changing permissions), and the Head Radiologist's direct edits and deletions of patients. Do not log sign-in, sign-out, sending a registration, or users changing their own profile or password.
+- The activity log records only these actions: adding or viewing a patient, adding or editing a clinical record, uploading or viewing a chest X-ray, sending a change request for a patient or X-ray, the Head Radiologist's decisions on those requests, and the Head Radiologist's account decisions (approving or rejecting a registration, suspending or reactivating an account, changing permissions), and the Head Radiologist's direct edits and deletions of patients. Do not log sign-in, sign-out, sending a registration, or users changing their own profile or password.
 - `DiagnosisHistory` holds only diagnoses, so never store the activity log there. The log has its own `activity_log` table (D5), which is `ActivityLog` in SRDS V2 (figures 5.3 and 5.4).
 
 ## 2. Writing code

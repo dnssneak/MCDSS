@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from "react-router";
 import AppShell from "../components/layout/AppShell.jsx";
 import ActivityLogPage from "../features/admin/activity-log/ActivityLogPage.jsx";
 import ChangeRequestsPage from "../features/admin/change-requests/ChangeRequestsPage.jsx";
+import RecordFormPage from "../features/clinical-records/RecordFormPage.jsx";
 import RadiologistDetailPage from "../features/admin/radiologists/RadiologistDetailPage.jsx";
 import RadiologistsPage from "../features/admin/radiologists/RadiologistsPage.jsx";
 import RegistrationsPage from "../features/admin/registrations/RegistrationsPage.jsx";
@@ -37,6 +38,11 @@ export default function AppRoutes() {
           <Route path="/patients/new" element={<AddPatientPage />} />
           <Route path="/patients/:displayId" element={<PatientDetailPage />} />
           <Route path="/patients/:displayId/request-update" element={<RequestUpdatePage />} />
+          <Route path="/patients/:displayId/clinical-records/new" element={<RecordFormPage />} />
+          <Route
+            path="/patients/:displayId/clinical-records/:recordId/edit"
+            element={<RecordFormPage />}
+          />
           <Route path="/profile" element={<ProfilePage />} />
         </Route>
         <Route path="/patients/:displayId/edit" element={<RequireHead />}>
