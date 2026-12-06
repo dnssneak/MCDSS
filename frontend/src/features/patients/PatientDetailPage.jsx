@@ -11,7 +11,6 @@ import PatientHeader from "../../components/layout/PatientHeader.jsx";
 import LoadError from "../../components/ui/LoadError.jsx";
 import StillLoading from "../../components/ui/StillLoading.jsx";
 import Tabs from "../../components/ui/Tabs.jsx";
-import TopLoader from "../../components/ui/TopLoader.jsx";
 import { SMALL_ICON } from "../../components/ui/iconProps.js";
 import { PatientAccessDenied } from "../errors/AccessDeniedPage.jsx";
 import DeletePatientDialog from "./DeletePatientDialog.jsx";
@@ -19,6 +18,7 @@ import HeadActions from "./HeadActions.jsx";
 import HistoryTab from "./HistoryTab.jsx";
 import { NoRecords, NoXRays } from "./NoPatientData.jsx";
 import OverviewTab from "./OverviewTab.jsx";
+import PatientLoading from "./PatientLoading.jsx";
 import PatientNotFound from "./PatientNotFound.jsx";
 import usePatient from "./usePatient.js";
 
@@ -28,7 +28,7 @@ export default function PatientDetailPage() {
   const { displayId } = useParams();
   const { user } = useAuth();
   const navigate = useNavigate();
-  const { data: patient, error, loading, slow, reload, notFound, denied } = usePatient(displayId);
+  const { data: patient, error, slow, reload, name, notFound, denied } = usePatient(displayId);
   const [tab, setTab] = useState("overview");
   const [deleting, setDeleting] = useState(false);
   const Tab = TABS[tab];
@@ -41,22 +41,28 @@ export default function PatientDetailPage() {
     );
   }
 
+  if (!patient && !error) {
+    return (
+      <PageLayout section="Patients" title={name}>
+        {slow ? <StillLoading onRetry={reload} /> : <PatientLoading name={name} />}
+      </PageLayout>
+    );
+  }
+
   return (
-    <PageLayout section="Patients" title={patient?.patient_name ?? displayId}>
-      {loading && <TopLoader />}
+    <PageLayout section="Patients" title={patient?.patient_name ?? name}>
       <Link className="back" to="/patients">
         <ArrowLeft {...SMALL_ICON} />
         Patients
       </Link>
       {notFound && <PatientNotFound displayId={displayId} />}
       {error && !notFound && <LoadError error={error} onRetry={reload} />}
-      {slow && <StillLoading onRetry={reload} />}
       {patient && (
         <>
           <div className="stack-4">
             <PatientHeader patient={patient}>
               {isHead(user) && (
-                <HeadActions displayId={displayId} onDelete={() => setDeleting(true)} />
+                <HeadActions patient={patient} onDelete={() => setDeleting(true)} />
               )}
             </PatientHeader>
             <Tabs

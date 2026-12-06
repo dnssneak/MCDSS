@@ -1,6 +1,7 @@
 // Recently added patients (RD-01). Only shown when there are patients.
 import { Link } from "react-router";
 import { formatDate } from "../../lib/formatDate.js";
+import { patientLink } from "../patients/patientLink.js";
 import TableCard from "./TableCard.jsx";
 
 export default function RecentPatientsTable({ patients }) {
@@ -13,7 +14,7 @@ export default function RecentPatientsTable({ patients }) {
       {patients.map((patient) => (
         <tr key={patient.patient_id}>
           <td className="name">
-            <Link to={`/patients/${patient.display_id}`}>{patient.patient_name}</Link>
+            <Link {...patientLink(patient)}>{patient.patient_name}</Link>
           </td>
           <td className="id">{patient.display_id}</td>
           <td className="num">{patient.age}</td>

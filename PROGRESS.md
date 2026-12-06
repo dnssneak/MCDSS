@@ -28,7 +28,7 @@ The team works one person at a time. This file is committed together with the co
 | F13 | Chest X-ray list and viewer | Not started | |
 | F14 | My profile | Done (phone rule changed 2 Dec) | 2026-12-02 |
 | F15 | Assistant (chatbot) | Built; real Groq replies checked; update the guide and examples with F9 to F13 | 2026-12-02 |
-| F16 | Global states and error pages | In progress; welcome splash added (2 Dec); unsaved-changes dialog, GL-13 patient loader and final check come with or after F9 to F13 | 2026-12-02 |
+| F16 | Global states and error pages | In progress; GL-13 patient loader done (6 Dec); unsaved-changes dialog and final check come with or after F10 to F13 | 2026-12-06 |
 | F17 | Hardening, seed data, deployment dry run | Not started | |
 
 Status values: Not started, In progress, Blocked (say on what), Done (all acceptance criteria met and verified by Claude Code).
@@ -64,6 +64,26 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-06 · Talal · F16 GL-13 patient loader
+
+**Asked:** fix the progress log's push note, then build the GL-13 loader that was planned with F9.
+**Done:**
+- **Progress log:** the push note was fixed in its own commit and pushed: `Note F9 push in progress log`.
+- **Loader:** `features/patients/PatientLoading.jsx` (GL-13: top bar, the animated mark, "Loading {name}", "Getting the patient record, X-rays and clinical records."). It is used by the patient page and Edit patient until the patient loads; after 10 seconds "Still loading" takes over, as on other pages.
+- **Patient name:** `patientLink.js` makes every link to a patient carry the name: the list, the dashboard, the duplicate warning, after saving, and the edit page's links. An address typed or pasted shows the patient ID instead.
+**Verified by Claude Code:** temporary API and frontend, with the patient request slowed down on purpose. 9 of 9 passed:
+- from the list, the name shows in the loader and the top bar, with the progress bar and no back link or tabs; the page then opens;
+- a typed address shows "Loading PT-…";
+- it fits on a 390px phone;
+- Edit patient uses it, "Still loading" appears after 10 seconds, and Cancel passes the name back;
+- PT-09 still shows for an unknown ID.
+
+Compared with `gl13-page-loading` at 1280px: it matches. The test patient and its 9 log entries were deleted, and the scripts and screenshots were removed.
+**Decisions:** none from the user. The ID fallback is noted under "Patients (F9), 6 Dec 2026" in `docs/DECISIONS.md`.
+**Plan check:** F16's GL-13 box is ticked. F16 still has the unsaved-changes dialog and the final check open.
+**Git:** committed and pushed to main: `Add patient page loader`.
+**Next:** commit this, then F10 (change requests).
 
 ### 2026-12-06 · Talal · F9 Patients
 

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { isHead } from "../../auth/roles.js";
 import useAuth from "../../auth/useAuth.js";
 import { formatDate } from "../../lib/formatDate.js";
+import { patientLink } from "./patientLink.js";
 
 export default function PatientTable({
   patients,
@@ -55,7 +56,7 @@ export default function PatientTable({
                 <td className="actions">
                   <Link
                     className="mc-btn mc-btn--ghost mc-btn--sm"
-                    to={`/patients/${patient.display_id}`}
+                    {...patientLink(patient)}
                     aria-label={`Open ${patient.patient_name}`}
                   >
                     Open

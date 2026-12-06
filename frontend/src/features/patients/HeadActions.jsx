@@ -3,11 +3,12 @@
 import { Pencil, Trash2 } from "lucide-react";
 import { Link } from "react-router";
 import { SMALL_ICON } from "../../components/ui/iconProps.js";
+import { patientLink } from "./patientLink.js";
 
-export default function HeadActions({ displayId, onDelete }) {
+export default function HeadActions({ patient, onDelete }) {
   return (
     <div className="mc-row">
-      <Link className="mc-btn mc-btn--secondary" to={`/patients/${displayId}/edit`}>
+      <Link className="mc-btn mc-btn--secondary" {...patientLink(patient, "/edit")}>
         <Pencil {...SMALL_ICON} />
         Edit patient
       </Link>

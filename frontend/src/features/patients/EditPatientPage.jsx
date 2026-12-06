@@ -10,28 +10,34 @@ import LoadError from "../../components/ui/LoadError.jsx";
 import StillLoading from "../../components/ui/StillLoading.jsx";
 import SubmitButton from "../../components/ui/SubmitButton.jsx";
 import { useToast } from "../../components/ui/Toast.jsx";
-import TopLoader from "../../components/ui/TopLoader.jsx";
 import { SMALL_ICON } from "../../components/ui/iconProps.js";
 import useForm from "../../hooks/useForm.js";
 import PatientFields from "./PatientFields.jsx";
+import PatientLoading from "./PatientLoading.jsx";
 import PatientNotFound from "./PatientNotFound.jsx";
+import { patientLink } from "./patientLink.js";
 import usePatient from "./usePatient.js";
 import { toPatientDetails, validatePatient } from "./validatePatient.js";
 
 export default function EditPatientPage() {
   const { displayId } = useParams();
-  const { data: patient, error, loading, slow, reload, notFound } = usePatient(displayId);
-  const name = patient?.patient_name;
+  const { data: patient, error, slow, reload, name, notFound } = usePatient(displayId);
+  if (!patient && !error) {
+    return (
+      <PageLayout section="Patients" title={name}>
+        {slow ? <StillLoading onRetry={reload} /> : <PatientLoading name={name} />}
+      </PageLayout>
+    );
+  }
+  const shownName = patient?.patient_name ?? name;
   return (
-    <PageLayout section="Patients" title={name ?? displayId}>
-      {loading && <TopLoader />}
-      <Link className="back" to={`/patients/${displayId}`}>
+    <PageLayout section="Patients" title={shownName}>
+      <Link className="back" {...patientLink({ display_id: displayId, patient_name: shownName })}>
         <ArrowLeft {...SMALL_ICON} />
-        {name ?? "Patient"}
+        {shownName}
       </Link>
       {notFound && <PatientNotFound displayId={displayId} />}
       {error && !notFound && <LoadError error={error} onRetry={reload} />}
-      {slow && <StillLoading onRetry={reload} />}
       {patient && <EditForm patient={patient} />}
     </PageLayout>
   );
@@ -41,7 +47,7 @@ function EditForm({ patient }) {
   const navigate = useNavigate();
   const showToast = useToast();
   const [failure, setFailure] = useState(null);
-  const pagePath = `/patients/${patient.display_id}`;
+  const link = patientLink(patient);
   const { field, submit, busy, setErrors } = useForm({
     patient_name: patient.patient_name,
     age: String(patient.age),
@@ -52,8 +58,10 @@ function EditForm({ patient }) {
     setFailure(null);
     try {
       await editPatient(patient.display_id, toPatientDetails(values));
-      showToast(`${values.patient_name.trim()} updated`);
-      navigate(pagePath, { replace: true });
+      const saved = { ...patient, patient_name: values.patient_name.trim() };
+      showToast(`${saved.patient_name} updated`);
+      const { to, state } = patientLink(saved);
+      navigate(to, { replace: true, state });
     } catch (error) {
       if (error.fields) setErrors(error.fields);
       else setFailure(error);
@@ -83,7 +91,7 @@ function EditForm({ patient }) {
         )}
         <PatientFields field={field} />
         <div className="mc-card__foot">
-          <Link className="mc-btn mc-btn--secondary" to={pagePath}>
+          <Link className="mc-btn mc-btn--secondary" {...link}>
             Cancel
           </Link>
           <SubmitButton busy={busy} busyLabel="Saving">

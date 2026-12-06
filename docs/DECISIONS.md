@@ -35,6 +35,7 @@ Decided by the person running the session (Talal), answering the four F9 questio
   - Until F11 and F12, the Overview, Clinical records and Chest X-rays tabs show the CL-02 and XR-02 empty states without their add and upload buttons, and the "Add to this patient" card is left out.
   - With only the gender filter set and no match, PT-03 says "No patients match this filter" with "Clear filter".
   - After a deletion the Head sees the toast "{name} deleted" on the Patients page.
+  - **GL-13 (patient page loading):** shows on the patient page and Edit patient until the patient loads, then "Still loading" after 10 seconds as on other pages. Links inside MCDSS pass the patient's name along, so it shows at once; an address typed or pasted shows the patient ID instead ("Loading PT-2026-00148"), because the name is not known yet.
   - If viewing patients is off but adding is on, the Patients page shows the heading, Add patient and "This action is not enabled for your account."
 
 ### Team decisions, 29 Nov 2026

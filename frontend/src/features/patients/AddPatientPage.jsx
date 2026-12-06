@@ -14,6 +14,7 @@ import { SMALL_ICON } from "../../components/ui/iconProps.js";
 import useForm from "../../hooks/useForm.js";
 import DuplicateWarning from "./DuplicateWarning.jsx";
 import PatientFields from "./PatientFields.jsx";
+import { patientLink } from "./patientLink.js";
 import { EMPTY_PATIENT, toPatientDetails, validatePatient } from "./validatePatient.js";
 
 export default function AddPatientPage() {
@@ -32,8 +33,9 @@ export default function AddPatientPage() {
         allow_duplicate: allowDuplicate,
       });
       showToast(`${patient.patient_name} added`, `Patient ID ${patient.display_id}`);
-      const canView = can(user, "VIEW_PATIENTS");
-      navigate(canView ? `/patients/${patient.display_id}` : "/patients", { replace: true });
+      if (!can(user, "VIEW_PATIENTS")) return navigate("/patients", { replace: true });
+      const { to, state } = patientLink(patient);
+      navigate(to, { replace: true, state });
     } catch (error) {
       if (error.duplicate) setDuplicate(error.duplicate);
       else if (error.fields) form.setErrors(error.fields);
