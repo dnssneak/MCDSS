@@ -18,7 +18,7 @@ The team works one person at a time. This file is committed together with the co
 | F3 | Password recovery and change password | Done (emails redesigned 2 Dec) | 2026-12-02 |
 | F4 | Head Radiologist: registrations | Done | 2026-11-29 |
 | F5 | Head Radiologist: radiologists, suspend, reactivate | Done | 2026-11-29 |
-| F6 | Head Radiologist: permissions | Built; patients (F9), patient requests (F10), clinical records (F11), uploads (F12), viewing X-rays and X-ray deletion requests (F13) checked | 2026-12-06 |
+| F6 | Head Radiologist: permissions | Done; every permission checked (F17 access check and live site) | 2026-12-07 |
 | F7 | Activity log | Done; every logged action checked by F13 | 2026-12-06 |
 | F8 | Dashboards (Radiologist and Head) | Built; approval banner shows once (2 Dec); check each count and list with its feature (F9 to F13) | 2026-12-02 |
 | F9 | Patients: add, list, search, view | Done | 2026-12-06 |
@@ -65,6 +65,20 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-12-07 · Talal Ahmed Tarar · Wrap-up after the deployment
+
+**Asked:** commit and push, list what is left and what is tested, a notes file for the team, then wrap up.
+**Done:**
+- Pushed 18e089e. A notes file outside the repository (Talal's Downloads folder) lists the remaining work, what was tested and what was not, and Yahya's setup steps.
+- F6: the last two boxes ticked; the permission checks were done for every feature in F17.
+- **Action for Yahya before running the project:** `git pull`; in his own `.env` change `VITE_API_URL` to `http://localhost:8000/api` and check `SUPABASE_URL`, `SUPABASE_SECRET_KEY` and `JWT_SECRET`; run `.venv\Scripts\python -m pip install -e .` in `backend/` (Pillow and python-multipart are new). No new migrations or frontend packages. The health check is now `/api/health`.
+- **Live site:** pushing does not update https://mcdss.onrender.com; on Render select Manual Deploy, Deploy latest commit.
+**Verified by Claude Code:** live `/api/health` ok; the reseeded demo dashboard shows Tariq Mehmood pending and Fatima Noor rejected (live run); no file over 200 lines; no test files, test setup, screenshots or X-ray images in the repository (the only PNGs are logos); scratch scripts, images and screenshots deleted. No screens changed in this session, so no new screen comparison was needed.
+**Decisions:** none.
+**Plan check:** every box in the plan is ticked except F15's example questions.
+**Git:** see the next entry or `git log`.
+**Next:** upload anonymised demo X-rays on the live site; replace the Groq key (`.env` and Render); put back F15's example questions; test the real emails and an Assistant reply once on the live site; SRDS updates listed in `docs/DECISIONS.md` before the viva.
+
 ### 2026-12-07 · Talal Ahmed Tarar · F17 deployment dry run
 
 **Asked:** deploy to Render step by step, then run the demo script on the live site.
@@ -79,7 +93,7 @@ Copy this block for each new entry, newest first.
 - The demo database was then reset to the seed state (1 Head, 3 radiologists, 9 patients, 8 records, 3 requests, 27 log entries, no X-rays). Test images, scripts and screenshots deleted.
 **Decisions:** none new (host and demo data as in `docs/DECISIONS.md`, F17).
 **Plan check:** F17 all boxes ticked.
-**Git:** not committed.
+**Git:** committed and pushed to main (18e089e: Fix demo request order and update demo notes).
 **Next:** before the evaluation, upload anonymised chest X-rays for Ayesha Khan, Muhammad Imran and Saima Bibi on the live site (`docs/DEMO.md`, preparation step 2); replace the Groq key in `.env` and on Render; F15 example questions.
 
 ### 2026-12-06 · Talal Ahmed Tarar · F17 steps 1 to 5

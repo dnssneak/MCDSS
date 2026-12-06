@@ -159,10 +159,10 @@ UC-04, SFR-018. Screens: AD-09, AD-10, AD-11, AD-12, AD-13, AD-16, AD-28, AD-29.
 UC-04, SFR-018, AccessControl. Screens: AD-14, AD-15.
 - [x] AD-14 shows the permissions grouped as designed (Patients, Clinical records, Chest X-rays, Assistant).
 - [x] The Assistant is on by default, and the Head can turn it off for one radiologist.
-- [ ] Saving changes them for that radiologist from their next request; the UI hides actions they lose.
-- [ ] The backend refuses any action whose permission is off (403).
+- [x] Saving changes them for that radiologist from their next request; the UI hides actions they lose.
+- [x] The backend refuses any action whose permission is off (403).
 
-For features not built yet, check that permission when its feature is built, and then tick the last two boxes. So far, the API check covers the dashboard and its patient, clinical record and X-ray data. The sidebar hides Patients, and the dashboard hides Add patient and the cards the radiologist cannot view.
+Checked for every permission once all features were built: the F17 access check (79 of 79: 403 for each permission off, 200 when on) and, on the live site, turning Upload chest X-rays off hides the button and its address says it is not enabled.
 
 **Claude Code verifies:**
 - **API:** each available permission (on = allowed, off = 403), and a Radiologist cannot change permissions (403).
