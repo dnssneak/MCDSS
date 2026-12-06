@@ -1,18 +1,25 @@
 // AD-20 Approve change request (deletion). A hard delete: the patient's clinical records, chest
-// X-rays and diagnoses go too (DECISIONS.md).
+// X-rays and diagnoses go too (DECISIONS.md). For an X-ray request (XR-16), only that X-ray goes.
 import { approveChangeRequest } from "../../../api/changeRequests.js";
 import ConfirmDialog from "../../../components/ui/ConfirmDialog.jsx";
 import { useToast } from "../../../components/ui/Toast.jsx";
 import useAction from "../../../hooks/useAction.js";
 import { PENDING_FAILURE } from "./RejectRequestDialog.jsx";
-import { getRecords, getXRays } from "./requestTabs.js";
+import { getRecords, getSubject, getXRays, isXrayRequest } from "./requestTabs.js";
 
 export default function ApproveDeletionDialog({ request, onCancel, onDone }) {
-  const name = request.patient_name;
+  const isXray = isXrayRequest(request);
+  const name = isXray ? request.xray_display_id : request.patient_name;
+  const removes = isXray
+    ? `This removes ${getSubject(request)}. The patient and their other records stay.`
+    : `This removes the patient, ${getRecords(request)} and ${getXRays(request)}.`;
   const showToast = useToast();
   const { busy, error, run } = useAction(async () => {
     await approveChangeRequest(request.request_id);
-    showToast(`${name} deleted`, "The patient and all their records are removed.");
+    showToast(
+      `${name} deleted`,
+      isXray ? "The chest X-ray is removed." : "The patient and all their records are removed.",
+    );
     onDone();
   });
 
@@ -27,11 +34,13 @@ export default function ApproveDeletionDialog({ request, onCancel, onDone }) {
       onConfirm={run}
     >
       <div className="who-box">
-        <b>{name}</b>
-        <span className="mono">{request.patient_display_id}</span>
+        <b>{request.patient_name}</b>
+        <span className="mono">
+          {isXray ? `${request.patient_display_id} · ${name}` : request.patient_display_id}
+        </span>
         <span className="muted">{`Requested by ${request.requested_by}: ${request.reason}`}</span>
       </div>
-      <p>{`This removes the patient, ${getRecords(request)} and ${getXRays(request)}. It cannot be undone.`}</p>
+      <p>{`${removes} It cannot be undone.`}</p>
     </ConfirmDialog>
   );
 }

@@ -8,10 +8,11 @@ from sqlalchemy.orm import Session
 
 from app.core.display_ids import format_request_id
 from app.core.errors import AppError
-from app.models import AppUser, ChangeRequest, Patient, RequestStatus, RequestType
+from app.models import AppUser, ChangeRequest, ChestXRay, Patient, RequestStatus, RequestType
 from app.schemas.change_request import ChangeRequestDetails
+from app.services import xray_storage
 from app.services.activity_service import ActivityType, record_activity
-from app.services.patient_service import describe
+from app.services.patient_service import describe, get_image_paths
 
 
 def _get_pending(session: Session, request_id: uuid.UUID) -> ChangeRequest:
@@ -25,15 +26,25 @@ def _get_pending(session: Session, request_id: uuid.UUID) -> ChangeRequest:
 
 
 def approve(session: Session, head: AppUser, request_id: uuid.UUID) -> None:
-    """Applies the requested change, or hard-deletes the patient with their clinical records,
-    chest X-rays and diagnoses (AD-20). A patient the Head already deleted can only be
-    rejected (DECISIONS.md, 6 Dec 2026)."""
+    """Applies the requested change, hard-deletes the patient with their clinical records,
+    chest X-rays and diagnoses (AD-20), or deletes one chest X-ray (XR-16). A patient or X-ray
+    that is already gone can only be rejected (DECISIONS.md, 6 Dec 2026)."""
     request = _get_pending(session, request_id)
+    details = ChangeRequestDetails.model_validate_json(request.details)
     patient = session.get(Patient, request.patient_id) if request.patient_id else None
     if patient is None:
         raise AppError(
             409, "PATIENT_DELETED", "This patient was deleted, so the request can only be rejected."
         )
+    xray = None
+    if request.request_type == RequestType.DELETE_CHEST_XRAY:
+        xray = session.get(ChestXRay, (patient.patient_id, details.xray_id))
+        if xray is None:
+            raise AppError(
+                409,
+                "XRAY_DELETED",
+                "This chest X-ray was deleted, so the request can only be rejected.",
+            )
     request.status = RequestStatus.APPROVED
     record_activity(
         session,
@@ -42,13 +53,19 @@ def approve(session: Session, head: AppUser, request_id: uuid.UUID) -> None:
         f"{describe(patient)} · {format_request_id(request.request_id)}",
         patient.patient_id,
     )
+    paths = []
     if request.request_type == RequestType.UPDATE_PATIENT:
-        for change in ChangeRequestDetails.model_validate_json(request.details).changes:
+        for change in details.changes:
             setattr(patient, change.field, change.new)
     elif request.request_type == RequestType.DELETE_PATIENT:
+        paths = get_image_paths(session, patient)
         session.flush()  # saves the entry before the patient is removed
         session.delete(patient)
+    elif xray is not None:
+        paths = [xray.image_path]
+        session.delete(xray)
     session.commit()
+    xray_storage.remove(*paths)  # after the commit, so a failed delete never loses an image
 
 
 def reject(session: Session, head: AppUser, request_id: uuid.UUID, reason: str) -> None:

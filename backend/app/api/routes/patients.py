@@ -72,9 +72,13 @@ def add_patient(details: NewPatientIn, user: CurrentUser, session: DbSession) ->
 
 
 @router.get("/{display_id}", dependencies=[CanView])
-def read_patient(display_id: str, user: CurrentUser, session: DbSession) -> PatientDetailOut:
-    """With the patient's change requests, for the PT-13 and PT-14 banners."""
-    row = patient_service.view_patient(session, user, display_id)
+def read_patient(
+    display_id: str, user: CurrentUser, session: DbSession, view: bool = False
+) -> PatientDetailOut:
+    """With the patient's change requests, for the PT-13 and PT-14 banners. `view` is set only
+    when the patient's own page opens (viewPatient(), figure 5.4.5); other pages, such as the
+    upload page and the X-ray viewer, load the patient without logging a view."""
+    row = patient_service.view_patient(session, user, display_id, view)
     pending, rejected = change_request_service.get_patient_requests(session, user, row[0])
     decision = None
     if rejected:

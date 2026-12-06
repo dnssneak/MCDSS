@@ -4,6 +4,7 @@ import AppShell from "../components/layout/AppShell.jsx";
 import ActivityLogPage from "../features/admin/activity-log/ActivityLogPage.jsx";
 import ChangeRequestsPage from "../features/admin/change-requests/ChangeRequestsPage.jsx";
 import UploadPage from "../features/chest-xrays/UploadPage.jsx";
+import XrayViewerPage from "../features/chest-xrays/XrayViewerPage.jsx";
 import RecordFormPage from "../features/clinical-records/RecordFormPage.jsx";
 import RadiologistDetailPage from "../features/admin/radiologists/RadiologistDetailPage.jsx";
 import RadiologistsPage from "../features/admin/radiologists/RadiologistsPage.jsx";
@@ -45,6 +46,7 @@ export default function AppRoutes() {
             element={<RecordFormPage />}
           />
           <Route path="/patients/:displayId/chest-xrays/new" element={<UploadPage />} />
+          <Route path="/patients/:displayId/chest-xrays/:xrayId" element={<XrayViewerPage />} />
           <Route path="/profile" element={<ProfilePage />} />
         </Route>
         <Route path="/patients/:displayId/edit" element={<RequireHead />}>

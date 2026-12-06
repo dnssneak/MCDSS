@@ -14,6 +14,27 @@ This file records what the team has decided, and what is still open. Where a dec
 
 ## Decided
 
+### Chest X-ray list and viewer (F13), 6 Dec 2026
+Decided by Talal Ahmed Tarar.
+- **Thumbnails (XR-01, PT-08):** the backend makes a small JPEG preview from the stored image when it is asked for one, and the browser keeps it. Nothing extra is stored.
+- **The Head Radiologist and X-ray deletion:** no delete button for the Head on XR-12. X-rays are removed only when the Head approves a radiologist's deletion request (XR-16) on the Change requests page.
+- **Smaller choices (Claude Code, following the above):**
+  - An X-ray deletion request counts as the patient's one waiting request, so it uses the PT-13 and PT-14 banners ("You asked to delete chest X-ray XR-NNNNN").
+  - Opening the viewer is logged as "Viewed chest X-ray" ("XR-NNNNN · patient name"). Loading the image or a thumbnail is not logged.
+  - Deleting a patient, or approving an X-ray deletion, also removes the stored files, after the database change is saved.
+  - Approving a request for an X-ray that is already gone is refused ("XRAY_DELETED"); the Head can still reject it.
+  - Lines not on the boards, in the same style: "Viewing chest X-rays is not enabled for your account." (tab and viewer with "View chest X-rays" off), "Request deletion is not enabled for your account." (under the button), and on AD-19/AD-20 "Chest X-ray XR-NNNNN. The patient and their other records stay."
+  - Zoom steps by 25%, from 5% to 400% of the real size; the percentage is of the real size, as on the board ("Fit · 38%").
+- **Fixes after the F13 review (Talal asked for "all fixes", 6 Dec 2026):**
+  - A view ("Viewed patient", "Viewed chest X-ray") is logged once when the same user opens the same record again within 10 seconds. React's development mode loads each page twice, which logged every view twice. A database lock stops two simultaneous requests both logging.
+  - Full screen: where the browser has no Fullscreen API (Safari on iPhone), the viewer fills the window instead, above the Assistant button; Exit full screen or Escape closes it.
+  - Stored files are removed in the background after the database change, with two more tries (after 2 s and 20 s) if storage cannot be reached, so the Head does not wait and a short outage leaves no file behind.
+  - The list waits at most 5 seconds for file sizes, which are extra detail. Thumbnails are kept in the server's memory (the 200 most recent), as stored files never change; access is still checked on every request.
+  - The upload page opened from a link shows Access denied when the patient is not theirs or "Upload chest X-rays" is off ("Uploading chest X-rays is not enabled for your account.").
+  - **"Viewed patient" (decided by Talal Ahmed Tarar, 6 Dec 2026):** only opening the patient's own page (PT-08) is logged. `GET /patients/{id}` logs a view only with `?view=true`, which that page sends on its first load. The upload page, record form, Edit patient, Request update and the X-ray viewer load the patient without logging, and so does reloading the patient page after sending a request.
+  - **Clinical record form (decided by Talal Ahmed Tarar, 6 Dec 2026):** opened from a link, it shows Access denied when the patient is not theirs or "Add clinical records" is off ("Adding clinical records is not enabled for your account."), as the upload page does. Adding and editing both need that permission, as in the API.
+  - An unknown or deleted X-ray shows "Chest X-ray not found", built like PT-09. The rejection banner names the X-ray ("Deletion of chest X-ray XR-NNNNN rejected"), and AD-21 says "The chest X-ray stays as it is." for X-ray requests.
+
 ### Chest X-ray upload (F12), 6 Dec 2026
 Decided by Talal Ahmed Tarar.
 - **D2, formats and limits:** PNG or JPEG only, up to 10 MB, at least 1024 × 1024 px, as on the boards. DICOM is refused (XR-06), so pydicom is not used.

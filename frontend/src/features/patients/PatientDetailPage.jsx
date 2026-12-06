@@ -17,8 +17,8 @@ import { PatientAccessDenied } from "../errors/AccessDeniedPage.jsx";
 import DeletePatientDialog from "./DeletePatientDialog.jsx";
 import HeadActions from "./HeadActions.jsx";
 import HistoryTab from "./HistoryTab.jsx";
+import XraysTab from "../chest-xrays/XraysTab.jsx";
 import RecordsTab from "../clinical-records/RecordsTab.jsx";
-import { NoXRays } from "./NoPatientData.jsx";
 import OverviewTab from "./OverviewTab.jsx";
 import PatientLoading from "./PatientLoading.jsx";
 import PatientNotFound from "./PatientNotFound.jsx";
@@ -27,13 +27,15 @@ import RequestBanners from "./RequestBanners.jsx";
 import RequestDeletionDialog from "./RequestDeletionDialog.jsx";
 import usePatient from "./usePatient.js";
 
-const TABS = { overview: OverviewTab, records: RecordsTab, xrays: NoXRays, history: HistoryTab };
+const TABS = { overview: OverviewTab, records: RecordsTab, xrays: XraysTab, history: HistoryTab };
 
 export default function PatientDetailPage() {
   const { displayId } = useParams();
   const { user } = useAuth();
   const navigate = useNavigate();
-  const { data: patient, error, slow, reload, name, notFound, denied } = usePatient(displayId);
+  const { data: patient, error, slow, reload, name, notFound, denied } = usePatient(displayId, {
+    view: true,
+  });
   const location = useLocation();
   // A link can open a tab, for example Clinical records after saving a record.
   const [tab, setTab] = useState(location.state?.tab ?? "overview");

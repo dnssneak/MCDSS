@@ -11,9 +11,10 @@ from sqlalchemy.orm import Session
 from app.core.display_ids import PATIENT_ID_FORMAT, format_patient_id, new_record_id
 from app.core.errors import AppError
 from app.core.local_time import LOCAL_TIME
-from app.models import ActivityLog, AppUser, Patient, Role
+from app.models import ActivityLog, AppUser, ChestXRay, Patient, Role
 from app.schemas.patient import PatientIn
-from app.services.activity_service import ActivityType, record_activity
+from app.services import xray_storage
+from app.services.activity_service import ActivityType, record_activity, record_view
 from app.services.patient_query_service import (
     Row,
     find_duplicate,
@@ -103,14 +104,20 @@ def get_row(session: Session, user: AppUser, display_id: str) -> Row:
     return row
 
 
-def view_patient(session: Session, user: AppUser, display_id: str) -> Row:
-    """viewPatient() (figure 5.4.5). Every view is logged (DECISIONS.md)."""
+def view_patient(session: Session, user: AppUser, display_id: str, logged: bool) -> Row:
+    """viewPatient() (figure 5.4.5). Opening the patient's page is logged (DECISIONS.md), once
+    per opening."""
     row = get_row(session, user, display_id)
-    patient = row[0]
-    record_activity(
-        session, user.user_id, ActivityType.VIEWED_PATIENT, describe(patient), patient.patient_id
-    )
-    session.commit()
+    if logged:
+        patient = row[0]
+        record_view(
+            session,
+            user.user_id,
+            ActivityType.VIEWED_PATIENT,
+            describe(patient),
+            patient.patient_id,
+        )
+        session.commit()
     return row
 
 
@@ -144,9 +151,18 @@ def delete_patient(session: Session, head: AppUser, display_id: str) -> None:
     record_activity(
         session, head.user_id, ActivityType.DELETED_PATIENT, describe(patient), patient.patient_id
     )
+    paths = get_image_paths(session, patient)
     session.flush()  # saves the entry before the patient is removed
     session.delete(patient)
     session.commit()
+    xray_storage.remove(*paths)
+
+
+def get_image_paths(session: Session, patient: Patient) -> list[str]:
+    """The patient's stored X-ray files. The database deletes their rows with the patient, and
+    the files are removed after that commit, so a failed delete never loses an image."""
+    query = select(ChestXRay.image_path).where(ChestXRay.patient_id == patient.patient_id)
+    return list(session.scalars(query))
 
 
 def get_history(

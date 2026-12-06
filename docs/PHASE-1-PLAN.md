@@ -170,12 +170,12 @@ For features not built yet, check that permission when its feature is built, and
 
 ## F7 Activity log
 SFR-019, SFR-022. Screens: AD-23, AD-24. Stored in `activity_log` (D5, `ActivityLog` in SRDS V2).
-- [ ] Logged actions, and nothing else: added patient, viewed patient, added clinical record, uploaded chest X-ray, viewed chest X-ray, sent change request (patient or X-ray), the Head Radiologist's decisions on those requests, the Head Radiologist's account decisions (approved or rejected registration, suspended or reactivated account, changed permissions), and the Head Radiologist's direct patient edits and deletions.
+- [x] Logged actions, and nothing else: added patient, viewed patient, added clinical record, uploaded chest X-ray, viewed chest X-ray, sent change request (patient or X-ray), the Head Radiologist's decisions on those requests, the Head Radiologist's account decisions (approved or rejected registration, suspended or reactivated account, changed permissions), and the Head Radiologist's direct patient edits and deletions.
 - [x] Sign-in, sign-out, sending a registration, and users changing their own profile or password are not logged, and "Signed in" is left out of AD-11 and AD-23. The log is not stored in `DiagnosisHistory`.
 - [x] Read-only table, filters by radiologist, action and date, paging, Export CSV.
 - [x] Empty and no-results states.
 
-Check each logged action when its feature is built (F9 to F13), and then tick the first box. So far, all five account decisions are logged.
+Check each logged action when its feature is built (F9 to F13), and then tick the first box. All of them were checked by F13 (6 Dec 2026).
 
 **Claude Code verifies:**
 - **API:** each available logged action appears once; sign-in, sign-out, sending a registration, and users changing their own profile or password never appear; filters, paging and CSV export work; a Radiologist gets 403.
@@ -246,10 +246,10 @@ UC-07, SFR-006. Screens: XR-03 to XR-11. Depends on: D2.
 
 ## F13 Chest X-ray list and viewer
 UC-07, SFR-008. Screens: XR-01, XR-02, XR-12, XR-13.
-- [ ] Patient tab lists X-rays with thumbnail, date, file name and status; empty state.
-- [ ] Viewer on the dark background with zoom in, zoom out, fit and full screen; details and validation checks panel.
-- [ ] Image is served only to the owner or Head; load failure shows XR-13 with Retry.
-- [ ] Request chest X-ray deletion (XR-16) with a reason, and the Head's approval or rejection on the Change requests page, as for patients (moved from F10, `docs/DECISIONS.md`, 6 Dec 2026). With "Request chest X-ray deletions" off, the API refuses (403) and the button is disabled with a line saying so.
+- [x] Patient tab lists X-rays with thumbnail, date, file name and status; empty state.
+- [x] Viewer on the dark background with zoom in, zoom out, fit and full screen; details and validation checks panel.
+- [x] Image is served only to the owner or Head; load failure shows XR-13 with Retry.
+- [x] Request chest X-ray deletion (XR-16) with a reason, and the Head's approval or rejection on the Change requests page, as for patients (moved from F10, `docs/DECISIONS.md`, 6 Dec 2026). With "Request chest X-ray deletions" off, the API refuses (403) and the button is disabled with a line saying so.
 
 **Claude Code verifies** (with generated images, as in F12):
 - **API:** the owner and Head can open the image, another radiologist gets 403, and signed-out users get 401.

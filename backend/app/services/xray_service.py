@@ -14,12 +14,11 @@ from app.models import AppUser, ChestXRay, Patient, ProcessingStatus
 from app.services import xray_storage
 from app.services.activity_service import ActivityType, record_activity
 from app.services.patient_service import get_row
-from app.services.xray_checks import CheckedImage, check_image
+from app.services.xray_checks import CONTENT_TYPES, CheckedImage, check_image
 
 logger = logging.getLogger(__name__)
 
 MAX_FILE_NAME = 255
-CONTENT_TYPES = {"PNG": "image/png", "JPEG": "image/jpeg"}
 
 
 def clean_file_name(file_name: str | None) -> str:

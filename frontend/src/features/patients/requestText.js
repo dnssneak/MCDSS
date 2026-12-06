@@ -13,7 +13,16 @@ export const isUpdate = (request) => request.request_type === "UPDATE_PATIENT";
 
 export const getKind = (request) => (isUpdate(request) ? "Update" : "Deletion");
 
+// A rejection stays after other requests, so it names the X-ray it was about.
+export const getRejectedKind = (request) =>
+  request.request_type === "DELETE_CHEST_XRAY"
+    ? `Deletion of chest X-ray ${request.xray_display_id}`
+    : getKind(request);
+
 export function getAsked(request) {
+  if (request.request_type === "DELETE_CHEST_XRAY") {
+    return `delete chest X-ray ${request.xray_display_id}`;
+  }
   if (!isUpdate(request)) return "delete this patient";
   const changes = request.changes.map(
     ({ field, old: oldValue, new: newValue }) => `${FIELDS[field]} from ${oldValue} to ${newValue}`,

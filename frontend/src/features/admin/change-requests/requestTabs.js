@@ -43,3 +43,17 @@ export const getRecords = ({ record_count: count }) =>
   countOf(count, "clinical record", "clinical records");
 
 export const getXRays = ({ xray_count: count }) => countOf(count, "chest X-ray", "chest X-rays");
+
+export const isXrayRequest = (request) => request.request_type === "DELETE_CHEST_XRAY";
+
+// What the request names: the patient, or one of their chest X-rays (XR-16).
+export const getSubject = (request) =>
+  isXrayRequest(request)
+    ? `chest X-ray ${request.xray_display_id} of ${request.patient_name}`
+    : request.patient_name;
+
+// "What will be removed" on AD-19 and AD-20.
+export const getRemoved = (request) =>
+  isXrayRequest(request)
+    ? `Chest X-ray ${request.xray_display_id}. The patient and their other records stay.`
+    : `The patient, ${getRecords(request)} and ${getXRays(request)}.`;

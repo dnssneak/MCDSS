@@ -18,16 +18,16 @@ The team works one person at a time. This file is committed together with the co
 | F3 | Password recovery and change password | Done (emails redesigned 2 Dec) | 2026-12-02 |
 | F4 | Head Radiologist: registrations | Done | 2026-11-29 |
 | F5 | Head Radiologist: radiologists, suspend, reactivate | Done | 2026-11-29 |
-| F6 | Head Radiologist: permissions | Built; patients (F9), patient requests (F10), clinical records (F11) and uploads (F12) checked; check the rest with F13 to F15 | 2026-12-06 |
-| F7 | Activity log | Built; patient work (F9), change requests (F10), clinical records (F11) and uploads (F12) checked; check the rest with F13 | 2026-12-06 |
+| F6 | Head Radiologist: permissions | Built; patients (F9), patient requests (F10), clinical records (F11), uploads (F12), viewing X-rays and X-ray deletion requests (F13) checked | 2026-12-06 |
+| F7 | Activity log | Done; every logged action checked by F13 | 2026-12-06 |
 | F8 | Dashboards (Radiologist and Head) | Built; approval banner shows once (2 Dec); check each count and list with its feature (F9 to F13) | 2026-12-02 |
 | F9 | Patients: add, list, search, view | Done | 2026-12-06 |
 | F10 | Patient change requests and Head approval | Done; X-ray deletion requests moved to F13 | 2026-12-06 |
 | F11 | Clinical records | Done | 2026-12-06 |
 | F12 | Chest X-ray upload and validation | Done | 2026-12-06 |
-| F13 | Chest X-ray list and viewer | Not started | |
+| F13 | Chest X-ray list and viewer | Done | 2026-12-06 |
 | F14 | My profile | Done (phone rule changed 2 Dec) | 2026-12-02 |
-| F15 | Assistant (chatbot) | Built; real Groq replies checked; guide updated for F9 to F12, update it with F13 | 2026-12-06 |
+| F15 | Assistant (chatbot) | Built; real Groq replies checked; guide updated for F9 to F13 | 2026-12-06 |
 | F16 | Global states and error pages | In progress; GL-13 patient loader done (6 Dec); unsaved-changes dialog and final check come with or after F10 to F13 | 2026-12-06 |
 | F17 | Hardening, seed data, deployment dry run | Not started | |
 
@@ -64,6 +64,42 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-06 · Talal · F13 Chest X-ray list and viewer
+
+**Asked:** commit F12, then build F13.
+**Decisions (Talal):** in `docs/DECISIONS.md`, "Chest X-ray list and viewer (F13), 6 Dec 2026": thumbnails are made by the backend on request (nothing stored), and the Head has no delete button on XR-12. Smaller choices made by Claude Code are listed there too.
+**Done:**
+- **Backend:**
+  - `GET /patients/{id}/chest-xrays` (list, newest first, with file name, size and uploader), `GET .../{xray}` (details, logs "Viewed chest X-ray"), `GET .../{xray}/image` and `.../thumbnail` (480 px JPEG; 16-bit images scaled). All need "View chest X-rays" and the owner or Head (`xray_view_service.py`).
+  - `POST .../{xray}/deletion-requests` (XR-16), with "Request chest X-ray deletions"; one waiting request per patient. Approval deletes the row and then the file; an X-ray already gone gives 409 (`change_request_send_service.py`, `change_request_review_service.py`).
+  - Deleting a patient now also removes their stored files (`patient_service.py`). `xray_storage.py` gains `load`, `load_start` and `get_sizes`; `core/supabase.py` gains `fetch_supabase` (reply headers).
+  - Requests carry `xray_display_id`. No migration and no new columns.
+- **Frontend** (`features/chest-xrays/`):
+  - XR-01 tab (`XraysTab`, `XrayCard`, thumbnails via `useImage`), XR-02 when empty, PT-08 "Latest chest X-ray" card.
+  - XR-12 viewer page (`XrayViewerPage`, `XrayViewer`, `useZoom`, `XrayDetails`): zoom in and out, Fit with the percentage, full screen, XR-13 with Retry, Access denied (not their patient, or viewing off).
+  - XR-16 dialog (`XrayDeletionDialog`, shared `RequiredReason` with PT-11); banners name the X-ray.
+  - Head: AD-19 and AD-20 name the X-ray and say the patient stays.
+- **Assistant guide:** viewing X-rays and X-ray deletion requests added; removed from "coming soon".
+**Verified by Claude Code** (temporary API and frontend; generated PNG, JPEG and 16-bit images in a temporary folder, deleted afterwards):
+- **API, 57 checks; 56 passed.** The one failure came from the test itself: to fake "X-ray already gone" it deleted a row by SQL, which left that file behind; every file with a row was removed. Checked: list, details, image is the stored file, private cache, thumbnail size, 16-bit thumbnail, viewing logged once; 401, 403 (another radiologist, viewing off) and Head 200 on all four routes; 404s; no public link; storage down gives 503; deletion requests (permission off 403, Head 403, empty reason 422, second request 409, reject, approve removes the row and only that file, decide twice 409, X-ray already gone 409), logs; patient delete removes files.
+- **Playwright, 36 of 36 passed, plus 2 access-denied checks:** XR-02, PT-08 card, XR-01 cards and real thumbnails, XR-12 details and checks, Fit, zoom in and out (with scrolling), full screen and exit, XR-13 and Retry, another radiologist and viewing off get Access denied with the right reason, the image URL refused in another session, XR-16 (reason required, toast, banner, button disabled), AD-19, AD-20, approval toast, list updated, no delete button for the Head, phone at 390 px (overview, tab, viewer, zoom).
+- **Compared with the designs** (xr01, xr12, PT-08): layout, text and spacing match; only the test images and data differ. Fixed during checks: the viewer page had no Access denied state, and the viewing-off case first showed the "another radiologist" reason.
+- Supabase was unreachable for a few minutes during the checks; the runs were repeated once it was back.
+- All test patients, X-rays, stored files, requests, log entries and permission changes were removed.
+**Plan check:** all four F13 boxes ticked. F7's first box ticked (every logged action now checked). F6: viewing and X-ray deletion permissions checked.
+**Review and fixes (Talal asked for a review, then "make all fixes", then a full re-test of F12 and F13):** listed in `docs/DECISIONS.md` under F13 ("Fixes after the F13 review"): views logged once per opening, iPhone full screen, background file removal with retries, shorter size wait and thumbnail memory, Access denied on the upload page, "Chest X-ray not found", and the X-ray named in the rejection banner and AD-21.
+**Re-verified by Claude Code (F12 and F13 together):**
+- **API, 95 of 95** after fixing my test script (expired 5-minute tokens, a malformed request, a wrong dashboard key, and permissions left on by a crashed run). Covers every upload refusal and access case, list, viewer, image, thumbnail and its memory, 401/403/404, storage down, views logged once (simultaneous and repeated), deletion requests end to end, background removal with a forced failure, and patient deletion removing files.
+- **Playwright, 75 of 75** on the dev server: all F12 screens (XR-03 to XR-11, dragging, each rejection, Choose another, Remove file, slow upload with Cancel, dropped connection and Retry upload), XR-01, PT-08, XR-12 (zoom limits, Fit, full screen), the iPhone fallback, XR-13, Access denied cases, XR-16, AD-19 to AD-21, approval, and phone sizes. One "Viewed chest X-ray" per opening in development mode. Compared with xr01, xr02-upload-states, xr03 and xr12.
+- All test data, files, requests, log entries and permission changes removed.
+**Talal decided the two open points ("fix both first then commit and push"):**
+- "Viewed patient" is logged only when the patient's own page opens (`GET /patients/{id}?view=true`, first load only).
+- The clinical record form shows Access denied when the patient is not theirs or "Add clinical records" is off.
+**Verified by Claude Code:** API 8 of 8 (no log without `view`, one log with it, one for two at once, 403 and 401 log nothing, a bad value gives 422, records still save). Playwright 14 of 14 in development mode: the patient page logs one view, and tabs, the upload page, the X-ray viewer, the add and edit record forms, Edit patient and the reload after a request log none; the viewer still logs one "Viewed chest X-ray"; the record form shows the right Access denied for permission off (add and edit) and for another radiologist, and the form with the permission on. Test data removed.
+**Noticed, not changed:** an unknown clinical record ID shows the general "Something went wrong · Clinical record not found." with Try again (F11); a "not found" state like the X-ray one would be clearer.
+**Git:** committed and pushed to main: `Add chest X-ray list and viewer` (with F12 `aefd06b`).
+**Next:** F16 (unsaved-changes dialog and final check) and F17. Optionally the clinical record "not found" state.
 
 ### 2026-12-06 · Talal · F12 Chest X-ray upload and validation
 
@@ -112,8 +148,8 @@ Smaller choices made by Claude Code are listed under the same heading.
 - All test patients, X-rays, stored files, log entries and permission changes were removed. No files are left in the bucket.
 **Plan check:** all five F12 boxes ticked. F6 (upload permission) and F7 (upload logging) are checked for uploads.
 **Open:** the Chest X-rays tab still shows XR-02 after an upload until F13 builds the list and viewer.
-**Git:** not committed.
-**Next:** commit "Add chest X-ray upload and validation" and push once Talal agrees; then F13.
+**Git:** committed `aefd06b Add chest X-ray upload and validation` (not pushed).
+**Next:** F13.
 
 ### 2026-12-06 · Talal · F11 Clinical records
 

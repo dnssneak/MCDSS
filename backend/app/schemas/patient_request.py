@@ -6,6 +6,7 @@ from datetime import datetime
 
 from pydantic import BaseModel
 
+from app.core.display_ids import format_xray_id
 from app.models import ChangeRequest, RequestType
 from app.schemas.change_request import ChangeRequestDetails, Decision, FieldChange
 from app.schemas.patient import PatientIn, PatientRowOut
@@ -22,6 +23,7 @@ class PatientRequestOut(BaseModel):
     request_id: uuid.UUID
     request_type: RequestType
     changes: list[FieldChange]
+    xray_display_id: str | None  # only for deleting a chest X-ray (XR-16)
     requested_by: str
     requested_at: datetime
     decision: Decision | None = None
@@ -31,10 +33,12 @@ class PatientRequestOut(BaseModel):
     def from_request(
         cls, request: ChangeRequest, requested_by: str, decision: Decision | None = None
     ) -> "PatientRequestOut":
+        details = ChangeRequestDetails.model_validate_json(request.details)
         return cls(
             request_id=request.request_id,
             request_type=request.request_type,
-            changes=ChangeRequestDetails.model_validate_json(request.details).changes,
+            changes=details.changes,
+            xray_display_id=format_xray_id(details.xray_id) if details.xray_id else None,
             requested_by=requested_by,
             requested_at=request.requested_at,
             decision=decision,

@@ -19,14 +19,17 @@ export default function AccessDeniedPage() {
   );
 }
 
-export function PatientAccessDenied() {
+const NOT_THEIR_PATIENT =
+  "This patient was added by another radiologist. Only they and the Head Radiologist can open it.";
+
+export function PatientAccessDenied({ text = NOT_THEIR_PATIENT }) {
   return (
     <div className="center-page__body">
       <PageMessage
         iconPath={SHIELD}
         code="Error 403"
         title="You do not have access to this page"
-        text="This patient was added by another radiologist. Only they and the Head Radiologist can open it."
+        text={text}
       >
         <Link className="mc-btn mc-btn--primary" to="/patients">
           Back to patients

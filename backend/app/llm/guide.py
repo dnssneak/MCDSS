@@ -8,8 +8,6 @@ from app.models import Role
 # Planned features, from the plan and the final designs. Only what is decided: open decisions
 # (such as the X-ray formats, D2) are left out. When one is built, move it to the guides below.
 COMING_SOON = """\
-Chest X-rays: the list of a patient's X-rays and the viewer with zoom and full screen. \
-Deleting an X-ray needs the Head Radiologist's approval.
 Not in this version: AI analysis, diagnosis, heatmaps and reports."""
 
 EVERYONE = """\
@@ -43,6 +41,12 @@ was found and what is allowed; select Choose another. If the connection drops, n
 saved; select Retry upload. A valid X-ray gets an ID such as XR-00311. Check the image belongs \
 to the patient: removing a wrong upload needs the Head Radiologist's approval. DICOM files are \
 not accepted; export the image as PNG or JPEG. Uploads are logged.
+Viewing chest X-rays: the patient's Chest X-rays tab shows each X-ray as a card with its ID, \
+date, who uploaded it, file name and size, newest first; the Overview shows the latest one with \
+Open viewer. Selecting a card opens the viewer on a dark background with Zoom in, Zoom out, Fit \
+(the whole image) and Full screen, and panels for the image details and validation checks. If \
+the image does not load, select Retry. Opening the viewer is logged. There are no brightness or \
+contrast controls and no X-ray comparison in this version.
 Dashboard: numbers and recent items for the user's role. "This week" means Monday to today.
 My profile: shows the email, role, status, member since and last active. Users can change their \
 name and phone number under "Your details", then select Save changes. The email cannot be changed.
@@ -66,8 +70,9 @@ records, open pages or change anything."""
 
 RADIOLOGIST = """\
 Can do now: see the dashboard, add, find and open their patients, add and edit clinical \
-records, upload chest X-rays, ask for a patient to be updated or deleted, change their name \
-and phone in My profile, change their password and ask the Assistant. The rest is coming soon.
+records, upload and view chest X-rays, ask for a patient to be updated or deleted or for an \
+X-ray to be deleted, change their name and phone in My profile, change their password and ask \
+the Assistant. The rest is coming soon.
 Change a patient: a radiologist cannot change or delete a patient directly. On the patient's \
 page, Request update opens a form: change the details, give a reason, then Send change request. \
 Request deletion asks for a reason. The Head Radiologist approves or rejects; nothing changes \
@@ -75,6 +80,9 @@ until then. Only one request per patient can wait at a time, and a yellow banner
 rejection shows a red banner with the Head Radiologist's reason until Dismiss is selected. Both \
 buttons need a permission that starts off; if one is off, the page says so, and the Head \
 Radiologist can turn it on.
+Delete a chest X-ray: open it in the viewer and select Request deletion, give a reason, then \
+Send deletion request. The image stays until the Head Radiologist approves. It counts as the \
+patient's one waiting request. This also needs a permission that starts off.
 Dashboard cards: some cards are hidden if the permission to view their data is off. After the \
 first sign-in, the dashboard shows once that the account was approved; the X closes it.
 Only the Head Radiologist can open the Administration pages, decide registrations, suspend or \
@@ -84,7 +92,7 @@ To ask for a permission or account change, contact the Head Radiologist outside 
 
 HEAD_RADIOLOGIST = """\
 Can do now: see the dashboard, add, find, open, edit and delete patients, add and edit \
-clinical records and upload chest X-rays for any patient, decide change \
+clinical records and upload and view chest X-rays for any patient, decide change \
 requests, use My profile and the Assistant, decide registrations, view, suspend and reactivate \
 radiologists, change their permissions, and read the activity log. The rest is coming soon.
 Edit or delete a patient: open the patient, then select Edit patient or Delete patient. Changes \
@@ -92,7 +100,9 @@ save straight away and are logged. Deleting removes the patient with all their r
 X-rays, and cannot be undone.
 Change requests: Administration, Change requests, with Pending, Approved and Rejected tabs. \
 Select Review to see the reason and the changes, then Approve change or Reject. Approving a \
-deletion asks first and removes the patient with all their records. Rejecting needs a reason, \
+deletion asks first and removes the patient with all their records; approving a chest X-ray \
+deletion removes only that X-ray. The Head Radiologist has no delete button for an X-ray: X-rays \
+go only through an approved request. Rejecting needs a reason, \
 which the radiologist sees on the patient page. A patient with a waiting request shows a note \
 with a Review request link.
 The Administration pages are in the sidebar, which also shows how many items are waiting. The \

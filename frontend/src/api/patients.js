@@ -12,7 +12,9 @@ export function getPatients({ search, gender, sort, page }) {
 
 export const addPatient = (details) => request(PATH, { method: "POST", body: details });
 
-export const getPatient = (displayId) => request(patientPath(displayId));
+// `view`: the patient's own page opening, which the API logs as "Viewed patient".
+export const getPatient = (displayId, { view = false } = {}) =>
+  request(view ? `${patientPath(displayId)}?view=true` : patientPath(displayId));
 
 export const getPatientHistory = (displayId) => request(`${patientPath(displayId)}/history`);
 

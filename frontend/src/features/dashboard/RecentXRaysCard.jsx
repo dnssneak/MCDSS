@@ -1,10 +1,8 @@
 // Recent chest X-rays (RD-01).
-import Badge from "../../components/ui/Badge.jsx";
 import { formatShortDateTime } from "../../lib/formatDate.js";
+import XrayStatus from "../chest-xrays/XrayStatus.jsx";
 import QueueCard from "./QueueCard.jsx";
 import QueueItem from "./QueueItem.jsx";
-
-const STATUSES = { VALIDATED: { tone: "success", label: "Validated" } };
 
 export default function RecentXRaysCard({ xrays }) {
   return (
@@ -20,7 +18,7 @@ export default function RecentXRaysCard({ xrays }) {
             </>
           }
         >
-          <Badge {...STATUSES[xray.processing_status]} />
+          <XrayStatus status={xray.processing_status} />
         </QueueItem>
       ))}
     </QueueCard>

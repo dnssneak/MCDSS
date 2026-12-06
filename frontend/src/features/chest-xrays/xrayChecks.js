@@ -3,7 +3,7 @@
 // keep the two in step (D2 in DECISIONS.md: PNG or JPEG, up to 10 MB, at least 1024 × 1024 px).
 export const MAX_MEGABYTES = 10;
 const MAX_BYTES = MAX_MEGABYTES * 1024 * 1024;
-const MIN_SIDE = 1024;
+export const MIN_SIDE = 1024;
 const EXTENSIONS = { PNG: ["png"], JPEG: ["jpg", "jpeg"] };
 
 const MIN_SIZE = `${MIN_SIDE} × ${MIN_SIDE} px`;

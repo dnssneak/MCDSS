@@ -24,6 +24,7 @@ UNREADABLE = (
     Image.DecompressionBombWarning,
 )
 FORMATS = {"PNG": ("png",), "JPEG": ("jpg", "jpeg")}
+CONTENT_TYPES = {"PNG": "image/png", "JPEG": "image/jpeg"}
 DAMAGED = (
     "The file could not be opened as an image. It may be damaged or only partly copied. "
     "Export it again and retry."

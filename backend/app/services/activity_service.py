@@ -1,9 +1,10 @@
 """Writes to the activity log (SFR-022): ActivityLog.recordActivity() in the class diagram."""
 
 import uuid
+from datetime import timedelta
 from enum import StrEnum
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import ActivityLog, AppUser
@@ -66,6 +67,36 @@ def record_activity(
             patient_id=patient_id,
         )
     )
+
+
+# The same page opened again this soon is one view: React's development mode loads each page
+# twice, and a quick refresh is not a new look at the record.
+REPEAT_VIEW = timedelta(seconds=10)
+
+
+def record_view(
+    session: Session,
+    user_id: uuid.UUID,
+    activity_type: ActivityType,
+    details: str,
+    patient_id: uuid.UUID,
+) -> None:
+    """Logs a view (patient or chest X-ray) unless the same user logged the same view moments
+    ago. The lock makes a second, simultaneous request wait until the first is saved; it is
+    released when the transaction ends."""
+    session.execute(select(func.pg_advisory_xact_lock(func.hashtext(f"{user_id}|{details}"))))
+    repeated = session.scalar(
+        select(ActivityLog.log_id)
+        .where(
+            ActivityLog.user_id == user_id,
+            ActivityLog.activity_type == activity_type,
+            ActivityLog.details == details,
+            ActivityLog.activity_timestamp > func.now() - REPEAT_VIEW,
+        )
+        .limit(1)
+    )
+    if repeated is None:
+        record_activity(session, user_id, activity_type, details, patient_id)
 
 
 def get_decision_maker(

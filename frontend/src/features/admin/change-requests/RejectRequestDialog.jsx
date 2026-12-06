@@ -7,6 +7,7 @@ import ReasonField from "../../../components/ui/ReasonField.jsx";
 import { useToast } from "../../../components/ui/Toast.jsx";
 import useAction from "../../../hooks/useAction.js";
 import RequestBox from "./RequestBox.jsx";
+import { isXrayRequest } from "./requestTabs.js";
 
 export const PENDING_FAILURE = "The request is still pending. Check your connection and try again.";
 
@@ -42,7 +43,11 @@ export default function RejectRequestDialog({ request, note, onCancel, onDone })
           setMissing(false);
         }}
       />
-      <p className="muted">The patient record stays as it is.</p>
+      <p className="muted">
+        {isXrayRequest(request)
+          ? "The chest X-ray stays as it is."
+          : "The patient record stays as it is."}
+      </p>
     </ConfirmDialog>
   );
 }

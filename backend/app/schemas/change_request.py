@@ -74,6 +74,7 @@ class ReviewRequestOut(BaseModel):
     record_count: int
     xray_count: int
     changes: list[FieldChange]
+    xray_display_id: str | None  # only for deleting a chest X-ray (XR-16)
     reason: str | None
     requested_by: str
     requested_at: datetime
@@ -103,6 +104,7 @@ class ReviewRequestOut(BaseModel):
             record_count=counts[0],
             xray_count=counts[1],
             changes=details.changes,
+            xray_display_id=format_xray_id(details.xray_id) if details.xray_id else None,
             reason=request.reason,
             requested_by=requested_by,
             requested_at=request.requested_at,

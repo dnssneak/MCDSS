@@ -54,3 +54,35 @@
   .mc-filerow .mc-thumb { width: 48px; height: 48px; }
   .mc-filerow > .mc-btn:not(.mc-btn--icon), .mc-filerow > .mc-badge { grid-column: 2 / -1; justify-self: start; }
 }
+
+/* Chest X-ray list (XR-01), Latest chest X-ray (PT-08) and viewer (XR-12, XR-13) */
+.xcard .img { aspect-ratio: 1 / 1; }
+.xcard:hover { border-color: var(--border-strong); }
+.xcard:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.xcard__id { font-weight: 500; }
+.xray-thumb { background: var(--viewer-bg); display: grid; place-items: center; overflow: hidden; }
+.xray-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.xray-thumb__icon { color: var(--viewer-muted); }
+.latest-xray { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.latest-xray .xray-thumb { aspect-ratio: 1 / 1; border-radius: var(--radius-sm); }
+.wrap-anywhere { overflow-wrap: anywhere; }
+.viewer-title-id { font-size: 22px; font-weight: 500; }
+.viewer-canvas { display: flex; overflow: auto; position: relative; }
+.viewer-image { margin: auto; display: block; max-width: none; flex: none; }
+.viewer-spinner { margin: auto; color: var(--viewer-muted); width: 20px; height: 20px; }
+.viewer-tools button:disabled { opacity: 0.5; cursor: not-allowed; }
+.viewer-message { margin: auto; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; padding: var(--space-6); color: var(--viewer-muted); font-size: 13px; line-height: 20px; }
+.viewer-message b { color: var(--viewer-text); font-size: 14px; font-weight: 500; }
+.viewer-message .mc-btn { margin-top: var(--space-2); }
+.mc-viewer:fullscreen, .mc-viewer--filled { border-radius: 0; }
+.mc-viewer:fullscreen .mc-viewer__img, .mc-viewer--filled .mc-viewer__img { aspect-ratio: auto; flex: 1; min-height: 0; }
+/* Where the Fullscreen API is missing (Safari on iPhone): above the page and the Assistant
+   button, below dialogs. */
+.mc-viewer--filled { position: fixed; inset: 0; z-index: 8; display: flex; flex-direction: column; }
+body.no-scroll { overflow: hidden; }
+
+@media (max-width: 720px) {
+  .latest-xray { grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-4); }
+}
+
+.nowrap { white-space: nowrap; }

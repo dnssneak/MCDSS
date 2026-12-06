@@ -12,7 +12,7 @@ import { formatDateTime } from "../../../lib/formatDate.js";
 import ApproveDeletionDialog from "./ApproveDeletionDialog.jsx";
 import ChangesTable from "./ChangesTable.jsx";
 import RejectRequestDialog, { PENDING_FAILURE } from "./RejectRequestDialog.jsx";
-import { REQUEST_TYPES, getRecords, getXRays } from "./requestTabs.js";
+import { REQUEST_TYPES, getRemoved } from "./requestTabs.js";
 
 const DECIDED = {
   APPROVED: { tone: "success", label: "Approved" },
@@ -111,7 +111,7 @@ export default function ChangeRequestDrawer({ request, onClose }) {
         {!isUpdate && pending && !deleted && (
           <div className="stack-2">
             <h3 className="drawer__section">What will be removed</h3>
-            <p>{`The patient, ${getRecords(request)} and ${getXRays(request)}.`}</p>
+            <p>{getRemoved(request)}</p>
           </div>
         )}
         {pending && (

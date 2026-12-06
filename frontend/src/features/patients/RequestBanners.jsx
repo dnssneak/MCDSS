@@ -5,7 +5,7 @@ import { CircleAlert, Clock, Info } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { SMALL_ICON } from "../../components/ui/iconProps.js";
-import { formatWhen, getAsked, getKind } from "./requestText.js";
+import { formatWhen, getAsked, getKind, getRejectedKind } from "./requestText.js";
 
 const DISMISSED = "mcdss-dismissed-requests";
 const KEEP = 50;
@@ -78,7 +78,7 @@ export default function RequestBanners({ patient, head }) {
           </button>
         }
       >
-        <b>{`${getKind(rejected)} rejected`}</b>
+        <b>{`${getRejectedKind(rejected)} rejected`}</b>
         {`${by}. Reason: ${rejected.review_note}`}
       </Banner>
     );
