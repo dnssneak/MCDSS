@@ -14,6 +14,12 @@ This file records what the team has decided, and what is still open. Where a dec
 
 ## Decided
 
+### Deployment and demo data (F17), 6 Dec 2026
+Decided by Talal Ahmed Tarar.
+- **Deployment:** one Render web service (Python, no Docker). FastAPI also serves the built React app from the same address, so the browser sees one site: the sign-in cookie works and Render provides HTTPS. The free tier sleeps after 15 minutes without use, so the app is opened before the viva (or the team pays to keep it awake).
+- **Demo database:** a new, separate Supabase project for the deployed demo, with its own storage bucket. The shared development database is not used for the demo.
+- **Demo data:** a seed script in `backend/app/scripts`, like `seed_head_radiologist`, adds the radiologists (one pending, one suspended), patients, clinical records and change requests through the services, so the activity log is filled as well. It uses the one existing Head Radiologist. Chest X-rays are then uploaded through the app; images never go in the repository.
+
 ### Unsaved changes (F16), 6 Dec 2026
 Decided by Talal Ahmed Tarar.
 - **Which forms ask GL-08 "Leave without saving?":** the page forms: Add patient, Edit patient, Request update, Add and Edit clinical record, Upload chest X-ray (a file chosen and not yet sent, being sent, or failed), My profile details, Change password, and Registration (also on its email code step). Not the dialogs or drawers with a reason box, where Cancel is already deliberate, and not Sign in or Forgot password.

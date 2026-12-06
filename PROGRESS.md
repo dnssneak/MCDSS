@@ -29,7 +29,7 @@ The team works one person at a time. This file is committed together with the co
 | F14 | My profile | Done (phone rule changed 2 Dec) | 2026-12-02 |
 | F15 | Assistant (chatbot) | Built; real Groq replies checked; guide updated for F9 to F13 | 2026-12-06 |
 | F16 | Global states and error pages | Done; GL-08 dialog and final desktop and phone check of every screen (6 Dec) | 2026-12-06 |
-| F17 | Hardening, seed data, deployment dry run | Not started | |
+| F17 | Hardening, seed data, deployment dry run | In progress; headers, /api prefix, demo seed, re-check and DEMO.md done; Render dry run left | 2026-12-06 |
 
 Status values: Not started, In progress, Blocked (say on what), Done (all acceptance criteria met and verified by Claude Code).
 
@@ -64,6 +64,25 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-06 · Talal Ahmed Tarar · F17 steps 1 to 5
+
+**Asked:** commit and push F16, then start F17. Decisions on deployment and demo data (`docs/DECISIONS.md`, Deployment and demo data (F17)), then a go-ahead for steps 1 to 5 including the `/api` address change.
+**Done:**
+- Security headers on every response (`core/security_headers.py`): content security policy, nosniff, frames denied, referrer and permissions policy, HSTS over HTTPS. CORS still only the frontend's address.
+- The API is now under `/api` (`main.py`); FastAPI also serves the built frontend when `frontend/dist` exists (`api/routes/frontend.py`), so Render needs one service. Cookie path `/api/auth`; API docs at `/api/docs`.
+- **Action for each team member:** in your own `.env`, change `VITE_API_URL` to `http://localhost:8000/api` (as in `.env.example`), and add `DEMO_PASSWORD` if you will seed the demo database.
+- Demo seed `app/scripts/seed_demo.py` with `demo_data.py`: three radiologists (active, suspended, pending), 9 patients, 8 clinical records, one waiting, one rejected and one approved request, through the services so the activity log is filled. Uses the existing Head Radiologist; does nothing on a second run. README has the command.
+- `docs/DEMO.md`: demo script for UC-01, 02, 04, 05, 06 and 07 with preparation and fallbacks.
+**Verified:**
+- Built app served by FastAPI (as on Render): pages and deep links load, `/api/*` unknown gives JSON 404, paths outside the build are not served, assets cached for a year and pages not cached, headers on pages, API and errors, CORS refuses another origin. Browser: 12 of 12 (fonts, sign-in, deep links, refresh, viewer image, upload preview, Assistant, sign-out; no CSP violations or script errors).
+- Seed run with temporary names on the development database: accounts, statuses, permissions, patients, records, requests and log entries as intended; second run adds nothing; the three accounts sign in or are refused as designed. All removed afterwards.
+- Access check of all 47 endpoints: 79 of 79 (401 signed out, 403 Head-only, 403 not the owner, 403 for each permission off, 200 when allowed).
+- Every page signed out, as Radiologist and as Head, desktop and 390 px phone: 47 of 47 on the one-address build and 47 of 47 in development mode. Earlier today the full 11-size screen check and the GL-08 checks passed.
+- No file over 200 lines, no new line over 100 characters, no test files, test dependencies, screenshots or test images in the repository.
+**Noted:** in Git Bash on Windows, build with `MSYS_NO_PATHCONV=1` or `/api` is rewritten to a Windows path. Render (Linux) is not affected.
+**Next:** step 6, the Render dry run. Needs from the team: a new Supabase project (connection string, secret key, private `chest-xrays` bucket, email code settings) and a Render account linked to GitHub.
+**Git:** not committed yet.
 
 ### 2026-12-06 · Talal Ahmed Tarar · F16 final check
 

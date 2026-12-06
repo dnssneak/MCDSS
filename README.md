@@ -61,5 +61,16 @@ npm run dev
 ```
 
 - **App:** http://localhost:5173
-- **API health check:** http://localhost:8000/health shows `{"status":"ok"}` when the API can reach the database.
-- **API docs:** http://localhost:8000/docs
+- **API health check:** http://localhost:8000/api/health shows `{"status":"ok"}` when the API can reach the database.
+- **API docs:** http://localhost:8000/api/docs
+
+## Demo data
+
+For the evaluation only, in the separate demo database (`docs/DEMO.md`). Set `DEMO_PASSWORD` in `.env`, then, after the Head Radiologist has been added:
+
+```powershell
+cd backend
+.venv\Scripts\python -m app.scripts.seed_demo
+```
+
+It does nothing if the demo accounts already exist. Chest X-rays are then uploaded through the app.

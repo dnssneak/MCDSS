@@ -11,7 +11,7 @@ from app.schemas.user import UserOut
 from app.services.access_service import get_allowed_actions
 
 COOKIE_NAME = "refresh_token"
-COOKIE_PATH = "/auth"
+COOKIE_PATH = "/api/auth"
 
 
 def start_session(
