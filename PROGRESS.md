@@ -18,11 +18,11 @@ The team works one person at a time. This file is committed together with the co
 | F3 | Password recovery and change password | Done (emails redesigned 2 Dec) | 2026-12-02 |
 | F4 | Head Radiologist: registrations | Done | 2026-11-29 |
 | F5 | Head Radiologist: radiologists, suspend, reactivate | Done | 2026-11-29 |
-| F6 | Head Radiologist: permissions | Built; view and add patients checked with F9 (6 Dec); check the rest with F10 to F15 | 2026-12-06 |
-| F7 | Activity log | Built; adding and viewing a patient checked with F9 (6 Dec); check the rest with F10 to F13 | 2026-12-06 |
+| F6 | Head Radiologist: permissions | Built; view and add patients (F9) and patient update and deletion requests (F10) checked; check the rest with F11 to F15 | 2026-12-06 |
+| F7 | Activity log | Built; patient work (F9) and sending and deciding change requests (F10) checked; check the rest with F11 to F13 | 2026-12-06 |
 | F8 | Dashboards (Radiologist and Head) | Built; approval banner shows once (2 Dec); check each count and list with its feature (F9 to F13) | 2026-12-02 |
 | F9 | Patients: add, list, search, view | Done | 2026-12-06 |
-| F10 | Patient change requests and Head approval | Not started | |
+| F10 | Patient change requests and Head approval | Done; X-ray deletion requests moved to F13 | 2026-12-06 |
 | F11 | Clinical records | Not started | |
 | F12 | Chest X-ray upload and validation | Not started | |
 | F13 | Chest X-ray list and viewer | Not started | |
@@ -64,6 +64,59 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-06 · Talal · F10 Patient change requests
+
+**Asked:** commit and push the GL-13 loader, then build F10.
+**Decisions (Talal):** all six are in `docs/DECISIONS.md`, "Change requests (F10), 6 Dec 2026":
+- X-ray deletion requests (XR-16) are built with F13; a new F13 box says so.
+- Who decided a request, and when, comes from the ActivityLog entry (closes the reviewer part of D19).
+- PT-14 stays until dismissed, remembered per browser.
+- The Approved and Rejected tabs reuse the table with the decision date, and open a read-only panel.
+- If the Head deletes a patient with a waiting request, the request stays pending and can only be rejected; the Head's patient page shows a note with a Review request link.
+- A request button whose permission is off is disabled, with a line under the header.
+Smaller choices made by Claude Code are listed under the same heading: `CR-NNNNN` IDs at the end of the log entries, one waiting request per patient, "Change at least one detail.", a 403 for a Head's request, the PT-13 and PT-14 wording for deletions, and approving only the changed fields.
+**Done:**
+- **Backend:**
+  - `POST /patients/{id}/update-requests` and `/deletion-requests`, which need their permissions, are only for the radiologist who added the patient, and refuse a second waiting request (409) or an update with no changes (422).
+  - `GET /patients/{id}` now also returns the waiting request and the radiologist's latest rejected request, with who decided and when.
+  - `GET /admin/change-requests?status=`, plus `/approve` and `/reject`, Head only. Approving applies the update or hard-deletes the patient. A decided request cannot be decided again (409), and a deleted patient's request can only be rejected (409).
+  - Services `change_request_send_service.py` and `change_request_review_service.py`; reads are in `change_request_service.py`. Schemas are in `patient_request.py` and `change_request.py`. `format_request_id()` gives `CR-NNNNN`. No migration and no new columns.
+  - Sending, approving and rejecting are logged, and each entry ends with the `CR-` ID.
+- **Frontend:**
+  - PT-08 has Request update and Request deletion for radiologists, with the PT-13 and PT-14 banners and the Head's note.
+  - PT-10 is the Request update page: a changed field is tinted and shows "Changed from …".
+  - PT-11 is the deletion request dialog. PT-12 is the toast.
+  - AD-17 is the Change requests page with its three tabs and the AD-18 empty state. AD-19 is the detail panel, with its Changes table and "What will be removed". AD-20 and AD-21 are the dialogs, and AD-22 the toasts.
+  - The dashboard's decision queue and the Head's patient note open the request's panel directly. The unused `HeadingPage` was removed.
+- **Assistant guide:** patient change requests moved out of "coming soon" for both roles.
+- **Age field:** the browser's up and down arrows were hidden in the age field (Add patient, Edit patient, Request update), as on the boards.
+**Verified by Claude Code** (temporary API and frontend, test patients and requests):
+- **API, 44 of 44 passed:**
+  - with a permission off, 403;
+  - signed out, 401;
+  - another radiologist's patient, 403;
+  - the Head sending a request, 403;
+  - a radiologist editing or deleting directly, or approving or rejecting, 403;
+  - unknown patient or request, 404;
+  - empty reason, age out of range and no changes, 422;
+  - a second waiting request, 409;
+  - approving an update changes the age;
+  - approving twice, 409;
+  - rejecting shows on the patient with the decider's name;
+  - a new request replaces PT-14;
+  - approving a deletion removes the patient and keeps the request;
+  - when the Head deletes a patient with a waiting request, approving is refused and rejecting works;
+  - the activity log has 4 sent, 2 approved and 2 rejected entries, each ending with a `CR-` ID.
+- **Browser, 39 of 39 passed:** every step of the plan's Playwright line (request an age change, approve, check the age; request a deletion, reject with a reason, see PT-14, Dismiss, reload; approve a deletion through AD-20 and see PT-09), plus the Approved and Rejected tabs, the sidebar count, and the permission-off line.
+- **Phone (390px):** PT-08 with a banner, PT-10, AD-17 and AD-19 fit with no sideways scroll.
+- **Compared with the boards:** PT-10, PT-13, PT-14, PT-11, AD-17, AD-19, AD-21 and the phone AD-19 match. The one difference found (the age field's arrows) was fixed and checked again.
+- **Cleanup:** Dr Sana Malik's permissions were put back as they were. The test patients, requests and 69 log entries were deleted (0 patients and 0 requests left). Servers were stopped, and the scripts and screenshots were deleted.
+
+**Not checked:** Edge; the Assistant's replies about change requests (Groq).
+**Plan check:** all six F10 boxes ticked; the X-ray part moved to a new F13 box.
+**Git:** committed and pushed to main: `Add patient change requests and Head approval`.
+**Next:** the user reviews F10, then commit and push. Then F11 (clinical records).
 
 ### 2026-12-06 · Talal · F16 GL-13 patient loader
 

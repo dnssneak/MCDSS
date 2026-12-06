@@ -1,0 +1,48 @@
+// AD-21 Reject change request, and AD-22 when it is done. The radiologist sees the reason on the
+// patient page (PT-14).
+import { useState } from "react";
+import { rejectChangeRequest } from "../../../api/changeRequests.js";
+import ConfirmDialog from "../../../components/ui/ConfirmDialog.jsx";
+import ReasonField from "../../../components/ui/ReasonField.jsx";
+import { useToast } from "../../../components/ui/Toast.jsx";
+import useAction from "../../../hooks/useAction.js";
+import RequestBox from "./RequestBox.jsx";
+
+export const PENDING_FAILURE = "The request is still pending. Check your connection and try again.";
+
+export default function RejectRequestDialog({ request, note, onCancel, onDone }) {
+  const showToast = useToast();
+  const [reason, setReason] = useState(note);
+  const [missing, setMissing] = useState(false);
+  const { busy, error, run } = useAction(async () => {
+    await rejectChangeRequest(request.request_id, reason);
+    showToast("Request rejected", `${request.requested_by} will see your reason on the patient page.`);
+    onDone();
+  });
+
+  return (
+    <ConfirmDialog
+      title="Reject this request?"
+      confirm={{ label: "Reject request", busyLabel: "Rejecting", tone: "danger" }}
+      busy={busy}
+      error={error}
+      failure={{ title: "Could not reject this request", text: PENDING_FAILURE }}
+      onCancel={onCancel}
+      onConfirm={() => (reason.trim() ? run() : setMissing(true))}
+    >
+      <RequestBox request={request} />
+      <ReasonField
+        audience="radiologist"
+        rows={3}
+        value={reason}
+        error={missing ? "Enter a reason." : undefined}
+        disabled={busy}
+        onChange={(value) => {
+          setReason(value);
+          setMissing(false);
+        }}
+      />
+      <p className="muted">The patient record stays as it is.</p>
+    </ConfirmDialog>
+  );
+}

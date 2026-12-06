@@ -1,6 +1,7 @@
 // PT-08 Patient page with its Overview, Clinical records, Chest X-rays and History tabs
 // (UC-05, figure 5.4.5 viewPatient()). PT-09 for an unknown ID, and Access denied (GL-05) for
-// another radiologist's patient.
+// another radiologist's patient. The Head Radiologist edits and deletes directly; the
+// radiologist who added the patient sends change requests instead.
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
@@ -20,6 +21,9 @@ import { NoRecords, NoXRays } from "./NoPatientData.jsx";
 import OverviewTab from "./OverviewTab.jsx";
 import PatientLoading from "./PatientLoading.jsx";
 import PatientNotFound from "./PatientNotFound.jsx";
+import RequestActions, { NotEnabledNote } from "./RequestActions.jsx";
+import RequestBanners from "./RequestBanners.jsx";
+import RequestDeletionDialog from "./RequestDeletionDialog.jsx";
 import usePatient from "./usePatient.js";
 
 const TABS = { overview: OverviewTab, records: NoRecords, xrays: NoXRays, history: HistoryTab };
@@ -32,6 +36,7 @@ export default function PatientDetailPage() {
   const [tab, setTab] = useState("overview");
   const [deleting, setDeleting] = useState(false);
   const Tab = TABS[tab];
+  const head = isHead(user);
 
   if (denied) {
     return (
@@ -60,11 +65,19 @@ export default function PatientDetailPage() {
       {patient && (
         <>
           <div className="stack-4">
+            <RequestBanners patient={patient} head={head} />
             <PatientHeader patient={patient}>
-              {isHead(user) && (
+              {head ? (
                 <HeadActions patient={patient} onDelete={() => setDeleting(true)} />
+              ) : (
+                <RequestActions
+                  patient={patient}
+                  user={user}
+                  onRequestDeletion={() => setDeleting(true)}
+                />
               )}
             </PatientHeader>
+            {!head && <NotEnabledNote user={user} />}
             <Tabs
               tabs={[
                 { id: "overview", label: "Overview" },
@@ -77,11 +90,21 @@ export default function PatientDetailPage() {
             />
           </div>
           <Tab patient={patient} />
-          {deleting && (
+          {deleting && head && (
             <DeletePatientDialog
               patient={patient}
               onCancel={() => setDeleting(false)}
               onDeleted={() => navigate("/patients", { replace: true })}
+            />
+          )}
+          {deleting && !head && (
+            <RequestDeletionDialog
+              patient={patient}
+              onCancel={() => setDeleting(false)}
+              onSent={() => {
+                setDeleting(false);
+                reload();
+              }}
             />
           )}
         </>

@@ -1,8 +1,8 @@
 // Route table.
 import { Navigate, Route, Routes } from "react-router";
 import AppShell from "../components/layout/AppShell.jsx";
-import HeadingPage from "../components/layout/HeadingPage.jsx";
 import ActivityLogPage from "../features/admin/activity-log/ActivityLogPage.jsx";
+import ChangeRequestsPage from "../features/admin/change-requests/ChangeRequestsPage.jsx";
 import RadiologistDetailPage from "../features/admin/radiologists/RadiologistDetailPage.jsx";
 import RadiologistsPage from "../features/admin/radiologists/RadiologistsPage.jsx";
 import RegistrationsPage from "../features/admin/registrations/RegistrationsPage.jsx";
@@ -16,6 +16,7 @@ import AddPatientPage from "../features/patients/AddPatientPage.jsx";
 import EditPatientPage from "../features/patients/EditPatientPage.jsx";
 import PatientDetailPage from "../features/patients/PatientDetailPage.jsx";
 import PatientsPage from "../features/patients/PatientsPage.jsx";
+import RequestUpdatePage from "../features/patients/RequestUpdatePage.jsx";
 import ProfilePage from "../features/profile/ProfilePage.jsx";
 import RequireAuth from "./RequireAuth.jsx";
 import RequireHead from "./RequireHead.jsx";
@@ -35,6 +36,7 @@ export default function AppRoutes() {
           <Route path="/patients" element={<PatientsPage />} />
           <Route path="/patients/new" element={<AddPatientPage />} />
           <Route path="/patients/:displayId" element={<PatientDetailPage />} />
+          <Route path="/patients/:displayId/request-update" element={<RequestUpdatePage />} />
           <Route path="/profile" element={<ProfilePage />} />
         </Route>
         <Route path="/patients/:displayId/edit" element={<RequireHead />}>
@@ -47,7 +49,7 @@ export default function AppRoutes() {
             <Route path="registrations" element={<RegistrationsPage />} />
             <Route path="radiologists" element={<RadiologistsPage />} />
             <Route path="radiologists/:userId" element={<RadiologistDetailPage />} />
-            <Route path="change-requests" element={<HeadingPage title="Change requests" />} />
+            <Route path="change-requests" element={<ChangeRequestsPage />} />
             <Route path="activity-log" element={<ActivityLogPage />} />
           </Route>
         </Route>

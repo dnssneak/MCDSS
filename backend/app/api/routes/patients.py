@@ -1,5 +1,6 @@
-"""Patients (UC-05, SFR-004, figure 5.4.5). Radiologists add and view their own patients; the
-Head Radiologist sees all of them and edits or deletes directly (DECISIONS.md)."""
+"""Patients (UC-05, SFR-004, figure 5.4.5). Radiologists add and view their own patients and send
+change requests for them; the Head Radiologist sees all of them and edits or deletes directly
+(DECISIONS.md)."""
 
 from typing import Annotated
 
@@ -16,7 +17,9 @@ from app.schemas.patient import (
     PatientPageOut,
     PatientRowOut,
 )
-from app.services import patient_service
+from app.schemas.patient_request import PatientDetailOut, PatientRequestOut, UpdateRequestIn
+from app.schemas.reason import ReasonIn
+from app.services import change_request_send_service, change_request_service, patient_service
 from app.services.activity_service import split_record
 from app.services.patient_query_service import PAGE_SIZE, PatientSort, Row, list_patients
 
@@ -69,8 +72,20 @@ def add_patient(details: NewPatientIn, user: CurrentUser, session: DbSession) ->
 
 
 @router.get("/{display_id}", dependencies=[CanView])
-def read_patient(display_id: str, user: CurrentUser, session: DbSession) -> PatientRowOut:
-    return _to_row(patient_service.view_patient(session, user, display_id))
+def read_patient(display_id: str, user: CurrentUser, session: DbSession) -> PatientDetailOut:
+    """With the patient's change requests, for the PT-13 and PT-14 banners."""
+    row = patient_service.view_patient(session, user, display_id)
+    pending, rejected = change_request_service.get_patient_requests(session, user, row[0])
+    decision = None
+    if rejected:
+        decision = change_request_service.get_decisions(session, [rejected[0].request_id]).get(
+            rejected[0].request_id
+        )
+    return PatientDetailOut(
+        **_to_row(row).model_dump(),
+        pending_request=PatientRequestOut.from_request(*pending) if pending else None,
+        rejected_request=PatientRequestOut.from_request(*rejected, decision) if rejected else None,
+    )
 
 
 @router.get("/{display_id}/history", dependencies=[CanView])
@@ -87,6 +102,28 @@ def read_history(
         )
         for entry, full_name in patient_service.get_history(session, user, display_id)
     ]
+
+
+@router.post(
+    "/{display_id}/update-requests",
+    status_code=204,
+    dependencies=[Depends(require_permission(Action.REQUEST_PATIENT_UPDATES))],
+)
+def request_update(
+    display_id: str, details: UpdateRequestIn, user: CurrentUser, session: DbSession
+) -> None:
+    change_request_send_service.request_update(session, user, display_id, details)
+
+
+@router.post(
+    "/{display_id}/deletion-requests",
+    status_code=204,
+    dependencies=[Depends(require_permission(Action.REQUEST_PATIENT_DELETIONS))],
+)
+def request_deletion(
+    display_id: str, body: ReasonIn, user: CurrentUser, session: DbSession
+) -> None:
+    change_request_send_service.request_deletion(session, user, display_id, body.reason)
 
 
 @router.put("/{display_id}", status_code=204)

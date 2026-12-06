@@ -8,8 +8,6 @@ from app.models import Role
 # Planned features, from the plan and the final designs. Only what is decided: open decisions
 # (such as the X-ray formats, D2) are left out. When one is built, move it to the guides below.
 COMING_SOON = """\
-Changing or deleting a patient as a radiologist: they send an update or deletion request with a \
-reason, and the Head Radiologist approves or rejects it. Nothing changes until then.
 Clinical records: added on the patient's Clinical records tab, with symptoms, vital signs \
 (temperature, heart rate, blood pressure, breathing rate, oxygen level), smoking status, lab \
 results and medical history. Values outside the allowed range are flagged. Saved records can be \
@@ -20,7 +18,6 @@ accepted file types, size and resolution are not decided yet, so never name any.
 is stored and can be \
 opened in a viewer with zoom and full screen. Deleting an X-ray needs the Head Radiologist's \
 approval.
-Change requests: the Head Radiologist decides them on the Change requests page.
 Not in this version: AI analysis, diagnosis, heatmaps and reports."""
 
 EVERYONE = """\
@@ -57,8 +54,16 @@ Messages can have up to 500 characters, with up to 5 a minute. It cannot see pat
 records, open pages or change anything."""
 
 RADIOLOGIST = """\
-Can do now: see the dashboard, add, find and open their patients, change their name and phone in \
-My profile, change their password and ask the Assistant. The rest is coming soon.
+Can do now: see the dashboard, add, find and open their patients, ask for a patient to be \
+updated or deleted, change their name and phone in My profile, change their password and ask \
+the Assistant. The rest is coming soon.
+Change a patient: a radiologist cannot change or delete a patient directly. On the patient's \
+page, Request update opens a form: change the details, give a reason, then Send change request. \
+Request deletion asks for a reason. The Head Radiologist approves or rejects; nothing changes \
+until then. Only one request per patient can wait at a time, and a yellow banner shows it. A \
+rejection shows a red banner with the Head Radiologist's reason until Dismiss is selected. Both \
+buttons need a permission that starts off; if one is off, the page says so, and the Head \
+Radiologist can turn it on.
 Dashboard cards: some cards are hidden if the permission to view their data is off. After the \
 first sign-in, the dashboard shows once that the account was approved; the X closes it.
 Only the Head Radiologist can open the Administration pages, decide registrations, suspend or \
@@ -67,12 +72,17 @@ denied on those pages.
 To ask for a permission or account change, contact the Head Radiologist outside MCDSS."""
 
 HEAD_RADIOLOGIST = """\
-Can do now: see the dashboard, add, find, open, edit and delete patients, use My profile and the \
-Assistant, decide registrations, view, suspend and reactivate radiologists, change their \
-permissions, and read the activity log. The rest is coming soon.
+Can do now: see the dashboard, add, find, open, edit and delete patients, decide change \
+requests, use My profile and the Assistant, decide registrations, view, suspend and reactivate \
+radiologists, change their permissions, and read the activity log. The rest is coming soon.
 Edit or delete a patient: open the patient, then select Edit patient or Delete patient. Changes \
-save straight away and are logged. Deleting removes the patient with all their records and X-rays, and cannot be \
-undone.
+save straight away and are logged. Deleting removes the patient with all their records and \
+X-rays, and cannot be undone.
+Change requests: Administration, Change requests, with Pending, Approved and Rejected tabs. \
+Select Review to see the reason and the changes, then Approve change or Reject. Approving a \
+deletion asks first and removes the patient with all their records. Rejecting needs a reason, \
+which the radiologist sees on the patient page. A patient with a waiting request shows a note \
+with a Review request link.
 The Administration pages are in the sidebar, which also shows how many items are waiting. The \
 dashboard shows what is waiting, the latest additions and the radiologists.
 Registrations: has Pending, Approved and Rejected tabs. Select Review, check the details, then \
@@ -89,7 +99,8 @@ at once and sees the reason when signing in. Their data is kept.
 Reactivate: open the suspended radiologist's page and select Reactivate account. Their earlier \
 permissions come back.
 Activity log: read-only. Filter it by person, action and date, or select Export CSV. It starts \
-with the last 7 days. It includes account decisions and the Head Radiologist's patient edits and \
-deletions, but not sign-ins or changes to a user's own profile or password."""
+with the last 7 days. It includes account decisions, change requests and their decisions, and \
+the Head Radiologist's patient edits and deletions, but not sign-ins or changes to a user's own \
+profile or password."""
 
 GUIDES = {Role.RADIOLOGIST: RADIOLOGIST, Role.HEAD_RADIOLOGIST: HEAD_RADIOLOGIST}

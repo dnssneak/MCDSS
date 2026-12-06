@@ -208,12 +208,12 @@ UC-05, SFR-004. Screens: PT-01 to PT-09, PT-15, PT-16, PT-17 to PT-19 (Head edit
 
 ## F10 Patient and X-ray change requests
 UC-05 (team approval rule). Screens: PT-10 to PT-14, XR-16, AD-17 to AD-22. Patient requests are stored in `change_request` (SRDS V2, sequence 5.4.5). X-ray requests and the reviewer: D19.
-- [ ] Radiologist "Request update" (PT-10) sends the changed fields; "Request deletion" (PT-11) and X-ray deletion (XR-16) need a reason.
-- [ ] While pending, the patient page shows PT-13 and update/delete are disabled.
-- [ ] Head sees requests in AD-17; detail (AD-19) shows old and new values or what will be removed.
-- [ ] Approve applies the change (or hard-deletes the record); reject needs a reason, shown on PT-14.
-- [ ] Radiologists cannot change a patient directly through the API (403).
-- [ ] The three request permissions are off by default (`docs/DECISIONS.md`, 2 Dec 2026). With one off, the API refuses that request (403), and the page hides or disables the button and says "This action is not enabled for your account."
+- [x] Radiologist "Request update" (PT-10) sends the changed fields; "Request deletion" (PT-11) and X-ray deletion (XR-16) need a reason. X-ray deletion requests are built with F13 (`docs/DECISIONS.md`, 6 Dec 2026).
+- [x] While pending, the patient page shows PT-13 and update/delete are disabled.
+- [x] Head sees requests in AD-17; detail (AD-19) shows old and new values or what will be removed.
+- [x] Approve applies the change (or hard-deletes the record); reject needs a reason, shown on PT-14.
+- [x] Radiologists cannot change a patient directly through the API (403).
+- [x] The three request permissions are off by default (`docs/DECISIONS.md`, 2 Dec 2026). With one off, the API refuses that request (403), and the page hides or disables the button and says "This action is not enabled for your account."
 
 Check the X-ray deletion flow when F12 and F13 are built.
 
@@ -249,6 +249,7 @@ UC-07, SFR-008. Screens: XR-01, XR-02, XR-12, XR-13.
 - [ ] Patient tab lists X-rays with thumbnail, date, file name and status; empty state.
 - [ ] Viewer on the dark background with zoom in, zoom out, fit and full screen; details and validation checks panel.
 - [ ] Image is served only to the owner or Head; load failure shows XR-13 with Retry.
+- [ ] Request chest X-ray deletion (XR-16) with a reason, and the Head's approval or rejection on the Change requests page, as for patients (moved from F10, `docs/DECISIONS.md`, 6 Dec 2026). With "Request chest X-ray deletions" off, the API refuses (403) and the button is disabled with a line saying so.
 
 **Claude Code verifies** (with generated images, as in F12):
 - **API:** the owner and Head can open the image, another radiologist gets 403, and signed-out users get 401.

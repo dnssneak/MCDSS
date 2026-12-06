@@ -21,3 +21,10 @@ export const editPatient = (displayId, details) =>
 
 export const deletePatient = (displayId) =>
   request(patientPath(displayId), { method: "DELETE" });
+
+// Change requests from the radiologist who added the patient (PT-10, PT-11).
+export const requestUpdate = (displayId, details) =>
+  request(`${patientPath(displayId)}/update-requests`, { method: "POST", body: details });
+
+export const requestDeletion = (displayId, reason) =>
+  request(`${patientPath(displayId)}/deletion-requests`, { method: "POST", body: { reason } });

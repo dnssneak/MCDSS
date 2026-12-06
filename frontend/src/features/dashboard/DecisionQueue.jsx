@@ -21,7 +21,7 @@ function getItems(registrations, requests) {
       title: getRequestTitle(request),
       tag: "Change request",
       text: `From ${sender} · ${getRequestSummary(request)}`,
-      to: "/admin/change-requests",
+      to: `/admin/change-requests?request=${request.request_id}`,
     })),
   ];
 }

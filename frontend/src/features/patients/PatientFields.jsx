@@ -1,21 +1,39 @@
-// Name, age and gender, shared by Add patient (PT-04, PT-05) and Edit patient (PT-17).
+// Name, age and gender, shared by Add patient (PT-04, PT-05), Edit patient (PT-17) and Request
+// update (PT-10). With "original", a changed field is tinted and says what it was.
 import TextField from "../../components/ui/TextField.jsx";
 import { MAX_AGE, MAX_NAME_LENGTH } from "./validatePatient.js";
 
 const GENDERS = ["Female", "Male", "Other"];
 
-export default function PatientFields({ field }) {
+function getChange(original, name, value) {
+  if (!original || String(original[name]) === String(value).trim()) {
+    return { className: "mc-input" };
+  }
+  return {
+    className: "mc-input is-changed",
+    hint: <span className="mc-help">{`Changed from ${original[name]}`}</span>,
+  };
+}
+
+export default function PatientFields({ field, original, children }) {
   const gender = field("gender");
+  const name = field("patient_name");
+  const age = field("age");
+  const nameChange = getChange(original, "patient_name", name.value);
+  const ageChange = getChange(original, "age", age.value);
   return (
     <div className="mc-card__body stack-4">
       <TextField
-        {...field("patient_name")}
+        {...name}
+        className={nameChange.className}
         label="Patient name"
         autoComplete="off"
         maxLength={MAX_NAME_LENGTH}
-      />
+      >
+        {nameChange.hint}
+      </TextField>
       <div className="mc-form-grid">
-        <AgeField {...field("age")} />
+        <AgeField {...age} className={ageChange.className} hint={ageChange.hint} />
         <fieldset
           className="mc-fieldset choice-field"
           aria-describedby={gender.error ? "gender-error" : undefined}
@@ -37,6 +55,7 @@ export default function PatientFields({ field }) {
               </label>
             ))}
           </div>
+          {getChange(original, "gender", gender.value).hint}
           {gender.error && (
             <span className="mc-error" id="gender-error">
               {gender.error}
@@ -44,11 +63,12 @@ export default function PatientFields({ field }) {
           )}
         </fieldset>
       </div>
+      {children}
     </div>
   );
 }
 
-function AgeField({ id, error, ...inputProps }) {
+function AgeField({ id, error, hint, className = "mc-input", ...inputProps }) {
   return (
     <div className="mc-field">
       <label className="mc-label" htmlFor={id}>
@@ -56,7 +76,7 @@ function AgeField({ id, error, ...inputProps }) {
       </label>
       <div className="mc-affix">
         <input
-          className="mc-input"
+          className={className}
           id={id}
           type="number"
           inputMode="numeric"
@@ -69,6 +89,7 @@ function AgeField({ id, error, ...inputProps }) {
         />
         <span className="unit">years</span>
       </div>
+      {hint}
       {error && (
         <span className="mc-error" id={`${id}-error`}>
           {error}

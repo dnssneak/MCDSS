@@ -7,6 +7,11 @@
 /* Form buttons sit side by side at the bottom of the card (PT-04, PT-06, PT-17) */
 .mc-card__foot { gap: var(--space-2); }
 
+/* Age: the boards show no up and down arrows in the field (PT-04, PT-10, PT-17) */
+.mc-affix input[type="number"] { appearance: textfield; }
+.mc-affix input[type="number"]::-webkit-inner-spin-button,
+.mc-affix input[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
+
 /* Gender: a smaller legend than a form section, and the choices on one line */
 .choice-field legend { margin-bottom: 6px; font: 500 13px/18px var(--font-sans); }
 .choice-field { gap: var(--space-2); }
@@ -16,3 +21,9 @@
   /* m-patients: the search takes the whole line and each list stays its own width */
   .mc-toolbar .mc-input-icon.grow { flex-basis: 100%; }
 }
+
+/* PT-10: a field the radiologist changed is tinted, with "Changed from" under it */
+.mc-input.is-changed { border-color: var(--primary); background: var(--primary-tint); }
+
+/* PT-13, PT-14: the banners sit in the page as boxes, not across the top */
+.patient-banner { border-style: solid; border-width: 1px; border-radius: var(--radius-lg); padding: var(--space-3) var(--space-4); }

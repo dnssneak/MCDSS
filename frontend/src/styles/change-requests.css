@@ -1,0 +1,5 @@
+/* Change requests (AD-17 to AD-22), from the ad17 and ad19 boards. */
+.drawer__meta { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; }
+.drawer__section { font: 600 15px/22px var(--font-sans); }
+.drawer .mc-diff { padding: var(--space-3); font-size: 13px; line-height: 20px; }
+.mc-table td.reason { max-width: 260px; overflow-wrap: anywhere; }

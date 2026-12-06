@@ -1,10 +1,11 @@
-// Panel on the right side of the page (AD-05).
+// Panel on the right side of the page (AD-05, AD-19). "meta" is a line under the title, such as
+// the patient ID.
 import { X } from "lucide-react";
 import { useId } from "react";
 import Dialog from "./Dialog.jsx";
 import { SMALL_ICON } from "./iconProps.js";
 
-export default function Drawer({ label, title, actions, onClose, children }) {
+export default function Drawer({ label, title, meta, actions, onClose, children }) {
   const titleId = useId();
   return (
     <Dialog className="drawer-page" titleId={titleId} onCancel={onClose}>
@@ -13,6 +14,7 @@ export default function Drawer({ label, title, actions, onClose, children }) {
           <div className="grow">
             <span className="ov">{label}</span>
             <h2 id={titleId}>{title}</h2>
+            {meta && <span className="mono muted drawer__meta">{meta}</span>}
           </div>
           <button
             className="mc-btn mc-btn--ghost mc-btn--icon"

@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import (
     admin_activity,
+    admin_change_requests,
     admin_radiologists,
     admin_registrations,
     auth,
@@ -43,4 +44,5 @@ app.include_router(patients.router)
 app.include_router(admin_registrations.router)
 app.include_router(admin_radiologists.router)
 app.include_router(admin_activity.router)
+app.include_router(admin_change_requests.router)
 app.include_router(chat.router)

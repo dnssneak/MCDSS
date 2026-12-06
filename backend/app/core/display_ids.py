@@ -28,3 +28,8 @@ def format_patient_id(patient_id: uuid.UUID, created_at: datetime) -> str:
 def format_xray_id(xray_id: uuid.UUID) -> str:
     """For example "XR-00311"."""
     return f"XR-{_get_number(xray_id)}"
+
+
+def format_request_id(request_id: uuid.UUID) -> str:
+    """For example "CR-12345". Ends each log entry about the request (DECISIONS.md, 6 Dec 2026)."""
+    return f"CR-{_get_number(request_id)}"

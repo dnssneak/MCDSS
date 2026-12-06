@@ -15,9 +15,25 @@ This file records what the team has decided, and what is still open. Where a dec
 | D9 | Exact fields of a clinical record | Free text per SRDS (`symptoms`, `medicalHistory`, `smokingStatus`, `vitalSigns`, `labResults`), or the structured form in CL-03 stored inside those same fields | Build CL-03 as designed and store it inside the SRDS fields (vital signs and labs as structured text/JSON), so the SRDS does not change. Fields may change when the AI dataset is chosen in 8th semester. | None if stored in the SRDS fields | F11 |
 | D10 | Valid ranges for vital signs and labs | Any | Propose ranges when building F11 and get approval. | None | F11 |
 | D21 | How does editing a clinical record look, and which permission controls it? (Editing itself is decided.) The designs have no edit action or edit screen, and AD-14 has no permission for it. | Ask when building F11 | Add an Edit button to the CL-06 panel that opens the CL-03 form with the saved values, and use the permission for adding clinical records. | None | F11 |
-| D19 | Which designed details need storage that the ERD does not have? (Display IDs and the details of X-ray requests are decided: see 30 Nov 2026.) X-ray file details and who reviewed a change request. (The PT-17 and PT-18 text is decided: see 6 Dec 2026.) (SRDS V2 now covers patient change requests with `ChangeRequest`, and rejection and suspension reasons with `Radiologist.statusReason`.) | Ask when building each feature, and only if it cannot work with the ERD | Try existing data first. For the reviewer, use the `ActivityLog` entry for the decision, with the request's ID in its `details`. This needs no diagram change. | Ask then | F10, F12 |
+| D19 | Which designed details need storage that the ERD does not have? (Display IDs and the details of X-ray requests are decided: see 30 Nov 2026.) X-ray file details. (Who reviewed a change request is decided: see 6 Dec 2026, F10. The PT-17 and PT-18 text is decided: see 6 Dec 2026.) (SRDS V2 now covers patient change requests with `ChangeRequest`, and rejection and suspension reasons with `Radiologist.statusReason`.) | Ask when building each feature, and only if it cannot work with the ERD | Try existing data first. For the reviewer, use the `ActivityLog` entry for the decision, with the request's ID in its `details`. This needs no diagram change. | Ask then | F12 |
 
 ## Decided
+
+### Change requests (F10), 6 Dec 2026
+Decided by Talal Ahmed Tarar.
+- **X-ray deletion requests (XR-16):** built with F12 and F13, not in F10. F10 covers patient update and deletion requests only.
+- **Who decided a request, and when (part of D19):** taken from the `ActivityLog` entry for the approval or rejection. That entry carries the request's ID in its `details`. No new columns and no diagram change.
+- **PT-14 (request rejected):** shows the latest rejected request for that patient to the radiologist who sent it, until they select Dismiss or send a new request. Dismissing is remembered in that browser only (local storage), so there is no database change. On another computer it shows once more.
+- **Approved and Rejected tabs (AD-17):** the same table as Pending, with "Approved" or "Rejected" and the decision date in place of "Sent", and a View button. The detail panel (AD-19) opens read-only, with who decided, when and the Head's note, and a Close button, as on the Registrations page.
+- **A pending request when the Head Radiologist opens the patient:** the Head can still edit or delete directly. The patient page shows the Head a note naming the radiologist and the requested change, with a Review request link. If the Head deletes the patient anyway, the request stays pending; its panel says the patient was deleted, and only Reject works.
+- **Request permission off:** the Request update or Request deletion button stays in the header but is disabled, and a short line under the header says which one is not enabled for the account. This also works on a phone.
+- **Smaller choices (Claude Code, following the above):**
+  - Each request gets a `CR-NNNNN` ID made like the patient ID (the 30 Nov rule). The log entries for sending, approving and rejecting a request end with it, for example "PT-2026-00145 · Tariq Mehmood · CR-12345", so the reviewer is found without showing a long UUID on AD-23.
+  - Only one pending request per patient. A second one is refused with "A request for this patient is already waiting for the Head Radiologist."
+  - A Request update with nothing changed is refused with "Change at least one detail."
+  - The Head Radiologist edits directly, so the API refuses a change request from the Head (403).
+  - For a deletion request, PT-13 says "Deletion awaiting approval. You asked to delete this patient on {date}." and PT-14 says "Deletion rejected by …", in the same layout as the update versions.
+  - Approving an update applies only the fields the request changed. The panel's "Current" column shows the patient's values now.
 
 ### Patients (F9), 6 Dec 2026
 Decided by the person running the session (Talal), answering the four F9 questions from the 3 Dec `/start` reply.
