@@ -12,6 +12,10 @@ import ResetPasswordPage from "../features/auth/ResetPasswordPage.jsx";
 import SignInPage from "../features/auth/SignInPage.jsx";
 import DashboardPage from "../features/dashboard/DashboardPage.jsx";
 import NotFoundPage from "../features/errors/NotFoundPage.jsx";
+import AddPatientPage from "../features/patients/AddPatientPage.jsx";
+import EditPatientPage from "../features/patients/EditPatientPage.jsx";
+import PatientDetailPage from "../features/patients/PatientDetailPage.jsx";
+import PatientsPage from "../features/patients/PatientsPage.jsx";
 import ProfilePage from "../features/profile/ProfilePage.jsx";
 import RequireAuth from "./RequireAuth.jsx";
 import RequireHead from "./RequireHead.jsx";
@@ -28,9 +32,15 @@ export default function AppRoutes() {
       <Route element={<RequireAuth />}>
         <Route element={<AppShell />}>
           <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/patients" element={<HeadingPage title="Patients" />} />
-          <Route path="/patients/:patientId" element={<HeadingPage title="Patient" />} />
+          <Route path="/patients" element={<PatientsPage />} />
+          <Route path="/patients/new" element={<AddPatientPage />} />
+          <Route path="/patients/:displayId" element={<PatientDetailPage />} />
           <Route path="/profile" element={<ProfilePage />} />
+        </Route>
+        <Route path="/patients/:displayId/edit" element={<RequireHead />}>
+          <Route element={<AppShell />}>
+            <Route index element={<EditPatientPage />} />
+          </Route>
         </Route>
         <Route path="/admin" element={<RequireHead />}>
           <Route element={<AppShell />}>

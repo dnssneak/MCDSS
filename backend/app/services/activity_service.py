@@ -14,6 +14,9 @@ class ActivityType(StrEnum):
 
     VIEWED_PATIENT = "VIEWED_PATIENT"
     ADDED_PATIENT = "ADDED_PATIENT"
+    # The Head Radiologist's direct changes (DECISIONS.md, 6 Dec 2026).
+    EDITED_PATIENT = "EDITED_PATIENT"
+    DELETED_PATIENT = "DELETED_PATIENT"
     ADDED_CLINICAL_RECORD = "ADDED_CLINICAL_RECORD"
     UPLOADED_CHEST_XRAY = "UPLOADED_CHEST_XRAY"
     VIEWED_CHEST_XRAY = "VIEWED_CHEST_XRAY"
@@ -43,10 +46,22 @@ def split_record(details: str) -> tuple[str, str]:
 
 
 def record_activity(
-    session: Session, user_id: uuid.UUID, activity_type: ActivityType, details: str
+    session: Session,
+    user_id: uuid.UUID,
+    activity_type: ActivityType,
+    details: str,
+    patient_id: uuid.UUID | None = None,
 ) -> None:
-    """Does not commit, so the entry is saved together with the action it describes."""
-    session.add(ActivityLog(user_id=user_id, activity_type=activity_type, details=details))
+    """Does not commit, so the entry is saved together with the action it describes. Patient
+    work also links the patient (ERD: LOGGED FOR), which the History tab reads (PT-15)."""
+    session.add(
+        ActivityLog(
+            user_id=user_id,
+            activity_type=activity_type,
+            details=details,
+            patient_id=patient_id,
+        )
+    )
 
 
 def get_decision_maker(

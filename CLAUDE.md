@@ -32,7 +32,7 @@ The command `/start` runs these steps. `/wrap-up` runs sections 6 and 7.
    - **Activity diagram (fig 5.7):** the overall user flow and decision points.
    - **Package (fig 5.1), deployment (fig 5.2) and system design (fig 2.1):** module boundaries and how frontend, backend, database and the LLM API connect.
    - Before building any feature, open the diagrams for it (use case + sequence at minimum, plus class/ERD if it touches data) and say in your plan which figures you followed. Build only the parts the README marks as Phase 1.
-   - `DiagnosisHistory` stores only the diagnoses a radiologist makes for a patient. The activity log is `ActivityLog` (figs 5.3 and 5.4 in SRDS V2). It covers only what radiologists do with patient data and the Head Radiologist's decisions (on change requests and accounts). It never covers sign-in, sign-out, sending a registration, or users changing their own profile or password (`docs/DECISIONS.md`).
+   - `DiagnosisHistory` stores only the diagnoses a radiologist makes for a patient. The activity log is `ActivityLog` (figs 5.3 and 5.4 in SRDS V2). It covers only what radiologists do with patient data, the Head Radiologist's decisions (on change requests and accounts), and the Head Radiologist's direct edits and deletions of patients. It never covers sign-in, sign-out, sending a registration, or users changing their own profile or password (`docs/DECISIONS.md`).
    - If the plan differs from the ERD, follow the ERD unless `docs/DECISIONS.md` says otherwise.
    - The PNGs are crops of the PDF. If a PNG is unclear, check the PDF page. If a diagram disagrees with the SRDS text or with another diagram, stop and ask; do not pick one yourself.
 5. `docs/reference/MCDSS-Proposal-Revised.pdf`: modules and team split.

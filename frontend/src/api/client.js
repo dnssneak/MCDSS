@@ -7,12 +7,13 @@ let refreshing = null;
 let onSessionEnded = () => {};
 
 export class ApiError extends Error {
-  constructor(status, { detail, code, fields, suspension } = {}) {
+  constructor(status, { detail, code, fields, suspension, duplicate } = {}) {
     super(detail || "The page did not load because of a problem on our side. Try again in a few minutes.");
     this.status = status;
     this.code = code;
     this.fields = fields;
     this.suspension = suspension; // only for ACCOUNT_SUSPENDED
+    this.duplicate = duplicate; // only for POSSIBLE_DUPLICATE
   }
 }
 

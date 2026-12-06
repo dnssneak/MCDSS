@@ -12,6 +12,7 @@ from app.api.routes import (
     chat,
     dashboard,
     health,
+    patients,
     users,
 )
 from app.core.config import get_settings
@@ -38,6 +39,7 @@ app.include_router(health.router)
 app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(dashboard.router)
+app.include_router(patients.router)
 app.include_router(admin_registrations.router)
 app.include_router(admin_radiologists.router)
 app.include_router(admin_activity.router)

@@ -13,7 +13,7 @@ export default function RecentPatientsTable({ patients }) {
       {patients.map((patient) => (
         <tr key={patient.patient_id}>
           <td className="name">
-            <Link to={`/patients/${patient.patient_id}`}>{patient.patient_name}</Link>
+            <Link to={`/patients/${patient.display_id}`}>{patient.patient_name}</Link>
           </td>
           <td className="id">{patient.display_id}</td>
           <td className="num">{patient.age}</td>

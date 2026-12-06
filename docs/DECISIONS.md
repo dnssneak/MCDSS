@@ -15,9 +15,27 @@ This file records what the team has decided, and what is still open. Where a dec
 | D9 | Exact fields of a clinical record | Free text per SRDS (`symptoms`, `medicalHistory`, `smokingStatus`, `vitalSigns`, `labResults`), or the structured form in CL-03 stored inside those same fields | Build CL-03 as designed and store it inside the SRDS fields (vital signs and labs as structured text/JSON), so the SRDS does not change. Fields may change when the AI dataset is chosen in 8th semester. | None if stored in the SRDS fields | F11 |
 | D10 | Valid ranges for vital signs and labs | Any | Propose ranges when building F11 and get approval. | None | F11 |
 | D21 | How does editing a clinical record look, and which permission controls it? (Editing itself is decided.) The designs have no edit action or edit screen, and AD-14 has no permission for it. | Ask when building F11 | Add an Edit button to the CL-06 panel that opens the CL-03 form with the saved values, and use the permission for adding clinical records. | None | F11 |
-| D19 | Which designed details need storage that the ERD does not have? (Display IDs and the details of X-ray requests are decided: see 30 Nov 2026.) X-ray file details, who reviewed a change request, and the PT-18 text that says a deletion is recorded in the activity log. (SRDS V2 now covers patient change requests with `ChangeRequest`, and rejection and suspension reasons with `Radiologist.statusReason`.) | Ask when building each feature, and only if it cannot work with the ERD | Try existing data first. For the reviewer, use the `ActivityLog` entry for the decision, with the request's ID in its `details`. This needs no diagram change. | Ask then | F9, F10, F12 |
+| D19 | Which designed details need storage that the ERD does not have? (Display IDs and the details of X-ray requests are decided: see 30 Nov 2026.) X-ray file details and who reviewed a change request. (The PT-17 and PT-18 text is decided: see 6 Dec 2026.) (SRDS V2 now covers patient change requests with `ChangeRequest`, and rejection and suspension reasons with `Radiologist.statusReason`.) | Ask when building each feature, and only if it cannot work with the ERD | Try existing data first. For the reviewer, use the `ActivityLog` entry for the decision, with the request's ID in its `details`. This needs no diagram change. | Ask then | F10, F12 |
 
 ## Decided
+
+### Patients (F9), 6 Dec 2026
+Decided by the person running the session (Talal), answering the four F9 questions from the 3 Dec `/start` reply.
+
+- **PT-17 and PT-18 text (part of D19):** first answered "leave the activity log wording out". Later the same day the user changed this: the Head Radiologist's direct edits and deletions **are logged**, and PT-17 and PT-18 keep the design's wording. A deletion leaves no other trace, and a deletion through a change request is already logged, so both ways are now recorded. This replaces the 29 Nov rule that left them out. The other team member should know about this change. Logged as "Edited patient" (`PT-2026-00148 · Ayesha Khan · age 46 to 51`, only when something changed) and "Deleted patient" (`PT-2026-00148 · Ayesha Khan`, saved before the patient is removed, so it stays with an empty patient link). No database or diagram change: `ActivityLog` is in figures 5.3 and 5.4, and the action is a text column.
+- **Where F9 stops:** build all four patient tabs with their empty states. Leave "Request update" and "Request deletion" out of the patient page until F10, which follows straight after.
+- **Duplicate check (PT-06):** same name, age and gender, ignoring case and extra spaces. A Radiologist's new patient is checked against their own patients only; the Head Radiologist's against all patients.
+- **PT-01 subtitle:** keep the design's "Patients you added or examined. N in total." A Radiologist's list holds the patients they can open, which are the ones they added.
+- **History tab (PT-15):** built from the patient's `ActivityLog` entries for "Patient added", "Patient edited" (the Head's edits), "Clinical record added", "Chest X-ray uploaded" and (from F10) approved changes, with who did each. Views are left out. Figure 5.4.5's `getDiagnosisTimeline()` is not used, because `DiagnosisHistory` holds only diagnoses. PT-16 shows while "Patient added" is the only entry. No new columns. Patient work now fills `ActivityLog.patient_id` (ERD: LOGGED FOR).
+- **Head Radiologist on PT-08:** "Edit patient" (pencil, opens PT-17) and "Delete patient" (bin, red text, opens PT-18), where the radiologist's request buttons are.
+- **Smaller choices Claude Code made while building (change them if the team disagrees):**
+  - Patient pages use the patient ID in the address, for example `/patients/PT-2026-00148`, so PT-09 can name the ID.
+  - Another radiologist's patient shows GL-05 inside the page, with the text "This patient was added by another radiologist. Only they and the Head Radiologist can open it." and "Back to patients".
+  - The list shows 8 patients a page, as on PT-01.
+  - Until F11 and F12, the Overview, Clinical records and Chest X-rays tabs show the CL-02 and XR-02 empty states without their add and upload buttons, and the "Add to this patient" card is left out.
+  - With only the gender filter set and no match, PT-03 says "No patients match this filter" with "Clear filter".
+  - After a deletion the Head sees the toast "{name} deleted" on the Patients page.
+  - If viewing patients is off but adding is on, the Patients page shows the heading, Add patient and "This action is not enabled for your account."
 
 ### Team decisions, 29 Nov 2026
 Decided by the team on 29 Nov 2026. These replace any earlier decision they conflict with.
@@ -38,6 +56,7 @@ Decided by the team on 29 Nov 2026. These replace any earlier decision they conf
   - sending a change request for a patient or X-ray
   - the Head Radiologist's decisions on those requests
   - the Head Radiologist's account decisions: approving or rejecting a registration, suspending or reactivating an account, and changing permissions (user, 29 Nov 2026, D20 option B, replaces the earlier rule)
+  - the Head Radiologist's direct edits and deletions of patients (user, 6 Dec 2026)
 - Sign-in, sign-out, sending a registration, and users changing their own profile or password are not logged. Leave out the "Signed in" entries and filter shown on AD-11 and AD-23.
 - The log is stored in the `ActivityLog` table (D5, confirmed by the user on 29 Nov 2026, and now in SRDS V2 figures 5.3 and 5.4). Its entries must remain after a hard delete.
 - **SRDS V2:** the `recordActivity()` calls are gone from 5.4.1 (login) and 5.4.2 (register), as they should be. The call is also gone from 5.4.3 (manage radiologists), where it is needed again (see "Changes the SRDS does need"), and `DiagnosisHistory` no longer has `activityType` or `activityTimestamp`.
@@ -268,7 +287,7 @@ Decided by the team on 27 and 28 Nov 2026 unless a date says otherwise. Where th
 - Patient ID is generated on save, shown as `PT-YYYY-NNNNN`.
 - A possible duplicate (same name, age and gender) shows a warning with "Open existing patient" and "Save anyway".
 - A Radiologist cannot update or delete a patient directly: they send an update or deletion request, and the Head Radiologist approves or rejects it. While a request is pending, update and delete are paused for that patient.
-- The Head Radiologist edits and deletes patients directly. Deletion is a hard delete, which also deletes the patient's clinical records, chest X-rays and diagnoses. These direct edits and deletions are not on the activity log list, so they are not logged. PT-18 says deletions are logged; that wording is in D19.
+- The Head Radiologist edits and deletes patients directly. Deletion is a hard delete, which also deletes the patient's clinical records, chest X-rays and diagnoses. These direct edits and deletions are logged, as PT-17 and PT-18 say (user, 6 Dec 2026, replaces "not logged").
 - Deleting a chest X-ray also needs Head Radiologist approval (XR-16).
 - Clinical records can be edited after saving (user, 29 Nov 2026, replaces the earlier "cannot be edited" rule). This follows SFR-005 ("enter and update"). Leave out the CL-01 text "Clinical records cannot be edited after saving. Add a new record to note a change." They still have no delete option of their own, but are deleted with their patient. How editing looks is in D21.
 - No "My change requests" page; the radiologist dashboard card and patient-page banners cover it.

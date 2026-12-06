@@ -18,10 +18,10 @@ The team works one person at a time. This file is committed together with the co
 | F3 | Password recovery and change password | Done (emails redesigned 2 Dec) | 2026-12-02 |
 | F4 | Head Radiologist: registrations | Done | 2026-11-29 |
 | F5 | Head Radiologist: radiologists, suspend, reactivate | Done | 2026-11-29 |
-| F6 | Head Radiologist: permissions | Built; request permissions off by default (2 Dec); check each permission with its feature (F9 to F15) | 2026-12-02 |
-| F7 | Activity log | Built; check each patient action with its feature (F9 to F13) | 2026-11-29 |
+| F6 | Head Radiologist: permissions | Built; view and add patients checked with F9 (6 Dec); check the rest with F10 to F15 | 2026-12-06 |
+| F7 | Activity log | Built; adding and viewing a patient checked with F9 (6 Dec); check the rest with F10 to F13 | 2026-12-06 |
 | F8 | Dashboards (Radiologist and Head) | Built; approval banner shows once (2 Dec); check each count and list with its feature (F9 to F13) | 2026-12-02 |
-| F9 | Patients: add, list, search, view | Not started | |
+| F9 | Patients: add, list, search, view | Done | 2026-12-06 |
 | F10 | Patient change requests and Head approval | Not started | |
 | F11 | Clinical records | Not started | |
 | F12 | Chest X-ray upload and validation | Not started | |
@@ -40,11 +40,6 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 - **Supabase email codes:** registration needs `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in `.env` (Project Settings > API Keys > Secret keys), and in Supabase the code length 6 and expiry 600 seconds. Until then, sending a registration shows "The code could not be sent".
 - **Groq:** a key is in this computer's `.env`, but it was pasted in the chat, so it needs replacing. Also turn on Zero Data Retention. Real replies work from Pakistan (checked 2 Dec). The account allows 8,000 tokens a minute and 1,000 requests a day, which is about 5 messages a minute for everyone together. Everyone needs their own key in `.env`.
 - **Wrap-up checks:** most were done on 2 Dec. The phone and Edge flows were stopped at the user's request; see the 2026-12-02 entry.
-- **F9 questions (asked 3 Dec, not answered yet):**
-  1. **PT-17 and PT-18 text (D19):** remove "recorded in the activity log" from both (recommended, keeps the rule that the Head's direct edits and deletions are not logged), or keep it and log them?
-  2. **Where F9 stops:** build all four patient tabs with their empty states and leave the Request update and deletion buttons out until F10 (recommended), or show them disabled now?
-  3. **Duplicate check:** a radiologist's own patients only, and all patients for the Head, ignoring case and extra spaces (recommended), or always all patients?
-  4. **PT-01 subtitle:** "Patients you added. N in total." for radiologists and "All patients. N in total." for the Head (recommended), or keep "added or examined"?
 - **Number cards on phones (optional, does not block F9):** when an odd number of them fits in two columns, such as 3 with one permission off, there is an empty space beside the last one. This comes from the design's own card grid. Keep it (recommended), or make the last card wider?
 - **Permission changes:** did someone on the team make the two changes on 30 Nov at 00:39? If not, check the radiologists' permissions. Also, can the old test server on port 8010 of this computer be stopped?
 - Figure 5.3 needs `updateClinicalData()` back in `ClinicalRecord`. Needed by F11; this does not block F0.
@@ -69,6 +64,40 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-06 · Talal · F9 Patients
+
+**Asked:** answer the F9 questions, then build F9. Afterwards the user asked for the Head Radiologist's direct patient edits and deletions to be logged.
+**Done:**
+- **Backend:** `api/routes/patients.py` (list, add, open, history; edit and delete for the Head only), `services/patient_service.py`, `services/patient_query_service.py`, `schemas/patient.py`. `core/display_ids.new_record_id()` makes the PT IDs. `record_activity()` now links patient work to the patient (`ActivityLog.patient_id`). No migration, no new packages, no schema change.
+- **Frontend:** `features/patients/` (PT-01 to PT-09, PT-15 to PT-19), `components/layout/PatientHeader.jsx`, `api/patients.js`, `styles/patients.css`. Patient pages use the patient ID in the address (`/patients/PT-2026-00148`, edit at `/patients/PT-.../edit`). The dashboard's Add patient and recent patient links now open these pages. GL-05 can show inside a page (`PatientAccessDenied`).
+- **Assistant guide:** patients moved from "coming soon" into what users can do now.
+- **Head's edits and deletions logged (later the same day):** new actions "Edited patient" (with what changed, only if something changed) and "Deleted patient" (saved before the delete, so it stays). PT-17 and PT-18 keep the design's activity log wording. The History tab shows "Patient edited" under Record changes, and PT-16 now shows while "Patient added" is the only entry. Updated `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/DECISIONS.md`, `docs/PHASE-1-PLAN.md` and the Assistant guide.
+**Verified by Claude Code:** with a temporary API and frontend on spare ports, on the shared database, using Sana Malik (A), Bilal Ahmed (B), Nadia Iqbal (no patients) and the Head, with sessions made by a script (no passwords used, no dashboard changes except one visit by A).
+- **API, 57 of 57 passed:**
+  - 401 when signed out, and for a suspended account; PT-05 messages; ages -1, 121, text, 4.5 and true are refused; names over 100 characters are refused.
+  - Duplicate checks: ignores case and extra spaces; Save anyway works; another radiologist's patient does not count; the Head is checked against all patients.
+  - List: paging (8 a page), search by name, full ID or ID digits, gender filter, the three sorts, and A sees only A's patients.
+  - Access: B gets 403 on A's patient and its history; the Head can open it; unknown or malformed IDs get 404.
+  - Activity log: adding and viewing are logged with the patient linked (B's refused view is not); the Head's edit was not logged then (changed later; see below).
+  - Edit and delete: a radiologist gets 403; the Head's edit keeps the patient ID; the hard delete removes the clinical record, chest X-ray and diagnosis rows and keeps the log entries unlinked.
+  - Permissions: with viewing off, the list and patient page get 403; with adding off, adding gets 403. Both were put back afterwards.
+- **Browser (Chromium), 99 of 100 passed.** Checked PT-01, PT-02, PT-03, PT-04, PT-05, PT-06 with Save anyway, the PT-07 toast, PT-08 and all four tabs, PT-09, Access denied, PT-15 with its filter, PT-16, PT-17, the PT-19 toast and PT-18 with the delete. The Head's list shows "Added by", and B cannot find A's patient. The one failure was the test's own data: two history entries saved in one transaction had the same time.
+  - **Sizes:** 8 pages at 320, 360, 390, 430, 768, 1024 and 1440 wide and at 667x375, 844x390 and 932x430, with no sideways scrolling.
+  - **Screenshots compared by eye** with PT-01, PT-02 (states), PT-04, PT-08, PT-15, PT-17 and `m-patients`. They match, apart from the agreed changes. On phones the list's name column is narrower than on `m-patients`, so names wrap more. That comes from the shared table width, which was left as it is.
+- **Logging change, rechecked:** API 13 of 13 passed:
+  - one "Edited patient" entry, listing what changed and linked to the patient; an edit that changes nothing is not logged;
+  - "Deleted patient" is kept after the delete, with an empty patient link;
+  - both appear in the Activity log filter, list and CSV;
+  - radiologists still get 403 on edit, delete and the log.
+  
+  Browser 12 of 12 passed: the PT-16, PT-17 and PT-18 wording, History showing "Patient edited" and its filter, the Activity log page, and PT-17 and PT-18 at 320x700, 390x844 and 844x390.
+- **Not checked:** Edge, and the Assistant's patient answers against Groq.
+- **Cleaned up:** all test patients and the log entries the checks made (93, then 24) were deleted; nothing else was changed. The scripts, sessions and screenshots were deleted, and nothing outside the repository was kept.
+**Decisions:** the four F9 answers, the History tab source, the Head's buttons on PT-08, and logging the Head's direct edits and deletions (user; reverses the PT-17/PT-18 answer and the 29 Nov rule, so the other team member should know); smaller build choices are listed under "Patients (F9), 6 Dec 2026" in `docs/DECISIONS.md`.
+**Plan check:** all six F9 boxes ticked; the "Claude Code verifies" lines are covered as above.
+**Git:** committed: `Add patients and log Head edits and deletions` (not pushed).
+**Next:** the user reviews F9; then commit, and build F10 (change requests), which adds Request update and Request deletion to PT-08.
 
 ### 2026-12-03 · Muhammad Yahya (git user) · Head Radiologist account details
 

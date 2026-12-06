@@ -8,15 +8,8 @@ from app.models import Role
 # Planned features, from the plan and the final designs. Only what is decided: open decisions
 # (such as the X-ray formats, D2) are left out. When one is built, move it to the guides below.
 COMING_SOON = """\
-Patients: add a patient with name, age (0 to 120) and gender (Female, Male or Other). MCDSS gives \
-each one a patient ID. If the same name, age and gender already exist, a warning offers the \
-existing patient or Save anyway. Patients lists them with search by name or patient ID. A \
-radiologist sees only the patients they added; the Head Radiologist sees all. A patient's page \
-has Overview, Clinical records, Chest X-rays and History tabs.
-Changing or deleting a patient: a radiologist sends an update or deletion request with a reason, \
-and the Head Radiologist approves or rejects it. Nothing changes until then. The Head \
-Radiologist can edit or delete directly. Deleting removes the patient with all their records and \
-X-rays, and cannot be undone.
+Changing or deleting a patient as a radiologist: they send an update or deletion request with a \
+reason, and the Head Radiologist approves or rejects it. Nothing changes until then.
 Clinical records: added on the patient's Clinical records tab, with symptoms, vital signs \
 (temperature, heart rate, blood pressure, breathing rate, oxygen level), smoking status, lab \
 results and medical history. Values outside the allowed range are flagged. Saved records can be \
@@ -36,6 +29,12 @@ department. It is designed to keep patients, clinical records and chest X-rays i
 Roles: Radiologist, and Head Radiologist, who also manages accounts and permissions.
 Moving around: use the sidebar. Dashboard and Patients are under Clinical. My profile and Sign \
 out are at the bottom. On a phone, the menu button at the top left opens the sidebar.
+Patients: Add patient asks for name, age (0 to 120) and gender (Female, Male or Other), and \
+MCDSS gives each patient an ID such as PT-2026-00148. If a patient with the same name, age and \
+gender exists, a warning offers Open existing patient or Save anyway. Patients lists them, with \
+search by name or patient ID, a gender filter and sorting. A radiologist sees only the patients \
+they added; the Head Radiologist sees all, with who added each. A patient's page has Overview, \
+Clinical records, Chest X-rays and History tabs. Adding and opening a patient are logged.
 Dashboard: numbers and recent items for the user's role. "This week" means Monday to today.
 My profile: shows the email, role, status, member since and last active. Users can change their \
 name and phone number under "Your details", then select Save changes. The email cannot be changed.
@@ -58,8 +57,8 @@ Messages can have up to 500 characters, with up to 5 a minute. It cannot see pat
 records, open pages or change anything."""
 
 RADIOLOGIST = """\
-Can do now: see the dashboard, change their name and phone in My profile, change their password \
-and ask the Assistant. The rest is coming soon.
+Can do now: see the dashboard, add, find and open their patients, change their name and phone in \
+My profile, change their password and ask the Assistant. The rest is coming soon.
 Dashboard cards: some cards are hidden if the permission to view their data is off. After the \
 first sign-in, the dashboard shows once that the account was approved; the X closes it.
 Only the Head Radiologist can open the Administration pages, decide registrations, suspend or \
@@ -68,9 +67,12 @@ denied on those pages.
 To ask for a permission or account change, contact the Head Radiologist outside MCDSS."""
 
 HEAD_RADIOLOGIST = """\
-Can do now: see the dashboard, use My profile and the Assistant, decide registrations, view, \
-suspend and reactivate radiologists, change their permissions, and read the activity log. \
-The rest is coming soon.
+Can do now: see the dashboard, add, find, open, edit and delete patients, use My profile and the \
+Assistant, decide registrations, view, suspend and reactivate radiologists, change their \
+permissions, and read the activity log. The rest is coming soon.
+Edit or delete a patient: open the patient, then select Edit patient or Delete patient. Changes \
+save straight away and are logged. Deleting removes the patient with all their records and X-rays, and cannot be \
+undone.
 The Administration pages are in the sidebar, which also shows how many items are waiting. The \
 dashboard shows what is waiting, the latest additions and the radiologists.
 Registrations: has Pending, Approved and Rejected tabs. Select Review, check the details, then \
@@ -87,7 +89,7 @@ at once and sees the reason when signing in. Their data is kept.
 Reactivate: open the suspended radiologist's page and select Reactivate account. Their earlier \
 permissions come back.
 Activity log: read-only. Filter it by person, action and date, or select Export CSV. It starts \
-with the last 7 days. It includes account decisions, but not sign-ins or changes to a user's own \
-profile or password."""
+with the last 7 days. It includes account decisions and the Head Radiologist's patient edits and \
+deletions, but not sign-ins or changes to a user's own profile or password."""
 
 GUIDES = {Role.RADIOLOGIST: RADIOLOGIST, Role.HEAD_RADIOLOGIST: HEAD_RADIOLOGIST}

@@ -170,7 +170,7 @@ For features not built yet, check that permission when its feature is built, and
 
 ## F7 Activity log
 SFR-019, SFR-022. Screens: AD-23, AD-24. Stored in `activity_log` (D5, `ActivityLog` in SRDS V2).
-- [ ] Logged actions, and nothing else: added patient, viewed patient, added clinical record, uploaded chest X-ray, viewed chest X-ray, sent change request (patient or X-ray), the Head Radiologist's decisions on those requests, and the Head Radiologist's account decisions (approved or rejected registration, suspended or reactivated account, changed permissions).
+- [ ] Logged actions, and nothing else: added patient, viewed patient, added clinical record, uploaded chest X-ray, viewed chest X-ray, sent change request (patient or X-ray), the Head Radiologist's decisions on those requests, the Head Radiologist's account decisions (approved or rejected registration, suspended or reactivated account, changed permissions), and the Head Radiologist's direct patient edits and deletions.
 - [x] Sign-in, sign-out, sending a registration, and users changing their own profile or password are not logged, and "Signed in" is left out of AD-11 and AD-23. The log is not stored in `DiagnosisHistory`.
 - [x] Read-only table, filters by radiologist, action and date, paging, Export CSV.
 - [x] Empty and no-results states.
@@ -195,12 +195,12 @@ Check each count again when the feature that supplies it is built. So far, the p
 
 ## F9 Patients: add, list, search, view
 UC-05, SFR-004. Screens: PT-01 to PT-09, PT-15, PT-16, PT-17 to PT-19 (Head edit/delete).
-- [ ] Add patient with name, age (0 to 120), gender; errors as PT-05; patient code generated.
-- [ ] Possible duplicate warning (PT-06) with "Open existing patient" and "Save anyway".
-- [ ] List with search by name or patient ID, sort and paging; Radiologists see only their own; Head sees all with "Added by".
-- [ ] Patient detail with Overview, Clinical records, Chest X-rays and History tabs.
-- [ ] Opening another radiologist's patient shows Access denied (API 403); an unknown ID shows PT-09.
-- [ ] The Head Radiologist can edit and delete directly (PT-17 to PT-19). Deletion is a hard delete, which also deletes the patient's clinical records, chest X-rays and diagnoses. These direct edits and deletions are not logged. PT-18 says deletions are logged; that wording is in D19.
+- [x] Add patient with name, age (0 to 120), gender; errors as PT-05; patient code generated.
+- [x] Possible duplicate warning (PT-06) with "Open existing patient" and "Save anyway".
+- [x] List with search by name or patient ID, sort and paging; Radiologists see only their own; Head sees all with "Added by".
+- [x] Patient detail with Overview, Clinical records, Chest X-rays and History tabs.
+- [x] Opening another radiologist's patient shows Access denied (API 403); an unknown ID shows PT-09.
+- [x] The Head Radiologist can edit and delete directly (PT-17 to PT-19). Deletion is a hard delete, which also deletes the patient's clinical records, chest X-rays and diagnoses. These direct edits and deletions are logged, as PT-17 and PT-18 say (`docs/DECISIONS.md`, 6 Dec 2026).
 
 **Claude Code verifies:**
 - **API:** Radiologist A cannot open Radiologist B's patient (403), and the Head can open both; signed-out users get 401; a Radiologist cannot edit or delete directly (403); validation, duplicate detection, search, sort and paging work; a hard delete also removes everything listed above.

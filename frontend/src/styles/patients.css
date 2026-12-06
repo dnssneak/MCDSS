@@ -1,0 +1,18 @@
+/* Patient screens (PT-01 to PT-19), from the patient design boards. */
+.mc-toolbar .mc-select--gender { width: 150px; }
+.mc-toolbar .mc-select--sort { width: 190px; }
+.mc-toolbar .mc-select--history { width: 200px; }
+.mc-table .name .mc-badge { margin-left: 6px; }
+
+/* Form buttons sit side by side at the bottom of the card (PT-04, PT-06, PT-17) */
+.mc-card__foot { gap: var(--space-2); }
+
+/* Gender: a smaller legend than a form section, and the choices on one line */
+.choice-field legend { margin-bottom: 6px; font: 500 13px/18px var(--font-sans); }
+.choice-field { gap: var(--space-2); }
+.choice-field .mc-row { gap: var(--space-5); min-height: var(--control-md); }
+
+@media (max-width: 720px) {
+  /* m-patients: the search takes the whole line and each list stays its own width */
+  .mc-toolbar .mc-input-icon.grow { flex-basis: 100%; }
+}
