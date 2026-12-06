@@ -10,7 +10,7 @@ A walk-through for the evaluation, covering UC-01, UC-02, UC-04, UC-05, UC-06 an
    - **Dr Mehwish Riaz** (`mehwish.riaz@example.com`), waiting for approval.
    - Their password is `DEMO_PASSWORD` from `.env`. The Head Radiologist uses `HEAD_EMAIL` and `HEAD_PASSWORD`. Never write either password in the repository.
 2. **Chest X-rays.** Sign in as Dr Sana Malik and upload one PNG or JPEG chest X-ray (at least 1024 × 1024 px, up to 10 MB) for Ayesha Khan, Muhammad Imran and Saima Bibi, through Upload chest X-ray. Use anonymised images from a public dataset. Keep them outside the repository and never commit them.
-3. **Wake the app.** Render's free tier sleeps after 15 minutes. Open the site 5 minutes before the evaluation and sign in once.
+3. **Wake the app and the database.** A free Supabase project is paused after about a week without use. The day before the evaluation, open the demo project in the Supabase dashboard and select Restore if it is paused. Render's free tier sleeps after 15 minutes. Open the site 5 minutes before the evaluation and sign in once.
 4. **Email.** For UC-02, use a real inbox that the presenter can open on the projector or a phone.
 5. Have two browser windows ready: one normal, one private (for a second user).
 

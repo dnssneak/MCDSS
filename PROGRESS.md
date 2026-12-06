@@ -81,8 +81,9 @@ Copy this block for each new entry, newest first.
 - Every page signed out, as Radiologist and as Head, desktop and 390 px phone: 47 of 47 on the one-address build and 47 of 47 in development mode. Earlier today the full 11-size screen check and the GL-08 checks passed.
 - No file over 200 lines, no new line over 100 characters, no test files, test dependencies, screenshots or test images in the repository.
 **Noted:** in Git Bash on Windows, build with `MSYS_NO_PATHCONV=1` or `/api` is rewritten to a Windows path. Render (Linux) is not affected.
-**Next:** step 6, the Render dry run. Needs from the team: a new Supabase project (connection string, secret key, private `chest-xrays` bucket, email code settings) and a Render account linked to GitHub.
-**Git:** not committed yet.
+- **Demo database set up:** new Supabase project `mcdss-demo` (Seoul, `ap-northeast-2`). Its settings are in `C:\Users\Talal\mcdss-demo.env` on Talal's computer, outside the repository. Checked: connects through the Session pooler, private `chest-xrays` bucket. Migrations, Head Radiologist and `seed_demo` run: 1 Head, 3 radiologists (active, pending, suspended), 9 patients, 8 records, 3 requests. The development database is unchanged.
+**Next:** step 6, the Render dry run (Talal creates the service; Claude Code gives the settings one step at a time). Then upload the demo chest X-rays and run `docs/DEMO.md` on the live site.
+**Git:** committed and pushed (`9e7eeb3`, then this note).
 
 ### 2026-12-06 · Talal Ahmed Tarar · F16 final check
 
