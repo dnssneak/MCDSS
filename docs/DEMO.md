@@ -11,12 +11,13 @@ A walk-through for the evaluation, covering UC-01, UC-02, UC-04, UC-05, UC-06 an
    - Their password is `DEMO_PASSWORD` from `.env`. The Head Radiologist uses `HEAD_EMAIL` and `HEAD_PASSWORD`. Never write either password in the repository.
 2. **Chest X-rays.** Sign in as Dr Sana Malik and upload one PNG or JPEG chest X-ray (at least 1024 × 1024 px, up to 10 MB) for Ayesha Khan, Muhammad Imran and Saima Bibi, through Upload chest X-ray. Use anonymised images from a public dataset. Keep them outside the repository and never commit them.
 3. **Wake the app and the database.** A free Supabase project is paused after about a week without use. The day before the evaluation, open the demo project in the Supabase dashboard and select Restore if it is paused. Render's free tier sleeps after 15 minutes. Open the site 5 minutes before the evaluation and sign in once.
-4. **Email.** For UC-02, use a real inbox that the presenter can open on the projector or a phone.
-5. Have two browser windows ready: one normal, one private (for a second user).
+4. **New code.** Render does not redeploy by itself. After a push, open the `mcdss` service in Render and select Manual Deploy, then Deploy latest commit.
+5. **Email.** For UC-02, use a real inbox that the presenter can open on the projector or a phone.
+6. Have two browser windows ready: one normal, one private (for a second user).
 
 ## UC-01 Login
 
-1. Open the site. The splash shows, then the sign-in page (AU-01).
+1. Open https://mcdss.onrender.com. The splash shows, then the sign-in page (AU-01).
 2. Sign in as Dr Sana Malik with a wrong password. "Email or password is incorrect" shows (AU-03).
 3. Sign in with the right password. Her dashboard shows the four number cards, Recently added patients, My change requests (Tariq Mehmood pending, Fatima Noor rejected) and Recent chest X-rays.
 4. Sign in as `hamza.qureshi@example.com`. The page says the account is suspended, with the reason and the date (AU-06).
@@ -41,7 +42,7 @@ A walk-through for the evaluation, covering UC-01, UC-02, UC-04, UC-05, UC-06 an
 ## UC-05 Manage patients
 
 1. As Dr Sana Malik, open Patients. Search for "Ayesha", filter by gender and sort.
-2. Select Add patient. Save with the fields empty: each field shows its message (PT-05). Add "Ayesha Khan", 46, Female: the duplicate warning offers Open existing patient or Save anyway (PT-06). Select Open existing patient.
+2. Select Add patient. Save with the fields empty: each field shows its message (PT-05). Add "Ayesha Khan", 46, Female: the duplicate warning offers Open existing patient or Save anyway (PT-06). Select Open existing patient. The form has unsaved values, so "Leave without saving?" asks first (GL-08); select Leave without saving.
 3. Type a new patient's name, then select Dashboard. "Leave without saving?" asks first (GL-08). Select Stay, finish and save. The new patient opens with a patient ID such as PT-2026-xxxxx.
 4. Open Tariq Mehmood. The yellow banner shows the waiting update request. Open Fatima Noor. The red banner shows the Head Radiologist's note; select Dismiss.
 5. Open Abdul Rehman and select Request update. Change the age, give a reason and send. Then as the Head Radiologist, open Change requests, review it and select Approve change. The patient's age changes, and both steps appear in the patient's History tab.

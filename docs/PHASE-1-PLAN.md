@@ -290,11 +290,11 @@ NFR 4.1, 4.2. Screens: GL-01, GL-06 to GL-11, GL-13.
 
 ## F17 Hardening, demo data, deployment dry run
 NFR 4.2, 4.3.
-- [ ] HTTPS in the deployed setup; secure headers; CORS limited to the frontend origin.
+- [x] HTTPS in the deployed setup; secure headers; CORS limited to the frontend origin.
 - [x] Demo seed: one Head, three radiologists (one pending, one suspended), patients, records, X-rays, requests. X-ray images are uploaded through the app and never committed.
 - [x] Claude Code has verified every feature again, from F0 to F16; no file over about 250 lines.
 - [x] The repository has no test files, fixtures, test scripts, test dependencies, test runner setup, screenshots or test images.
 - [x] A written demo script (`docs/DEMO.md`) that walks UC-01, UC-02, UC-04, UC-05, UC-06 and UC-07 for the evaluation.
-- [ ] Deployment target agreed with the user (ask) and a dry run done.
+- [x] Deployment target agreed with the user (ask) and a dry run done.
 
 **Claude Code verifies:** repeats the checks for F0 to F16, including access-denied cases and comparing every screen with its PNG; runs the demo script from start to finish on the deployed build with Playwright; checks HTTPS, secure headers and CORS; confirms that nothing related to testing is in the repository.

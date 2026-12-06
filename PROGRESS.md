@@ -29,7 +29,7 @@ The team works one person at a time. This file is committed together with the co
 | F14 | My profile | Done (phone rule changed 2 Dec) | 2026-12-02 |
 | F15 | Assistant (chatbot) | Built; real Groq replies checked; guide updated for F9 to F13 | 2026-12-06 |
 | F16 | Global states and error pages | Done; GL-08 dialog and final desktop and phone check of every screen (6 Dec) | 2026-12-06 |
-| F17 | Hardening, seed data, deployment dry run | In progress; headers, /api prefix, demo seed, re-check and DEMO.md done; Render dry run left | 2026-12-06 |
+| F17 | Hardening, seed data, deployment dry run | Done; live at https://mcdss.onrender.com, demo script passed there (7 Dec) | 2026-12-07 |
 
 Status values: Not started, In progress, Blocked (say on what), Done (all acceptance criteria met and verified by Claude Code).
 
@@ -64,6 +64,23 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-07 · Talal Ahmed Tarar · F17 deployment dry run
+
+**Asked:** deploy to Render step by step, then run the demo script on the live site.
+**Done:**
+- Render web service `mcdss` (free instance, Singapore, Python 3.12.10 and Node 22.12.0) at https://mcdss.onrender.com, using the demo Supabase project. It is connected as a public Git repository, so it does not redeploy on push: select Manual Deploy, Deploy latest commit (added to `docs/DEMO.md`). Render asked for a card to verify the account; the free instance costs nothing. Its settings are kept outside the repository on Talal's computer, with their own JWT secret.
+- `seed_demo.py`: requests are added oldest first, so the dashboard card shows Tariq Mehmood pending and Fatima Noor rejected, as `docs/DEMO.md` says.
+- `docs/DEMO.md`: site address, the GL-08 question after Open existing patient, and the manual deploy step.
+**Verified by Claude Code:**
+- Live site: HTTPS (http redirects with 301), HSTS, CSP and the other headers, CORS allows only the site's own address (another origin gets 400), `/api/health` ok, sign-in page with no script errors.
+- `docs/DEMO.md` run with Playwright on the live site: every step passed (UC-01 sign-in states; UC-02 form up to sending the code; UC-04 permission off and on, reactivate, sign in, suspend, activity log and CSV; UC-05 search, empty fields, duplicate, GL-08, banners, update request approved with History, Head edit and delete, only own patients; UC-06 temperature 50 refused and record saved, view and edit; UC-07 too small and non-image refused, upload, viewer tools, X-ray deletion approved with only that X-ray removed). No server errors during the run. The first runs failed on mistakes in the test script; fixed and run again.
+- Not checked live (they send real emails or AI calls): the registration code, approving or rejecting a registration, forgot password, and Assistant replies.
+- The demo database was then reset to the seed state (1 Head, 3 radiologists, 9 patients, 8 records, 3 requests, 27 log entries, no X-rays). Test images, scripts and screenshots deleted.
+**Decisions:** none new (host and demo data as in `docs/DECISIONS.md`, F17).
+**Plan check:** F17 all boxes ticked.
+**Git:** not committed.
+**Next:** before the evaluation, upload anonymised chest X-rays for Ayesha Khan, Muhammad Imran and Saima Bibi on the live site (`docs/DEMO.md`, preparation step 2); replace the Groq key in `.env` and on Render; F15 example questions.
 
 ### 2026-12-06 · Talal Ahmed Tarar · F17 steps 1 to 5
 

@@ -88,18 +88,19 @@ def _request_update(session: Session, user: AppUser, patient: dict, change: dict
 
 
 def _add_requests(session: Session, head: AppUser, user: AppUser, patients: dict) -> None:
-    name, change, reason, note = demo.UPDATE_REJECTED
-    _request_update(session, user, patients[name], change, reason)
-    change_request_review_service.reject(
-        session, head, _waiting_request(session, user).request_id, note
-    )
-
+    # Oldest first: the dashboard card shows the two newest, the waiting and the rejected one.
     name, reason = demo.DELETION_APPROVED
     change_request_send_service.request_deletion(
         session, user, patients[name]["display_id"], reason
     )
     change_request_review_service.approve(
         session, head, _waiting_request(session, user).request_id
+    )
+
+    name, change, reason, note = demo.UPDATE_REJECTED
+    _request_update(session, user, patients[name], change, reason)
+    change_request_review_service.reject(
+        session, head, _waiting_request(session, user).request_id, note
     )
 
     name, change, reason = demo.UPDATE_WAITING
