@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { sendRegistrationCode } from "../../api/auth.js";
 import AuthLayout from "../../components/layout/AuthLayout.jsx";
+import { useUnsavedChanges } from "../../components/layout/UnsavedChanges.jsx";
 import Alert from "../../components/ui/Alert.jsx";
 import PasswordStrength from "../../components/ui/PasswordStrength.jsx";
 import SplashScreen from "../../components/ui/SplashScreen.jsx";
@@ -34,7 +35,9 @@ export default function RegisterPage() {
   const [sent, setSent] = useState(null);
   const [failure, setFailure] = useState(null);
   const [codeFor, setCodeFor] = useState(null);
-  const { values, errors, field, submit, busy, setErrors } = useForm(EMPTY);
+  const { values, errors, field, submit, busy, dirty, setErrors } = useForm(EMPTY);
+  // Also while the email code step is open: the details typed are still unsent.
+  useUnsavedChanges(dirty && !busy && !sent);
   const welcome = useWelcomeSplash();
 
   // Errors from either step show on this form. One registration per email (DECISIONS.md).

@@ -6,6 +6,7 @@ import { useId, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { requestUpdate } from "../../api/patients.js";
 import PageLayout from "../../components/layout/PageLayout.jsx";
+import { useUnsavedChanges } from "../../components/layout/UnsavedChanges.jsx";
 import Alert from "../../components/ui/Alert.jsx";
 import LoadError from "../../components/ui/LoadError.jsx";
 import StillLoading from "../../components/ui/StillLoading.jsx";
@@ -57,12 +58,13 @@ function RequestForm({ patient }) {
   const showToast = useToast();
   const [failure, setFailure] = useState(null);
   const link = patientLink(patient);
-  const { field, submit, busy, setErrors } = useForm({
+  const { field, submit, busy, dirty, setErrors } = useForm({
     patient_name: patient.patient_name,
     age: String(patient.age),
     gender: patient.gender,
     reason: "",
   });
+  useUnsavedChanges(dirty && !busy);
   const reason = field("reason");
 
   function validate(values) {

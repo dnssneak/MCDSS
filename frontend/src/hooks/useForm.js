@@ -1,8 +1,13 @@
-// Form values, field errors and the "busy" state while a form is being sent.
+// Form values, field errors and the "busy" state while a form is being sent. `dirty` says the
+// values differ from the saved ones, for GL-08 Unsaved changes.
 import { useState } from "react";
 
+const differ = (values, saved) =>
+  Object.keys(values).some((name) => String(values[name] ?? "") !== String(saved[name] ?? ""));
+
 export default function useForm(initialValues) {
-  const [values, setValues] = useState(initialValues);
+  const [values, setCurrent] = useState(initialValues);
+  const [saved, setSaved] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
 
@@ -15,10 +20,16 @@ export default function useForm(initialValues) {
     disabled: busy,
     onChange: (event) => {
       const { value } = event.target;
-      setValues((current) => ({ ...current, [name]: value }));
+      setCurrent((current) => ({ ...current, [name]: value }));
       setErrors((current) => ({ ...current, [name]: undefined }));
     },
   });
+
+  // Sets the values after a save or a reset; changes are counted from these.
+  const setValues = (next) => {
+    setCurrent(next);
+    setSaved(next);
+  };
 
   // Checks the values. If there are no errors, sends the form, ignoring repeated submits.
   const submit = (validate, send) => async (event) => {
@@ -35,5 +46,6 @@ export default function useForm(initialValues) {
     }
   };
 
-  return { values, errors, busy, field, submit, setValues, setErrors };
+  const dirty = differ(values, saved);
+  return { values, errors, busy, dirty, field, submit, setValues, setErrors };
 }

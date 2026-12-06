@@ -14,6 +14,13 @@ This file records what the team has decided, and what is still open. Where a dec
 
 ## Decided
 
+### Unsaved changes (F16), 6 Dec 2026
+Decided by Talal Ahmed Tarar.
+- **Which forms ask GL-08 "Leave without saving?":** the page forms: Add patient, Edit patient, Request update, Add and Edit clinical record, Upload chest X-ray (a file chosen and not yet sent, being sent, or failed), My profile details, Change password, and Registration (also on its email code step). Not the dialogs or drawers with a reason box, where Cancel is already deliberate, and not Sign in or Forgot password.
+- **How:** the app uses React Router's data router (`createBrowserRouter`) so a navigation can be held; the route table is unchanged. One guard for the whole app shows GL-08 for sidebar links, Cancel links, the back button and any other move to another page. Stay keeps the user on the page; Leave without saving goes on.
+- **Refreshing or closing the tab:** the browser's own "Leave site?" prompt, only while a form has unsaved changes. Browsers allow nothing else there.
+- **Smaller choices (Claude Code, following the above):** a form counts as changed when a value differs from the last saved one, so typing a value back as it was clears it. While a form is saving it does not ask, so a successful save can move on. Signing out and a session ending do not ask: GL-03 already asks and GL-12 already warns that unsaved changes are lost.
+
 ### Chest X-ray list and viewer (F13), 6 Dec 2026
 Decided by Talal Ahmed Tarar.
 - **Thumbnails (XR-01, PT-08):** the backend makes a small JPEG preview from the stored image when it is asked for one, and the browser keeps it. Nothing extra is stored.

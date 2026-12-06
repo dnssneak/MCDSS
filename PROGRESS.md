@@ -28,7 +28,7 @@ The team works one person at a time. This file is committed together with the co
 | F13 | Chest X-ray list and viewer | Done | 2026-12-06 |
 | F14 | My profile | Done (phone rule changed 2 Dec) | 2026-12-02 |
 | F15 | Assistant (chatbot) | Built; real Groq replies checked; guide updated for F9 to F13 | 2026-12-06 |
-| F16 | Global states and error pages | In progress; GL-13 patient loader done (6 Dec); unsaved-changes dialog and final check come with or after F10 to F13 | 2026-12-06 |
+| F16 | Global states and error pages | In progress; GL-13 patient loader and GL-08 unsaved-changes dialog done (6 Dec); final desktop and phone check left | 2026-12-06 |
 | F17 | Hardening, seed data, deployment dry run | Not started | |
 
 Status values: Not started, In progress, Blocked (say on what), Done (all acceptance criteria met and verified by Claude Code).
@@ -64,6 +64,18 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-06 · Talal Ahmed Tarar · F16
+
+**Asked:** confirm the push, list what is left, then start F16.
+**Done:**
+- GL-08 "Leave without saving?" on the page forms Talal chose: Add patient, Edit patient, Request update, Add and Edit clinical record, Upload chest X-ray, My profile details, Change password and Registration (`docs/DECISIONS.md`, Unsaved changes (F16)).
+- `App.jsx` now uses React Router's data router (`createBrowserRouter`) so a navigation can be held; the route table in `AppRoutes.jsx` is unchanged. One guard in `components/layout/UnsavedChanges.jsx` shows GL-08 and the browser's own prompt on refresh or closing the tab.
+- `hooks/useForm.js` gives `dirty` (values differ from the last saved ones); each form calls `useUnsavedChanges(dirty && !busy)`. The upload page counts a chosen, sending or failed file.
+**Verified:** Playwright, 85 of 85, desktop and 390 px phone: for every form, nothing typed leaves without asking; typed back as before does not ask; GL-08 with the designed text; Stay keeps the page and values; Escape is Stay; browser Back asks; refresh shows the browser prompt; Leave without saving goes on; saving, sending a request and a finished upload move on without asking; a refused file does not ask; sign-out shows only GL-03; Cancel links ask; pages without a form never ask; after the router change, signed-out redirect, 404, `/` to the dashboard, Access denied and Back still work. Screenshots match the GL-08 board. Test data, storage files and log rows removed; Sana's permissions back as before.
+**Noted:** for a few milliseconds after Leave without saving the old page is still mounted; only an automated test can act in that time.
+**Next:** F16 final desktop and phone check of every screen (m-sign-in, m-dashboard, m-patients), then F17.
+**Git:** not committed yet.
 
 ### 2026-12-06 · Talal · F13 Chest X-ray list and viewer
 

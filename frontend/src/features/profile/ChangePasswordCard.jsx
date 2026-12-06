@@ -3,6 +3,7 @@ import { Lock } from "lucide-react";
 import { useState } from "react";
 import { changePassword } from "../../api/users.js";
 import useAuth from "../../auth/useAuth.js";
+import { useUnsavedChanges } from "../../components/layout/UnsavedChanges.jsx";
 import Alert from "../../components/ui/Alert.jsx";
 import PasswordStrength from "../../components/ui/PasswordStrength.jsx";
 import SubmitButton from "../../components/ui/SubmitButton.jsx";
@@ -28,7 +29,8 @@ export default function ChangePasswordCard() {
   const { startSession } = useAuth();
   const showToast = useToast();
   const [failure, setFailure] = useState(null);
-  const { values, field, submit, busy, setValues, setErrors } = useForm(EMPTY);
+  const { values, field, submit, busy, dirty, setValues, setErrors } = useForm(EMPTY);
+  useUnsavedChanges(dirty && !busy);
 
   async function send({ current_password: current, new_password: next }) {
     setFailure(null);

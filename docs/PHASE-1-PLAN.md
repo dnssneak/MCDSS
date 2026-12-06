@@ -282,7 +282,7 @@ NFR 4.1, 4.2. Screens: GL-01, GL-06 to GL-11, GL-13.
 - [x] Splash while the session is checked; progress bar, then "Still loading" after 10 seconds.
 - [x] The GL-13 loader with the patient's name (with F9).
 - [x] Offline banner with Retry, then "Back online". Failed saves keep their message in the form or dialog (`docs/DECISIONS.md`).
-- [ ] Unsaved-changes dialog on every form (after F9 to F13).
+- [x] Unsaved-changes dialog on every form (after F9 to F13). The page forms decided on 6 Dec 2026 (`docs/DECISIONS.md`).
 - [x] 404, Access denied and Server error pages as designed (large teal icon on white).
 - [ ] Final check that every screen works on both desktop and mobile and follows the phone boards (m-sign-in, m-dashboard, m-patients). Each feature already does this for its own screens.
 

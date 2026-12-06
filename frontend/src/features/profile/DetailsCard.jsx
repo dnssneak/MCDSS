@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { updateMe } from "../../api/users.js";
 import useAuth from "../../auth/useAuth.js";
+import { useUnsavedChanges } from "../../components/layout/UnsavedChanges.jsx";
 import Alert from "../../components/ui/Alert.jsx";
 import SubmitButton from "../../components/ui/SubmitButton.jsx";
 import TextField from "../../components/ui/TextField.jsx";
@@ -20,7 +21,8 @@ export default function DetailsCard({ profile }) {
   const { updateUser } = useAuth();
   const showToast = useToast();
   const [failure, setFailure] = useState(null);
-  const { field, submit, busy, setValues, setErrors } = useForm(getValues(profile));
+  const { field, submit, busy, dirty, setValues, setErrors } = useForm(getValues(profile));
+  useUnsavedChanges(dirty && !busy);
 
   async function send(values) {
     setFailure(null);

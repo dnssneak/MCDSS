@@ -2,6 +2,7 @@
 // upload did not finish. Saving shows the XR-11 toast and opens the patient's Chest X-rays tab.
 import { useRef } from "react";
 import { Link, useNavigate } from "react-router";
+import { useUnsavedChanges } from "../../components/layout/UnsavedChanges.jsx";
 import Alert from "../../components/ui/Alert.jsx";
 import { useToast } from "../../components/ui/Toast.jsx";
 import { patientLink } from "../patients/patientLink.js";
@@ -24,6 +25,9 @@ export default function UploadForm({ patient }) {
     navigate(back.to, { replace: true, state: back.state });
   });
   const sending = upload.phase === "uploading" || upload.phase === "validating";
+  // A chosen file not yet sent, or one being sent, would be lost by leaving. Once the server is
+  // checking it (XR-05), it has arrived and leaving loses nothing.
+  useUnsavedChanges(["ready", "uploading", "failed"].includes(upload.phase));
 
   function handlePick(event) {
     const [file] = event.target.files;

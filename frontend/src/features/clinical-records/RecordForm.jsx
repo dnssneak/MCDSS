@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { addClinicalRecord, editClinicalRecord } from "../../api/clinicalRecords.js";
+import { useUnsavedChanges } from "../../components/layout/UnsavedChanges.jsx";
 import Alert from "../../components/ui/Alert.jsx";
 import SubmitButton from "../../components/ui/SubmitButton.jsx";
 import { useToast } from "../../components/ui/Toast.jsx";
@@ -16,9 +17,10 @@ export default function RecordForm({ patient, record }) {
   const navigate = useNavigate();
   const showToast = useToast();
   const [failure, setFailure] = useState(null);
-  const { field, submit, busy, errors, setErrors } = useForm(
+  const { field, submit, busy, dirty, errors, setErrors } = useForm(
     record ? toFormValues(record) : EMPTY_RECORD,
   );
+  useUnsavedChanges(dirty && !busy);
   const back = patientLink(patient, "", "records");
   const wrong = Object.values(errors).filter(Boolean).length;
 

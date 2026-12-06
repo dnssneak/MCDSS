@@ -7,6 +7,7 @@ import { addPatient } from "../../api/patients.js";
 import { can } from "../../auth/roles.js";
 import useAuth from "../../auth/useAuth.js";
 import PageLayout from "../../components/layout/PageLayout.jsx";
+import { useUnsavedChanges } from "../../components/layout/UnsavedChanges.jsx";
 import Alert from "../../components/ui/Alert.jsx";
 import SubmitButton from "../../components/ui/SubmitButton.jsx";
 import { useToast } from "../../components/ui/Toast.jsx";
@@ -24,6 +25,7 @@ export default function AddPatientPage() {
   const [failure, setFailure] = useState(null);
   const [duplicate, setDuplicate] = useState(null);
   const form = useForm(EMPTY_PATIENT);
+  useUnsavedChanges(form.dirty && !form.busy);
 
   async function save(values, allowDuplicate = false) {
     setFailure(null);
