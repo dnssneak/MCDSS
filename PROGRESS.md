@@ -28,7 +28,7 @@ The team works one person at a time. This file is committed together with the co
 | F13 | Chest X-ray list and viewer | Done | 2026-12-06 |
 | F14 | My profile | Done (phone rule changed 2 Dec) | 2026-12-02 |
 | F15 | Assistant (chatbot) | Built; real Groq replies checked; guide updated for F9 to F13 | 2026-12-06 |
-| F16 | Global states and error pages | In progress; GL-13 patient loader and GL-08 unsaved-changes dialog done (6 Dec); final desktop and phone check left | 2026-12-06 |
+| F16 | Global states and error pages | Done; GL-08 dialog and final desktop and phone check of every screen (6 Dec) | 2026-12-06 |
 | F17 | Hardening, seed data, deployment dry run | Not started | |
 
 Status values: Not started, In progress, Blocked (say on what), Done (all acceptance criteria met and verified by Claude Code).
@@ -65,6 +65,15 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-12-06 · Talal Ahmed Tarar · F16 final check
+
+**Asked:** commit and push the unsaved-changes dialog, then do the final F16 check.
+**Done:** no code changes. Final check of every screen on desktop and phone.
+**Verified:** Playwright with touch, 59 pages and states (signed out, Radiologist, Head Radiologist: every page, form errors, empty search, patient tabs, record panel, upload with a file, viewer, dialogs, permissions panel, request review, phone menu, Assistant), each at 320, 360, 390, 430 and 768 px, sideways 667x375, 844x390 and 932x430, and 1024, 1280 and 1440 px: no sideways page scrolling, nothing outside the window, no script errors. Screenshots compared with m-sign-in, m-dashboard, m-patients, AD-01 and PT-08, with a very long patient name: they match. Test data and files removed; Sana's permissions back as before.
+**Noted (as designed, not changed):** the patient tabs scroll sideways on a phone, so "History" is partly hidden until swiped (`.mc-tabs` in the design CSS). Very long names make table columns wrap, which the design's tables also do. A very small test image shows "0.0 MB"; real chest X-rays are at least 1024 x 1024.
+**Next:** F17 (hardening, demo seed, deployment dry run), and the F15 example questions.
+**Git:** committed and pushed.
+
 ### 2026-12-06 · Talal Ahmed Tarar · F16
 
 **Asked:** confirm the push, list what is left, then start F16.
@@ -75,7 +84,7 @@ Copy this block for each new entry, newest first.
 **Verified:** Playwright, 85 of 85, desktop and 390 px phone: for every form, nothing typed leaves without asking; typed back as before does not ask; GL-08 with the designed text; Stay keeps the page and values; Escape is Stay; browser Back asks; refresh shows the browser prompt; Leave without saving goes on; saving, sending a request and a finished upload move on without asking; a refused file does not ask; sign-out shows only GL-03; Cancel links ask; pages without a form never ask; after the router change, signed-out redirect, 404, `/` to the dashboard, Access denied and Back still work. Screenshots match the GL-08 board. Test data, storage files and log rows removed; Sana's permissions back as before.
 **Noted:** for a few milliseconds after Leave without saving the old page is still mounted; only an automated test can act in that time.
 **Next:** F16 final desktop and phone check of every screen (m-sign-in, m-dashboard, m-patients), then F17.
-**Git:** not committed yet.
+**Git:** committed and pushed (`52b8665`).
 
 ### 2026-12-06 · Talal · F13 Chest X-ray list and viewer
 

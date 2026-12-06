@@ -284,7 +284,7 @@ NFR 4.1, 4.2. Screens: GL-01, GL-06 to GL-11, GL-13.
 - [x] Offline banner with Retry, then "Back online". Failed saves keep their message in the form or dialog (`docs/DECISIONS.md`).
 - [x] Unsaved-changes dialog on every form (after F9 to F13). The page forms decided on 6 Dec 2026 (`docs/DECISIONS.md`).
 - [x] 404, Access denied and Server error pages as designed (large teal icon on white).
-- [ ] Final check that every screen works on both desktop and mobile and follows the phone boards (m-sign-in, m-dashboard, m-patients). Each feature already does this for its own screens.
+- [x] Final check that every screen works on both desktop and mobile and follows the phone boards (m-sign-in, m-dashboard, m-patients). Each feature already does this for its own screens.
 
 **Claude Code verifies** with Playwright: opens a wrong URL; edits a form and navigates away; turns the network off and on; forces slow loading, a failed save (message in the form) and a server error; checks every screen at the mobile sizes; compares each screen and state with its PNG. It also checks that the matching API errors return the right status and message.
 
