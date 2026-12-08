@@ -21,6 +21,8 @@ Decided by Talal Ahmed Tarar.
 - **When fields are checked:** a filled-in field is checked when the user leaves it, and every field when the form is sent. Empty fields are only flagged on Send. The messages stay the designed ones.
 - **Reasons and clinical notes** (every reason box, and Presenting symptoms, Other results and Medical history on the clinical record): may contain numbers, but need at least 2 letters. Message: "Write this in words, not only numbers or symbols." (`check_words()` in `backend/app/schemas/fields.py`).
 - **Change password:** a new password that is the same as the current one is refused with "Choose a new password that is different from your current one." Reset password (forgot password) does not check this, because the user may not remember the old one.
+- **A file named .png or .jpg that is not an image** (found in the 9 Dec walkthrough): shown as damaged (XR-09, "The file could not be opened as an image…") instead of "This is a .png file. Chest X-rays must be PNG or JPEG.", which contradicted the name. Other non-images (such as .txt) keep the XR-06 message.
+- **Add patient without "Add patients"** (found in the 9 Dec walkthrough): opened from a link, the page shows Access denied with "Adding patients is not enabled for your account.", as the upload page does. The API already refused.
 - **Left as they are:** leading zeros in numbers ("0098" is saved as 98) and the licence number LN-000.
 - **Live site emails:** Render's free plan blocks outgoing email, so registration codes and password emails fail on https://mcdss.onrender.com (they work on localhost). Not fixed: the internal evaluation (10 Dec) runs the whole walkthrough on localhost.
 

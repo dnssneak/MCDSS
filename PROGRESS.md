@@ -66,6 +66,22 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-12-09 · Talal Ahmed Tarar · Full walkthrough on localhost
+
+**Asked:** a full walkthrough check on localhost. Talal chose: skip the steps that send emails, ask the Assistant one real question, then reset the demo database to the clean seed. Then fix the three issues found.
+**Done:**
+- A non-image named .png or .jpg is now shown as damaged (XR-09) instead of "This is a .png file. Chest X-rays must be PNG or JPEG." (`chest-xrays/xrayChecks.js`, `services/xray_checks.py`).
+- Add patient opened from a link without "Add patients" shows Access denied with "Adding patients is not enabled for your account.", as the upload page does (`patients/AddPatientPage.jsx`).
+- `docs/DEMO.md` now runs on localhost with the demo database, says the History tab shows "Record changed" (both steps are in the Activity log), and notes that pages take 1 to 3 seconds.
+- Demo database reset to the clean seed state: radiologists, patients, records, requests, permissions and the whole activity log removed (only the Head Radiologist and the fixed access-control list kept), then `seed_demo` run. Result as on 7 Dec: 1 Head, 3 radiologists (active, pending, suspended), 9 patients, 8 records, 3 requests, 27 log entries, no X-rays, all of Dr Sana Malik's permissions on. Storage was already empty.
+**Verified by Claude Code:** `docs/DEMO.md` with Playwright on localhost (desktop): UC-01 sign-in states and dashboard; UC-02 up to sending the code; UC-04 registration review, radiologist page, upload permission off and on (button and page), reactivate, sign in, suspend with reason, activity log, filter, CSV; UC-05 search, filter, sort, empty fields, duplicate, GL-08 on Open existing patient and on Dashboard, new patient ID, both banners, update request approved and the age changed, Head edit and delete, only own patients; UC-06 temperature 50 refused, record saved, panel, edit, Overview and History; UC-07 too small and non-image refused, upload, viewer tools and image, deletion approved with only that X-ray removed; the Assistant answered "How do I upload a chest X-ray?" through Groq in about 2.4 s and refused the pneumonia question. Phone (390 px), both roles: 13 pages with no sideways scrolling and no script errors. No server errors anywhere. After the fixes: fake .png refused as damaged and .txt as before (API 422 and page, desktop and phone), Add patient off shows Access denied and on shows the form, signed out gets 401. Build passes.
+- **Found, not changed:** on 8 Dec at 15:01 (Pakistan time) someone signed in as the Head turned off "Add patients" and "Upload chest X-rays" for Dr Sana Malik in the demo database (most likely a live-site test); the reset put them back. Every API call takes about 0.6 s because the demo database is in Seoul (the development one is in Tokyo), so the radiologist dashboard takes 5 to 7 seconds to appear. Script mistakes (wrong locators, typing within 50 ms of closing GL-08) were fixed in the script, not the app.
+- Not checked: emails (registration code, approve, reject, forgot password), as Talal chose.
+**Decisions:** two message fixes (`docs/DECISIONS.md`, 9 Dec); the demo database reset (Talal).
+**Plan check:** no plan boxes changed; F15 example questions still open.
+**Git:** committed and pushed to main: `Fix walkthrough issues and point demo at localhost`.
+**Next:** upload anonymised chest X-rays on localhost for Ayesha Khan, Muhammad Imran and Saima Bibi before the internal.
+
 ### 2026-12-09 · Talal Ahmed Tarar · Remaining form rules
 
 **Asked:** check the other forms for missing constraints; then the two fixes below, and update the notes file in Talal's Downloads folder.

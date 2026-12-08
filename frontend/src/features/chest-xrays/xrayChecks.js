@@ -25,8 +25,15 @@ async function findFormat(file) {
   return null;
 }
 
+const getExtension = (name) => (name.includes(".") ? name.split(".").pop().toLowerCase() : "");
+
+// Named .png or .jpg but not readable as either: shown as damaged (XR-09), because "must be PNG
+// or JPEG" would contradict the name (DECISIONS.md, 9 Dec 2026).
+const isFakeImage = (name, found) =>
+  !found && Object.values(EXTENSIONS).flat().includes(getExtension(name));
+
 function checkFormat(name, found) {
-  const extension = name.includes(".") ? name.split(".").pop().toLowerCase() : "";
+  const extension = getExtension(name);
   if (found === "DICOM" || extension === "dcm" || extension === "dicom") {
     return "This is a DICOM file. Chest X-rays must be PNG or JPEG.";
   }
@@ -51,6 +58,7 @@ export async function checkFile(file) {
     const problem = `The file is ${found}. Chest X-rays must be ${MAX_MEGABYTES} MB or smaller.`;
     return { format, problem, kind: format === "PNG" || format === "JPEG" ? "image" : "format" };
   }
+  if (isFakeImage(file.name, format)) return { format, problem: DAMAGED, kind: "damaged" };
   const formatProblem = checkFormat(file.name, format);
   if (formatProblem) return { format, problem: formatProblem, kind: "format" };
   let bitmap;

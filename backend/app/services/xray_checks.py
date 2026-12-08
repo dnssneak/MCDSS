@@ -62,6 +62,10 @@ def check_format(file_name: str, data: bytes) -> tuple[str, str]:
         raise _reject(
             "UNSUPPORTED_FORMAT", "This is a DICOM file. Chest X-rays must be PNG or JPEG."
         )
+    # Named .png or .jpg but not readable as either: treated as damaged (XR-09), because
+    # "must be PNG or JPEG" would contradict the name (DECISIONS.md, 9 Dec 2026).
+    if found is None and any(extension in names for names in FORMATS.values()):
+        raise _reject("DAMAGED_FILE", DAMAGED)
     if found is None:
         shown = f"a .{extension} file" if extension else "not an image file"
         raise _reject("UNSUPPORTED_FORMAT", f"This is {shown}. Chest X-rays must be PNG or JPEG.")

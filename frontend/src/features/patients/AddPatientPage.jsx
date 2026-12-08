@@ -13,10 +13,15 @@ import SubmitButton from "../../components/ui/SubmitButton.jsx";
 import { useToast } from "../../components/ui/Toast.jsx";
 import { SMALL_ICON } from "../../components/ui/iconProps.js";
 import useForm from "../../hooks/useForm.js";
+import { PatientAccessDenied } from "../errors/AccessDeniedPage.jsx";
 import DuplicateWarning from "./DuplicateWarning.jsx";
 import PatientFields from "./PatientFields.jsx";
 import { patientLink } from "./patientLink.js";
 import { EMPTY_PATIENT, toPatientDetails, validatePatient } from "./validatePatient.js";
+
+// Opened from a link while "Add patients" is off: said here, as on the upload page. The API
+// refuses too.
+const ADD_OFF = "Adding patients is not enabled for your account.";
 
 export default function AddPatientPage() {
   const { user } = useAuth();
@@ -55,6 +60,14 @@ export default function AddPatientPage() {
         props.onChange(event);
       },
     };
+  }
+
+  if (!can(user, "ADD_PATIENTS")) {
+    return (
+      <PageLayout section="Patients" title="Access denied">
+        <PatientAccessDenied text={ADD_OFF} />
+      </PageLayout>
+    );
   }
 
   return (

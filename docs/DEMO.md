@@ -1,6 +1,6 @@
 # MCDSS demo script
 
-A walk-through for the evaluation, covering UC-01, UC-02, UC-04, UC-05, UC-06 and UC-07. It uses the deployed app and the demo database (`docs/DECISIONS.md`, F17). Each step says what to do and what the examiners should see. It takes about 15 minutes.
+A walk-through for the evaluation, covering UC-01, UC-02, UC-04, UC-05, UC-06 and UC-07. It runs on localhost (http://localhost:5173) with the demo database. The live site (https://mcdss.onrender.com) cannot send emails on Render's free plan, so the evaluation uses localhost (`docs/DECISIONS.md`, 9 Dec 2026). Each step says what to do and what the examiners should see. It takes about 15 minutes.
 
 ## Before the evaluation
 
@@ -9,15 +9,16 @@ A walk-through for the evaluation, covering UC-01, UC-02, UC-04, UC-05, UC-06 an
    - **Dr Hamza Qureshi** (`hamza.qureshi@example.com`), suspended, with 2 patients.
    - **Dr Mehwish Riaz** (`mehwish.riaz@example.com`), waiting for approval.
    - Their password is `DEMO_PASSWORD` from `.env`. The Head Radiologist uses `HEAD_EMAIL` and `HEAD_PASSWORD`. Never write either password in the repository.
-2. **Chest X-rays.** Sign in as Dr Sana Malik and upload one PNG or JPEG chest X-ray (at least 1024 × 1024 px, up to 10 MB) for Ayesha Khan, Muhammad Imran and Saima Bibi, through Upload chest X-ray. Use anonymised images from a public dataset. Keep them outside the repository and never commit them.
-3. **Wake the app and the database.** A free Supabase project is paused after about a week without use. The day before the evaluation, open the demo project in the Supabase dashboard and select Restore if it is paused. Render's free tier sleeps after 15 minutes. Open the site 5 minutes before the evaluation and sign in once.
-4. **New code.** Render does not redeploy by itself. After a push, open the `mcdss` service in Render and select Manual Deploy, then Deploy latest commit.
-5. **Email.** For UC-02, use a real inbox that the presenter can open on the projector or a phone.
-6. Have two browser windows ready: one normal, one private (for a second user).
+2. **Localhost on the demo database.** In the presenting computer's `.env`, set `DATABASE_URL`, `SUPABASE_URL` and `SUPABASE_SECRET_KEY` to the demo project's values. Keep a copy of the old `.env` to switch back afterwards.
+3. **Chest X-rays.** On localhost, sign in as Dr Sana Malik and upload one PNG or JPEG chest X-ray (at least 1024 × 1024 px, up to 10 MB) for Ayesha Khan, Muhammad Imran and Saima Bibi, through Upload chest X-ray. Use anonymised images from a public dataset. Keep them outside the repository and never commit them.
+4. **Wake the database and start the app.** A free Supabase project is paused after about a week without use. The day before the evaluation, open the demo project in the Supabase dashboard and select Restore if it is paused. Start the API and the frontend as in `README.md`, and sign in once before starting.
+5. **Live site only.** Render does not redeploy by itself. After a push, open the `mcdss` service in Render and select Manual Deploy, then Deploy latest commit. Its free tier sleeps after 15 minutes.
+6. **Email.** For UC-02, use a real inbox that the presenter can open on the projector or a phone.
+7. Have two browser windows ready: one normal, one private (for a second user).
 
 ## UC-01 Login
 
-1. Open https://mcdss.onrender.com. The splash shows, then the sign-in page (AU-01).
+1. Open http://localhost:5173. The splash shows, then the sign-in page (AU-01).
 2. Sign in as Dr Sana Malik with a wrong password. "Email or password is incorrect" shows (AU-03).
 3. Sign in with the right password. Her dashboard shows the four number cards, Recently added patients, My change requests (Tariq Mehmood pending, Fatima Noor rejected) and Recent chest X-rays.
 4. Sign in as `hamza.qureshi@example.com`. The page says the account is suspended, with the reason and the date (AU-06).
@@ -26,7 +27,7 @@ A walk-through for the evaluation, covering UC-01, UC-02, UC-04, UC-05, UC-06 an
 ## UC-02 Register
 
 1. On the sign-in page, select Register for access.
-2. Enter a name, the real inbox from step 4 above, a licence number such as LN-321 and a password. The password checklist ticks as the rules are met (AU-09).
+2. Enter a name, the real inbox from step 6 above, a licence number such as LN-321 and a password. The password checklist ticks as the rules are met (AU-09).
 3. Select Send registration request. A 6-digit code arrives by email. Enter it. "Registration sent" shows (AU-11).
 4. Try to sign in with the new account. It is waiting for approval.
 
@@ -45,7 +46,7 @@ A walk-through for the evaluation, covering UC-01, UC-02, UC-04, UC-05, UC-06 an
 2. Select Add patient. Save with the fields empty: each field shows its message (PT-05). Add "Ayesha Khan", 46, Female: the duplicate warning offers Open existing patient or Save anyway (PT-06). Select Open existing patient. The form has unsaved values, so "Leave without saving?" asks first (GL-08); select Leave without saving.
 3. Type a new patient's name, then select Dashboard. "Leave without saving?" asks first (GL-08). Select Stay, finish and save. The new patient opens with a patient ID such as PT-2026-xxxxx.
 4. Open Tariq Mehmood. The yellow banner shows the waiting update request. Open Fatima Noor. The red banner shows the Head Radiologist's note; select Dismiss.
-5. Open Abdul Rehman and select Request update. Change the age, give a reason and send. Then as the Head Radiologist, open Change requests, review it and select Approve change. The patient's age changes, and both steps appear in the patient's History tab.
+5. Open Abdul Rehman and select Request update. Change the age, give a reason and send. Then as the Head Radiologist, open Change requests, review it and select Approve change. The patient's age changes, and the patient's History tab shows "Record changed". The Activity log lists both the request and the approval.
 6. As the Head Radiologist, open any patient and select Edit patient, or Delete patient (it asks first, then removes the patient with all records and X-rays).
 7. Show that radiologists see only their own patients: Dr Sana Malik's list has none of Dr Hamza Qureshi's patients.
 
@@ -66,6 +67,7 @@ A walk-through for the evaluation, covering UC-01, UC-02, UC-04, UC-05, UC-06 an
 
 ## If something goes wrong
 
-- **The site does not open:** Render is waking up. Wait a minute and refresh.
+- **The site does not open:** check that both the API and the frontend are running (`README.md`). On the live site, Render may be waking up: wait a minute and refresh.
+- **Pages are slow:** the demo database is in Seoul, so each page takes 1 to 3 seconds to load. Wait for the progress bar to finish.
 - **No email arrives:** check spam, or use the already-approved accounts and show UC-02 up to the code step.
 - **Signed out:** sessions end after 30 minutes without activity. Sign in again.
