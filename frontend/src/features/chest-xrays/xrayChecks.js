@@ -27,7 +27,7 @@ async function findFormat(file) {
 
 const getExtension = (name) => (name.includes(".") ? name.split(".").pop().toLowerCase() : "");
 
-// Named .png or .jpg but not readable as either: shown as damaged (XR-09), because "must be PNG
+// Named .png or .jpg but not readable as either: shown as damaged (XR-08), because "must be PNG
 // or JPEG" would contradict the name (DECISIONS.md, 9 Dec 2026).
 const isFakeImage = (name, found) =>
   !found && Object.values(EXTENSIONS).flat().includes(getExtension(name));

@@ -13,23 +13,23 @@ The team works one person at a time. This file is committed together with the co
 | # | Phase 1 feature (see docs/PHASE-1-PLAN.md) | Status | Last touched |
 | --- | --- | --- | --- |
 | F0 | Project setup and tooling | Done | 2026-11-29 |
-| F1 | Sign in, sign out, sessions, role routing | Done (suspended card redesigned 2 Dec) | 2026-12-02 |
-| F2 | Registration and account states | Done; email code (OTP) and licence rules added 2 Dec | 2026-12-02 |
-| F3 | Password recovery and change password | Done (emails redesigned 2 Dec) | 2026-12-02 |
+| F1 | Sign in, sign out, sessions, role routing | Done; stricter email rule (9 Dec) | 2026-12-09 |
+| F2 | Registration and account states | Done; name and email rules, checks on leaving a field (9 Dec) | 2026-12-09 |
+| F3 | Password recovery and change password | Done; same password refused on change (9 Dec) | 2026-12-09 |
 | F4 | Head Radiologist: registrations | Done | 2026-11-29 |
 | F5 | Head Radiologist: radiologists, suspend, reactivate | Done | 2026-11-29 |
 | F6 | Head Radiologist: permissions | Done; every permission checked (F17 access check and live site) | 2026-12-07 |
 | F7 | Activity log | Done; every logged action checked by F13 | 2026-12-06 |
 | F8 | Dashboards (Radiologist and Head) | Built; approval banner shows once (2 Dec); check each count and list with its feature (F9 to F13) | 2026-12-02 |
-| F9 | Patients: add, list, search, view | Done | 2026-12-06 |
-| F10 | Patient change requests and Head approval | Done; X-ray deletion requests moved to F13 | 2026-12-06 |
-| F11 | Clinical records | Done | 2026-12-06 |
-| F12 | Chest X-ray upload and validation | Done | 2026-12-06 |
+| F9 | Patients: add, list, search, view | Done; name rule, Add patient without permission (9 Dec) | 2026-12-09 |
+| F10 | Patient change requests and Head approval | Done; reasons need words (9 Dec) | 2026-12-09 |
+| F11 | Clinical records | Done; text fields need words (9 Dec) | 2026-12-09 |
+| F12 | Chest X-ray upload and validation | Done; fake .png shown as damaged (9 Dec) | 2026-12-09 |
 | F13 | Chest X-ray list and viewer | Done | 2026-12-06 |
-| F14 | My profile | Done (phone rule changed 2 Dec) | 2026-12-02 |
+| F14 | My profile | Done; name rule (9 Dec) | 2026-12-09 |
 | F15 | Assistant (chatbot) | Built; real Groq replies checked; guide updated for F9 to F13 | 2026-12-06 |
 | F16 | Global states and error pages | Done; GL-08 dialog and final desktop and phone check of every screen (6 Dec) | 2026-12-06 |
-| F17 | Hardening, seed data, deployment dry run | Done; live at https://mcdss.onrender.com, demo script passed there (7 Dec) | 2026-12-07 |
+| F17 | Hardening, seed data, deployment dry run | Done; demo script passed on localhost (9 Dec), demo database reset; live site cannot send email | 2026-12-09 |
 
 Status values: Not started, In progress, Blocked (say on what), Done (all acceptance criteria met and verified by Claude Code).
 
@@ -44,7 +44,8 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 - **Permission changes:** did someone on the team make the two changes on 30 Nov at 00:39? If not, check the radiologists' permissions. Also, can the old test server on port 8010 of this computer be stopped?
 - Figure 5.3 needs `updateClinicalData()` back in `ClinicalRecord` (SRDS change 6 in `docs/DECISIONS.md`). Editing is built in F11; the diagram still needs the change before the viva.
 - Before the viva: figure 5.4.3 needs `recordActivity()` back, pointing to `ActivityLog`, and the UC-04 text needs to allow approving a rejected request. Neither blocks F4.
-- The user still needs to confirm that emails arrive in a real inbox (check spam too). The new HTML emails have not been sent for real.
+- The user still needs to confirm that emails arrive in a real inbox (check spam too). The new HTML emails have not been sent for real. On the live site they cannot be sent at all (Render's free plan blocks email; left as it is, 9 Dec): Render Starter or an email service would fix it if the live site is needed.
+- **Before the internal (10 Dec):** upload anonymised chest X-rays on localhost for Ayesha Khan, Muhammad Imran and Saima Bibi. Talal's `.env` points at the demo database; the old one is `C:\Users\Talal\mcdss-dev.env`.
 - Everyone needs their own `JWT_SECRET` in `.env`, or the API will not start (see `.env.example`).
 - **F15 example questions (postponed by Talal, 8 Dec):** put back the designed CH-03 intro and examples (`ch02-assistant`) and the CH-05 diagnosis refusal (`ac02-account-states`) in `features/assistant/Introduction.jsx` and `services/assistant_service.py`. Still to answer: what the Head Radiologist sees, since they cannot request changes. Options: (1, recommended) the first two designed questions plus "How do I review a change request?"; (2) the three designed questions for both roles.
 - Other open decisions in `docs/DECISIONS.md` are asked when their feature is built.
@@ -66,11 +67,21 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-12-09 · Talal Ahmed Tarar · Wrap-up
+
+**Asked:** wrap up the session.
+**Done:** XR-09 corrected to XR-08 ("Damaged or unreadable") in the comments of `xrayChecks.js` and `xray_checks.py`, in `docs/DECISIONS.md` and in this log. Status table and open questions updated.
+**Verified by Claude Code:** Playwright, without writing to the demo database (no patient pages opened, no permissions changed), at 320, 360, 390, 430 and 768 px, sideways 667x375, 844x390 and 932x430, and 1024, 1280 and 1440 px: registration errors on leaving a field, sign-in email error, Add patient name error, My profile name and same-password errors, clinical record words error, fake .png upload, and the suspend dialog's words error: 77 of 77, with no sideways scrolling and no script errors. The first suspend run failed on a wrong locator in the script; fixed and run again. Screenshots compared with AU-09, XR-08 (`xr02-upload-states`), AC-01 and AD-12: they match. Demo data afterwards: 4 accounts, 9 patients, 8 records, 3 requests, 27 log entries, Hamza suspended. Repository: largest changed file 175 lines; no test files, fixtures, test setup or screenshots; no X-ray images (the only PNGs outside `docs/` are the two logo icons in `frontend/public/`); nothing outside Phase 1. The API checks were done earlier today (see the entries below). Not checked at every size: the patient deletion dialog and Add patient without permission (checked at 1280 and 390 px only, since repeating them would write to the demo log).
+**Decisions:** none new.
+**Plan check:** every box ticked except F15 (example questions), which is still open.
+**Git:** committed and pushed to main: `Fix XR-08 reference and add wrap-up notes`.
+**Next:** upload anonymised chest X-rays on localhost before the internal (10 Dec); then F15 example questions.
+
 ### 2026-12-09 · Talal Ahmed Tarar · Full walkthrough on localhost
 
 **Asked:** a full walkthrough check on localhost. Talal chose: skip the steps that send emails, ask the Assistant one real question, then reset the demo database to the clean seed. Then fix the three issues found.
 **Done:**
-- A non-image named .png or .jpg is now shown as damaged (XR-09) instead of "This is a .png file. Chest X-rays must be PNG or JPEG." (`chest-xrays/xrayChecks.js`, `services/xray_checks.py`).
+- A non-image named .png or .jpg is now shown as damaged (XR-08) instead of "This is a .png file. Chest X-rays must be PNG or JPEG." (`chest-xrays/xrayChecks.js`, `services/xray_checks.py`).
 - Add patient opened from a link without "Add patients" shows Access denied with "Adding patients is not enabled for your account.", as the upload page does (`patients/AddPatientPage.jsx`).
 - `docs/DEMO.md` now runs on localhost with the demo database, says the History tab shows "Record changed" (both steps are in the Activity log), and notes that pages take 1 to 3 seconds.
 - Demo database reset to the clean seed state: radiologists, patients, records, requests, permissions and the whole activity log removed (only the Head Radiologist and the fixed access-control list kept), then `seed_demo` run. Result as on 7 Dec: 1 Head, 3 radiologists (active, pending, suspended), 9 patients, 8 records, 3 requests, 27 log entries, no X-rays, all of Dr Sana Malik's permissions on. Storage was already empty.
