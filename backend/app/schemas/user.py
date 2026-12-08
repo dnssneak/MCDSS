@@ -6,7 +6,7 @@ from datetime import datetime
 from pydantic import BaseModel
 
 from app.models import AccountStatus, AppUser, Role
-from app.schemas.fields import Phone, RequiredText
+from app.schemas.fields import PersonName, Phone
 
 
 class UserOut(BaseModel):
@@ -39,5 +39,5 @@ class ProfileOut(UserOut):
 class ProfileIn(BaseModel):
     """All that users can change. Their email, role and status cannot be changed here."""
 
-    full_name: RequiredText
+    full_name: PersonName
     phone: Phone

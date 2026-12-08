@@ -17,7 +17,7 @@ const validate = ({ email }) => ({ email: getEmailError(email) });
 export default function ForgotPasswordPage() {
   const [sentTo, setSentTo] = useState(null);
   const [failure, setFailure] = useState(null);
-  const { field, submit, busy } = useForm({ email: "" });
+  const { field, submit, busy } = useForm({ email: "" }, validate);
 
   async function send({ email }) {
     setFailure(null);
@@ -33,7 +33,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <AuthLayout>
-      <form className="mc-auth__card" onSubmit={submit(validate, send)} noValidate>
+      <form className="mc-auth__card" onSubmit={submit(send)} noValidate>
         <Link className="back" to="/sign-in">
           <ArrowLeft {...SMALL_ICON} />
           Back to sign in

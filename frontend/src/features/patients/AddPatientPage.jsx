@@ -24,7 +24,7 @@ export default function AddPatientPage() {
   const showToast = useToast();
   const [failure, setFailure] = useState(null);
   const [duplicate, setDuplicate] = useState(null);
-  const form = useForm(EMPTY_PATIENT);
+  const form = useForm(EMPTY_PATIENT, validatePatient);
   useUnsavedChanges(form.dirty && !form.busy);
 
   async function save(values, allowDuplicate = false) {
@@ -72,7 +72,7 @@ export default function AddPatientPage() {
         </div>
         <form
           className="mc-card"
-          onSubmit={form.submit(validatePatient, (values) => save(values, Boolean(duplicate)))}
+          onSubmit={form.submit((values) => save(values, Boolean(duplicate)))}
           noValidate
         >
           {failure && (

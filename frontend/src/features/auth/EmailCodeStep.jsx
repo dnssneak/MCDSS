@@ -18,7 +18,7 @@ const validate = ({ code }) => ({
 });
 
 export default function EmailCodeStep({ details, onSent, onRefused, onBack }) {
-  const { field, submit, busy, setErrors } = useForm({ code: "" });
+  const { field, submit, busy, setErrors } = useForm({ code: "" }, validate);
   const [failure, setFailure] = useState(null);
   const [resending, setResending] = useState(false);
   const [wait, setWait] = useState(RESEND_SECONDS);
@@ -57,7 +57,7 @@ export default function EmailCodeStep({ details, onSent, onRefused, onBack }) {
 
   return (
     <AuthLayout>
-      <form className="mc-auth__card" onSubmit={submit(validate, confirm)} noValidate>
+      <form className="mc-auth__card" onSubmit={submit(confirm)} noValidate>
         <CardMessage tone="info" icon={Mail} title="Check your email">
           We sent a 6-digit code to <b>{details.email}</b>. Enter it to send your request to the
           Head Radiologist. The code works for 10 minutes.

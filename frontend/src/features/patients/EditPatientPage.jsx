@@ -49,11 +49,14 @@ function EditForm({ patient }) {
   const showToast = useToast();
   const [failure, setFailure] = useState(null);
   const link = patientLink(patient);
-  const { field, submit, busy, dirty, setErrors } = useForm({
-    patient_name: patient.patient_name,
-    age: String(patient.age),
-    gender: patient.gender,
-  });
+  const { field, submit, busy, dirty, setErrors } = useForm(
+    {
+      patient_name: patient.patient_name,
+      age: String(patient.age),
+      gender: patient.gender,
+    },
+    validatePatient,
+  );
   useUnsavedChanges(dirty && !busy);
 
   async function save(values) {
@@ -85,7 +88,7 @@ function EditForm({ patient }) {
       <Alert tone="info" icon={Info}>
         As Head Radiologist your changes save straight away. They are recorded in the activity log.
       </Alert>
-      <form className="mc-card" onSubmit={submit(validatePatient, save)} noValidate>
+      <form className="mc-card" onSubmit={submit(save)} noValidate>
         {failure && (
           <div className="card-pad">
             <Alert title="The changes were not saved">{failure.message}</Alert>

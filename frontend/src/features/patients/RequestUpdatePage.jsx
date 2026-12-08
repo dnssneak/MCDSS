@@ -58,12 +58,15 @@ function RequestForm({ patient }) {
   const showToast = useToast();
   const [failure, setFailure] = useState(null);
   const link = patientLink(patient);
-  const { field, submit, busy, dirty, setErrors } = useForm({
-    patient_name: patient.patient_name,
-    age: String(patient.age),
-    gender: patient.gender,
-    reason: "",
-  });
+  const { field, submit, busy, dirty, setErrors } = useForm(
+    {
+      patient_name: patient.patient_name,
+      age: String(patient.age),
+      gender: patient.gender,
+      reason: "",
+    },
+    validate,
+  );
   useUnsavedChanges(dirty && !busy);
   const reason = field("reason");
 
@@ -104,7 +107,7 @@ function RequestForm({ patient }) {
       <Alert tone="info" icon={Info}>
         Your changes are sent to the Head Radiologist. The record changes only after they approve.
       </Alert>
-      <form className="mc-card" onSubmit={submit(validate, send)} noValidate>
+      <form className="mc-card" onSubmit={submit(send)} noValidate>
         {failure && (
           <div className="card-pad">
             <Alert title="The request was not sent">{failure.message}</Alert>

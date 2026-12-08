@@ -1,6 +1,7 @@
 """Text fields shared by several forms."""
 
 import re
+import unicodedata
 from typing import Annotated
 
 from pydantic import AfterValidator, StringConstraints
@@ -8,6 +9,34 @@ from pydantic import AfterValidator, StringConstraints
 RequiredText = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
 ]
+
+NAME_SYMBOLS = set(" .'’-")
+
+
+def _is_letter(char: str) -> bool:
+    return unicodedata.category(char)[0] == "L"
+
+
+def _is_name_char(char: str) -> bool:
+    # Accent marks ("M") are allowed so names typed in Urdu and other scripts pass.
+    return _is_letter(char) or unicodedata.category(char)[0] == "M" or char in NAME_SYMBOLS
+
+
+def check_person_name(name: str) -> str:
+    """People's and patients' names: letters, spaces, full stops, hyphens and apostrophes,
+    starting with a letter, with at least 2 letters (DECISIONS.md, 9 Dec 2026). Must match
+    getNameError() in frontend/src/lib/validators.js."""
+    if not all(map(_is_name_char, name)):
+        raise ValueError("Use letters, spaces, full stops, hyphens and apostrophes only.")
+    if not _is_letter(name[0]):
+        raise ValueError("Start the name with a letter.")
+    if sum(map(_is_letter, name)) < 2:
+        raise ValueError("Enter at least 2 letters.")
+    return name
+
+
+# A person's own name (registration and My profile).
+PersonName = Annotated[RequiredText, AfterValidator(check_person_name)]
 
 
 LOCAL_MOBILE = re.compile(r"03[0-9]{9}")  # 03XXXXXXXXX

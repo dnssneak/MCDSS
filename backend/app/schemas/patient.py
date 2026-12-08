@@ -8,6 +8,7 @@ from typing import Any
 
 from pydantic import BaseModel, field_validator
 
+from app.schemas.fields import check_person_name
 from app.services.activity_service import ActivityType
 
 
@@ -36,7 +37,7 @@ class PatientIn(BaseModel):
             raise ValueError("Enter the patient's name.")
         if len(name) > MAX_NAME_LENGTH:
             raise ValueError(f"Use up to {MAX_NAME_LENGTH} characters.")
-        return name
+        return check_person_name(name)
 
     @field_validator("age", mode="before")
     @classmethod

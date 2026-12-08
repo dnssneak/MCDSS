@@ -6,12 +6,21 @@ from typing import Annotated
 from pydantic import AfterValidator, BaseModel, StringConstraints
 
 from app.core.security import check_password_rules
-from app.schemas.fields import LicenseNumber, RequiredText
+from app.schemas.fields import LicenseNumber, PersonName
 from app.schemas.user import UserOut
 
 
+# Letters, digits and . _ % + - before the @, no dot at either end or twice in a row, then a domain
+# with an ending of 2 or more letters (DECISIONS.md, 9 Dec 2026). Must match getEmailError() in
+# frontend/src/lib/validators.js.
+EMAIL_FORMAT = re.compile(
+    r"(?!\.)(?!.*\.\.)[A-Za-z0-9._%+-]+(?<!\.)@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+"
+    r"[A-Za-z]{2,}"
+)
+
+
 def _check_email(email: str) -> str:
-    if not re.fullmatch(r"[^@\s]+@[^@\s.]+(\.[^@\s.]+)+", email):
+    if not EMAIL_FORMAT.fullmatch(email):
         raise ValueError("Enter a full email address, for example name@hospital.pk.")
     return email
 
@@ -41,7 +50,7 @@ class SessionOut(BaseModel):
 
 
 class RegisterIn(BaseModel):
-    full_name: RequiredText
+    full_name: PersonName
     email: Email
     license_number: LicenseNumber
     password: NewPassword

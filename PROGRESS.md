@@ -66,6 +66,20 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-12-09 · Talal Ahmed Tarar · Form rules before the internal
+
+**Asked:** fix the issues found before the internal (10 Dec): sign-in and registration on the live site, missing name and email checks, different patients on the live site and localhost.
+**Done:**
+- Name rule for the registration name, My profile name and every patient name form; stricter email rule; each filled-in field is checked when the user leaves it (`lib/validators.js`, `hooks/useForm.js`, `schemas/fields.py`, `schemas/auth.py`, `schemas/patient.py`, `schemas/user.py`). `useForm(values, validate)` now takes the checks, and `submit(send)` uses them. Decisions in `docs/DECISIONS.md` (9 Dec).
+- Found, not changed: the live site uses the separate demo database (6 Dec decision), so local accounts do not exist there. The local database has no patients, which is why the local Patients list is empty. Registration on the live site fails after about 22 seconds because Render's free plan blocks outgoing email (live API call checked). The internal runs on localhost instead.
+**Verified by Claude Code:** API on localhost: a bad name, a one-letter name and a bad email are refused with the new messages (422) on registration, sign-in, add patient, edit patient, request update and My profile; a good name gets past the checks; signed out gives 401; saving the same profile name gives 200. Playwright at 1280 px and 390 px phone: registration, sign-in, add patient and My profile show the errors when a field is left; fixing a field clears its error; moving through empty fields shows nothing; Send on an empty form shows the designed messages; no script errors. The build passes. Existing data: every account email and name in both databases passes; one test patient on the live site ("Talal Ahmed 0011%%%") does not, and can only be saved again with a valid name. Not checked in the browser: the clinical record, change password and new password forms (same hook, the build passes) and the 403 cases (permissions unchanged).
+**Decisions:** name and email rules, checks on leaving a field, live site emails left as they are (`docs/DECISIONS.md`, 9 Dec).
+**Plan check:** no plan boxes changed; F15 example questions still open.
+**Git:** not committed.
+- **Local data for the internal (Talal, 9 Dec):** Talal's local `.env` now points at the demo database (`DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY` from `C:\Users\Talal\mcdss-demo.env`). The old settings are kept in `C:\Users\Talal\mcdss-dev.env`: copy that file over `.env` and restart the API to go back to the development database, which has none of the demo data. `.env` is not committed, so Yahya is not affected. The test patient "Talal Ahmed 0011%%%" (PT-2026-16263) was deleted from the demo database as the Head Radiologist, so the activity log records it. Demo data now: 4 accounts, 9 patients, 8 clinical records, 3 requests, no chest X-rays. The local Patients page shows them (checked with Playwright).
+- **Removing demo patients later:** the Head Radiologist can delete any of them in the app (Delete patient on the patient page), which also removes their clinical records and chest X-rays.
+**Next:** upload anonymised chest X-rays for the walkthrough (`docs/DEMO.md`, preparation step 2); commit the form rules.
+
 ### 2026-12-08 · Talal Ahmed Tarar · F15 note
 
 **Asked:** start a session; F15's designed example questions proposed, then postponed.

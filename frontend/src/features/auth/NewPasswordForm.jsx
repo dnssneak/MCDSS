@@ -20,10 +20,13 @@ const validate = (values) => ({
 export default function NewPasswordForm({ token, email, onDone, onExpired }) {
   const { endSession } = useAuth();
   const [failure, setFailure] = useState(null);
-  const { values, field, submit, busy, setErrors } = useForm({
-    new_password: "",
-    confirmation: "",
-  });
+  const { values, field, submit, busy, setErrors } = useForm(
+    {
+      new_password: "",
+      confirmation: "",
+    },
+    validate,
+  );
 
   async function send({ new_password: newPassword }) {
     setFailure(null);
@@ -39,7 +42,7 @@ export default function NewPasswordForm({ token, email, onDone, onExpired }) {
   }
 
   return (
-    <form className="mc-auth__card" onSubmit={submit(validate, send)} noValidate>
+    <form className="mc-auth__card" onSubmit={submit(send)} noValidate>
       <div>
         <h1>Set a new password</h1>
         <p className="lede">{`For ${email}. You will be signed out on other devices.`}</p>

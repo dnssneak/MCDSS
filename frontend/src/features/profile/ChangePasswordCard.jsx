@@ -29,7 +29,7 @@ export default function ChangePasswordCard() {
   const { startSession } = useAuth();
   const showToast = useToast();
   const [failure, setFailure] = useState(null);
-  const { values, field, submit, busy, dirty, setValues, setErrors } = useForm(EMPTY);
+  const { values, field, submit, busy, dirty, setValues, setErrors } = useForm(EMPTY, validate);
   useUnsavedChanges(dirty && !busy);
 
   async function send({ current_password: current, new_password: next }) {
@@ -46,7 +46,7 @@ export default function ChangePasswordCard() {
   }
 
   return (
-    <form className="mc-card" onSubmit={submit(validate, send)} noValidate>
+    <form className="mc-card" onSubmit={submit(send)} noValidate>
       <div className="mc-card__head">
         <h3>Change password</h3>
       </div>

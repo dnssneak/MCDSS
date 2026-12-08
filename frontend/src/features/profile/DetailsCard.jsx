@@ -8,12 +8,12 @@ import SubmitButton from "../../components/ui/SubmitButton.jsx";
 import TextField from "../../components/ui/TextField.jsx";
 import { useToast } from "../../components/ui/Toast.jsx";
 import useForm from "../../hooks/useForm.js";
-import { getPhoneError } from "../../lib/validators.js";
+import { getNameError, getPhoneError } from "../../lib/validators.js";
 
 const getValues = (profile) => ({ full_name: profile.full_name, phone: profile.phone ?? "" });
 
 const validate = (values) => ({
-  full_name: values.full_name.trim() ? undefined : "Enter your full name.",
+  full_name: getNameError(values.full_name, "Enter your full name."),
   phone: getPhoneError(values.phone),
 });
 
@@ -21,7 +21,7 @@ export default function DetailsCard({ profile }) {
   const { updateUser } = useAuth();
   const showToast = useToast();
   const [failure, setFailure] = useState(null);
-  const { field, submit, busy, dirty, setValues, setErrors } = useForm(getValues(profile));
+  const { field, submit, busy, dirty, setValues, setErrors } = useForm(getValues(profile), validate);
   useUnsavedChanges(dirty && !busy);
 
   async function send(values) {
@@ -38,7 +38,7 @@ export default function DetailsCard({ profile }) {
   }
 
   return (
-    <form className="mc-card" onSubmit={submit(validate, send)} noValidate>
+    <form className="mc-card" onSubmit={submit(send)} noValidate>
       <div className="mc-card__head">
         <h3>Your details</h3>
       </div>

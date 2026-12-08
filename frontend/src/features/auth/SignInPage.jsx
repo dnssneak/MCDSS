@@ -24,7 +24,7 @@ export default function SignInPage() {
   const { status, reason, error: endError, signIn, dismissEnd } = useAuth();
   const location = useLocation();
   const [signInError, setSignInError] = useState(null);
-  const { field, submit, busy, setValues } = useForm({ email: "", password: "" });
+  const { field, submit, busy, setValues } = useForm({ email: "", password: "" }, validate);
   const welcome = useWelcomeSplash();
 
   // Signed-in users go straight to their dashboard, without the welcome splash.
@@ -58,7 +58,7 @@ export default function SignInPage() {
   }
   return (
     <AuthLayout>
-      <form className="mc-auth__card" onSubmit={submit(validate, send)} noValidate>
+      <form className="mc-auth__card" onSubmit={submit(send)} noValidate>
         <div>
           <h1>Sign in</h1>
           <p className="lede">Use the email and password you registered with.</p>

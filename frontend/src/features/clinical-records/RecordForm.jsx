@@ -19,6 +19,7 @@ export default function RecordForm({ patient, record }) {
   const [failure, setFailure] = useState(null);
   const { field, submit, busy, dirty, errors, setErrors } = useForm(
     record ? toFormValues(record) : EMPTY_RECORD,
+    validateRecord,
   );
   useUnsavedChanges(dirty && !busy);
   const back = patientLink(patient, "", "records");
@@ -59,7 +60,7 @@ export default function RecordForm({ patient, record }) {
           </p>
         </div>
       </div>
-      <form className="mc-card" onSubmit={submit(validateRecord, save)} noValidate>
+      <form className="mc-card" onSubmit={submit(save)} noValidate>
         <RecordFields field={field}>
           {wrong > 0 && <Alert title={`Fix ${countOf(wrong)} to save`} />}
           {wrong === 0 && failure && (

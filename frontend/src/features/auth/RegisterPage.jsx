@@ -13,7 +13,7 @@ import TextField from "../../components/ui/TextField.jsx";
 import useForm from "../../hooks/useForm.js";
 import useWelcomeSplash from "../../hooks/useWelcomeSplash.js";
 import { meetsEveryRule } from "../../lib/passwordRules.js";
-import { getEmailError, getLicenseError, getMatchError } from "../../lib/validators.js";
+import { getEmailError, getLicenseError, getMatchError, getNameError } from "../../lib/validators.js";
 import EmailCodeStep from "./EmailCodeStep.jsx";
 import RegistrationSent from "./RegistrationSent.jsx";
 
@@ -21,7 +21,7 @@ import RegistrationSent from "./RegistrationSent.jsx";
 const EMPTY = { full_name: "", email: "", license_number: "", password: "", confirmation: "" };
 
 const validate = (values) => ({
-  full_name: values.full_name.trim() ? undefined : "Enter your full name.",
+  full_name: getNameError(values.full_name, "Enter your full name."),
   email: getEmailError(values.email),
   license_number: values.license_number.trim()
     ? getLicenseError(values.license_number)
@@ -35,7 +35,7 @@ export default function RegisterPage() {
   const [sent, setSent] = useState(null);
   const [failure, setFailure] = useState(null);
   const [codeFor, setCodeFor] = useState(null);
-  const { values, errors, field, submit, busy, dirty, setErrors } = useForm(EMPTY);
+  const { values, errors, field, submit, busy, dirty, setErrors } = useForm(EMPTY, validate);
   // Also while the email code step is open: the details typed are still unsent.
   useUnsavedChanges(dirty && !busy && !sent);
   const welcome = useWelcomeSplash();
@@ -78,7 +78,7 @@ export default function RegisterPage() {
   const errorCount = Object.values(errors).filter(Boolean).length;
   return (
     <AuthLayout>
-      <form className="mc-auth__card" onSubmit={submit(validate, send)} noValidate>
+      <form className="mc-auth__card" onSubmit={submit(send)} noValidate>
         <div>
           <h1>Register for access</h1>
           <p className="lede">

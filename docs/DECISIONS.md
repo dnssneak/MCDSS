@@ -14,6 +14,13 @@ This file records what the team has decided, and what is still open. Where a dec
 
 ## Decided
 
+### Name and email rules, checks on leaving a field, 9 Dec 2026
+Decided by Talal Ahmed Tarar.
+- **Names** (registration full name, My profile full name, and the patient name on Add patient, Edit patient and Request update): letters, spaces, full stops, hyphens and apostrophes only, starting with a letter, with at least 2 letters. Letters from any script are allowed. Checked in the form and by the API (`check_person_name()` in `backend/app/schemas/fields.py`).
+- **Emails** (every form): letters, digits and `. _ % + -` before the @, with no dot at either end or twice in a row, then a domain with an ending of 2 or more letters. Same message as before.
+- **When fields are checked:** a filled-in field is checked when the user leaves it, and every field when the form is sent. Empty fields are only flagged on Send. The messages stay the designed ones.
+- **Live site emails:** Render's free plan blocks outgoing email, so registration codes and password emails fail on https://mcdss.onrender.com (they work on localhost). Not fixed: the internal evaluation (10 Dec) runs the whole walkthrough on localhost.
+
 ### Deployment and demo data (F17), 6 Dec 2026
 Decided by Talal Ahmed Tarar.
 - **Deployment:** one Render web service (Python, no Docker). FastAPI also serves the built React app from the same address, so the browser sees one site: the sign-in cookie works and Render provides HTTPS. The free tier sleeps after 15 minutes without use, so the app is opened before the viva (or the team pays to keep it awake).
