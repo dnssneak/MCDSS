@@ -46,6 +46,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 - Before the viva: figure 5.4.3 needs `recordActivity()` back, pointing to `ActivityLog`, and the UC-04 text needs to allow approving a rejected request. Neither blocks F4.
 - The user still needs to confirm that emails arrive in a real inbox (check spam too). The new HTML emails have not been sent for real.
 - Everyone needs their own `JWT_SECRET` in `.env`, or the API will not start (see `.env.example`).
+- **F15 example questions (postponed by Talal, 8 Dec):** put back the designed CH-03 intro and examples (`ch02-assistant`) and the CH-05 diagnosis refusal (`ac02-account-states`) in `features/assistant/Introduction.jsx` and `services/assistant_service.py`. Still to answer: what the Head Radiologist sees, since they cannot request changes. Options: (1, recommended) the first two designed questions plus "How do I review a change request?"; (2) the three designed questions for both roles.
 - Other open decisions in `docs/DECISIONS.md` are asked when their feature is built.
 
 ## Log
@@ -64,6 +65,16 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-08 · Talal Ahmed Tarar · F15 note
+
+**Asked:** start a session; F15's designed example questions proposed, then postponed.
+**Done:** no code changes. The F15 work and its open question (what the Head Radiologist sees) are noted under "Open questions waiting for the team".
+**Verified by Claude Code:** no screens or endpoints to check, because no code changed. Wrap-up checks: only `PROGRESS.md` changed; no test files, test setup, screenshots or X-ray images in the repository (the only PNGs are the logos, design boards and SRDS diagrams).
+**Decisions:** none (postponed).
+**Plan check:** F15 example questions still open; every other box ticked.
+**Git:** committed and pushed to main: `Note postponed F15 example questions`.
+**Next:** F15 example questions, after the Head Radiologist question is answered.
 
 ### 2026-12-07 · Talal Ahmed Tarar · Wrap-up after the deployment
 
