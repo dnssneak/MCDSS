@@ -5,6 +5,7 @@ import ConfirmDialog from "../../../components/ui/ConfirmDialog.jsx";
 import ReasonField from "../../../components/ui/ReasonField.jsx";
 import { useToast } from "../../../components/ui/Toast.jsx";
 import useAction from "../../../hooks/useAction.js";
+import { getReasonError } from "../../../lib/validators.js";
 
 const EFFECT =
   "They are signed out at once and cannot sign in until you reactivate the account.";
@@ -19,7 +20,7 @@ export default function SuspendDialog({ radiologist, onClose }) {
   const { full_name: name } = radiologist;
   const showToast = useToast();
   const [reason, setReason] = useState("");
-  const [missing, setMissing] = useState(false);
+  const [reasonError, setReasonError] = useState();
   const { busy, error, run } = useAction(async () => {
     await suspendRadiologist(radiologist.user_id, reason);
     showToast(`${name} suspended`, "They have been signed out.");
@@ -27,8 +28,9 @@ export default function SuspendDialog({ radiologist, onClose }) {
   });
 
   function confirmSuspension() {
-    if (reason.trim()) run();
-    else setMissing(true);
+    const problem = getReasonError(reason);
+    if (problem) setReasonError(problem);
+    else run();
   }
 
   return (
@@ -49,11 +51,11 @@ export default function SuspendDialog({ radiologist, onClose }) {
         audience="radiologist"
         rows={2}
         value={reason}
-        error={missing ? "Enter a reason." : undefined}
+        error={reasonError}
         disabled={busy}
         onChange={(value) => {
           setReason(value);
-          setMissing(false);
+          setReasonError(undefined);
         }}
       />
     </ConfirmDialog>

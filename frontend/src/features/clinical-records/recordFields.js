@@ -1,5 +1,7 @@
 // The clinical record's fields, checks (CL-04) and how values are shown (CL-01, CL-06). Must match
 // ClinicalRecordIn in backend/app/schemas/clinical_record.py (D9, D10 in DECISIONS.md).
+import { getWordsError } from "../../lib/validators.js";
+
 export const SMOKING_STATUSES = ["Never smoked", "Former smoker", "Current smoker", "Unknown"];
 export const MAX_TEXT = 2000;
 
@@ -97,7 +99,8 @@ function checkBloodPressure(value) {
 
 function checkText(value, missing) {
   if (!value.trim()) return missing;
-  return value.trim().length > MAX_TEXT ? `Use up to ${MAX_TEXT} characters.` : undefined;
+  if (value.trim().length > MAX_TEXT) return `Use up to ${MAX_TEXT} characters.`;
+  return getWordsError(value);
 }
 
 export function validateRecord(values) {

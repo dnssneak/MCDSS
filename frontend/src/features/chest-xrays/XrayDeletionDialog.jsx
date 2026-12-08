@@ -7,13 +7,14 @@ import ConfirmDialog from "../../components/ui/ConfirmDialog.jsx";
 import { useToast } from "../../components/ui/Toast.jsx";
 import useAction from "../../hooks/useAction.js";
 import { formatDate } from "../../lib/formatDate.js";
+import { getReasonError } from "../../lib/validators.js";
 import RequiredReason from "../patients/RequiredReason.jsx";
 
 export default function XrayDeletionDialog({ patient, xray, onCancel, onSent }) {
   const { user } = useAuth();
   const showToast = useToast();
   const [reason, setReason] = useState("");
-  const [missing, setMissing] = useState(false);
+  const [reasonError, setReasonError] = useState();
   const { busy, error, run } = useAction(async () => {
     await requestXrayDeletion(patient.display_id, xray.display_id, reason);
     showToast("Request sent to the Head Radiologist", "The chest X-ray stays until they approve.");
@@ -33,7 +34,11 @@ export default function XrayDeletionDialog({ patient, xray, onCancel, onSent }) 
         text: "Check your connection and try again.",
       }}
       onCancel={onCancel}
-      onConfirm={() => (reason.trim() ? run() : setMissing(true))}
+      onConfirm={() => {
+        const problem = getReasonError(reason);
+        if (problem) setReasonError(problem);
+        else run();
+      }}
     >
       <div className="who-box">
         <b>{patient.patient_name}</b>
@@ -44,11 +49,11 @@ export default function XrayDeletionDialog({ patient, xray, onCancel, onSent }) 
       </div>
       <RequiredReason
         value={reason}
-        missing={missing}
+        error={reasonError}
         disabled={busy}
         onChange={(value) => {
           setReason(value);
-          setMissing(false);
+          setReasonError(undefined);
         }}
       />
       <p className="muted">The image stays until the Head Radiologist approves.</p>

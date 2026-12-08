@@ -6,6 +6,7 @@ import ConfirmDialog from "../../../components/ui/ConfirmDialog.jsx";
 import ReasonField from "../../../components/ui/ReasonField.jsx";
 import { useToast } from "../../../components/ui/Toast.jsx";
 import useAction from "../../../hooks/useAction.js";
+import { getReasonError } from "../../../lib/validators.js";
 import RequestBox from "./RequestBox.jsx";
 import { isXrayRequest } from "./requestTabs.js";
 
@@ -14,7 +15,7 @@ export const PENDING_FAILURE = "The request is still pending. Check your connect
 export default function RejectRequestDialog({ request, note, onCancel, onDone }) {
   const showToast = useToast();
   const [reason, setReason] = useState(note);
-  const [missing, setMissing] = useState(false);
+  const [reasonError, setReasonError] = useState();
   const { busy, error, run } = useAction(async () => {
     await rejectChangeRequest(request.request_id, reason);
     showToast("Request rejected", `${request.requested_by} will see your reason on the patient page.`);
@@ -29,18 +30,22 @@ export default function RejectRequestDialog({ request, note, onCancel, onDone })
       error={error}
       failure={{ title: "Could not reject this request", text: PENDING_FAILURE }}
       onCancel={onCancel}
-      onConfirm={() => (reason.trim() ? run() : setMissing(true))}
+      onConfirm={() => {
+        const problem = getReasonError(reason);
+        if (problem) setReasonError(problem);
+        else run();
+      }}
     >
       <RequestBox request={request} />
       <ReasonField
         audience="radiologist"
         rows={3}
         value={reason}
-        error={missing ? "Enter a reason." : undefined}
+        error={reasonError}
         disabled={busy}
         onChange={(value) => {
           setReason(value);
-          setMissing(false);
+          setReasonError(undefined);
         }}
       />
       <p className="muted">

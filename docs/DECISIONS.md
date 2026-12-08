@@ -19,6 +19,9 @@ Decided by Talal Ahmed Tarar.
 - **Names** (registration full name, My profile full name, and the patient name on Add patient, Edit patient and Request update): letters, spaces, full stops, hyphens and apostrophes only, starting with a letter, with at least 2 letters. Letters from any script are allowed. Checked in the form and by the API (`check_person_name()` in `backend/app/schemas/fields.py`).
 - **Emails** (every form): letters, digits and `. _ % + -` before the @, with no dot at either end or twice in a row, then a domain with an ending of 2 or more letters. Same message as before.
 - **When fields are checked:** a filled-in field is checked when the user leaves it, and every field when the form is sent. Empty fields are only flagged on Send. The messages stay the designed ones.
+- **Reasons and clinical notes** (every reason box, and Presenting symptoms, Other results and Medical history on the clinical record): may contain numbers, but need at least 2 letters. Message: "Write this in words, not only numbers or symbols." (`check_words()` in `backend/app/schemas/fields.py`).
+- **Change password:** a new password that is the same as the current one is refused with "Choose a new password that is different from your current one." Reset password (forgot password) does not check this, because the user may not remember the old one.
+- **Left as they are:** leading zeros in numbers ("0098" is saved as 98) and the licence number LN-000.
 - **Live site emails:** Render's free plan blocks outgoing email, so registration codes and password emails fail on https://mcdss.onrender.com (they work on localhost). Not fixed: the internal evaluation (10 Dec) runs the whole walkthrough on localhost.
 
 ### Deployment and demo data (F17), 6 Dec 2026

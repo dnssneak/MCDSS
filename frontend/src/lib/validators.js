@@ -3,8 +3,10 @@
 // Letters, digits and . _ % + - before the @, no dot at either end or twice in a row, then a
 // domain with an ending of 2 or more letters (DECISIONS.md, 9 Dec 2026). Must match
 // _check_email() in backend/app/schemas/auth.py.
-const EMAIL =
-  /^(?!\.)(?!.*\.\.)[A-Za-z0-9._%+-]+(?<!\.)@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/;
+const EMAIL = new RegExp(
+  "^(?!\\.)(?!.*\\.\\.)[A-Za-z0-9._%+-]+(?<!\\.)@" +
+    "(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z]{2,}$",
+);
 
 export function getEmailError(email) {
   return EMAIL.test(email.trim())
@@ -25,6 +27,16 @@ export function getNameError(name, emptyMessage) {
   if ((text.match(/\p{L}/gu) ?? []).length < 2) return "Enter at least 2 letters.";
   return undefined;
 }
+
+// Reasons and clinical notes may contain numbers, but not only numbers or symbols: at least 2
+// letters (DECISIONS.md, 9 Dec 2026). Must match check_words() in backend/app/schemas/fields.py.
+export const getWordsError = (text) =>
+  text.trim() && (text.match(/\p{L}/gu) ?? []).length < 2
+    ? "Write this in words, not only numbers or symbols."
+    : undefined;
+
+export const getReasonError = (reason) =>
+  reason.trim() ? getWordsError(reason) : "Enter a reason.";
 
 // Pakistani mobile numbers only: 03XXXXXXXXX, or 923XXXXXXXXX with or without "+". Can be empty.
 // Must match normalise_phone() in backend/app/schemas/fields.py, which saves +923XXXXXXXXX.

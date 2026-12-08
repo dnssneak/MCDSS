@@ -1,7 +1,7 @@
 // "Reason (required)" in a request for the Head Radiologist (PT-11, XR-16).
 import { useId } from "react";
 
-export default function RequiredReason({ value, missing, disabled, onChange }) {
+export default function RequiredReason({ value, error, disabled, onChange }) {
   const id = useId();
   return (
     <div className="mc-field">
@@ -15,13 +15,13 @@ export default function RequiredReason({ value, missing, disabled, onChange }) {
         maxLength={500}
         value={value}
         disabled={disabled}
-        aria-invalid={missing ? true : undefined}
-        aria-describedby={missing ? `${id}-error` : undefined}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
         onChange={(event) => onChange(event.target.value)}
       />
-      {missing && (
+      {error && (
         <span className="mc-error" id={`${id}-error`}>
-          Enter a reason.
+          {error}
         </span>
       )}
     </div>

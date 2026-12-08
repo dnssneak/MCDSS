@@ -5,13 +5,14 @@ import ConfirmDialog from "../../../components/ui/ConfirmDialog.jsx";
 import ReasonField from "../../../components/ui/ReasonField.jsx";
 import { useToast } from "../../../components/ui/Toast.jsx";
 import useAction from "../../../hooks/useAction.js";
+import { getReasonError } from "../../../lib/validators.js";
 import ApplicantBox from "./ApplicantBox.jsx";
 import { getFailure } from "./registrationTabs.js";
 
 export default function RejectDialog({ registration, onCancel, onDone }) {
   const showToast = useToast();
   const [reason, setReason] = useState("");
-  const [missing, setMissing] = useState(false);
+  const [reasonError, setReasonError] = useState();
   const { busy, error, run } = useAction(async () => {
     await rejectRegistration(registration.user_id, reason);
     showToast("Registration rejected", `${registration.full_name} has been emailed the reason.`);
@@ -19,8 +20,9 @@ export default function RejectDialog({ registration, onCancel, onDone }) {
   });
 
   function confirmRejection() {
-    if (reason.trim()) run();
-    else setMissing(true);
+    const problem = getReasonError(reason);
+    if (problem) setReasonError(problem);
+    else run();
   }
 
   return (
@@ -38,11 +40,11 @@ export default function RejectDialog({ registration, onCancel, onDone }) {
         audience="applicant"
         rows={3}
         value={reason}
-        error={missing ? "Enter a reason." : undefined}
+        error={reasonError}
         disabled={busy}
         onChange={(value) => {
           setReason(value);
-          setMissing(false);
+          setReasonError(undefined);
         }}
       />
     </ConfirmDialog>

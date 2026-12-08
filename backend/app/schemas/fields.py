@@ -35,6 +35,15 @@ def check_person_name(name: str) -> str:
     return name
 
 
+def check_words(text: str) -> str:
+    """Reasons and clinical notes may contain numbers, but not only numbers or symbols: at least
+    2 letters (DECISIONS.md, 9 Dec 2026). Must match getWordsError() in
+    frontend/src/lib/validators.js."""
+    if sum(map(_is_letter, text)) < 2:
+        raise ValueError("Write this in words, not only numbers or symbols.")
+    return text
+
+
 # A person's own name (registration and My profile).
 PersonName = Annotated[RequiredText, AfterValidator(check_person_name)]
 

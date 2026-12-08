@@ -14,6 +14,7 @@ import SubmitButton from "../../components/ui/SubmitButton.jsx";
 import { useToast } from "../../components/ui/Toast.jsx";
 import { SMALL_ICON } from "../../components/ui/iconProps.js";
 import useForm from "../../hooks/useForm.js";
+import { getReasonError } from "../../lib/validators.js";
 import PatientFields from "./PatientFields.jsx";
 import PatientLoading from "./PatientLoading.jsx";
 import PatientNotFound from "./PatientNotFound.jsx";
@@ -73,7 +74,7 @@ function RequestForm({ patient }) {
   function validate(values) {
     return {
       ...validatePatient(values),
-      reason: values.reason.trim() ? undefined : "Enter a reason.",
+      reason: getReasonError(values.reason),
     };
   }
 

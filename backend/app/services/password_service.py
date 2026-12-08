@@ -9,6 +9,8 @@ from app.core.security import hash_password, verify_password
 from app.core.tokens import TokenType, create_token, matches_password, read_user_id
 from app.models import AppUser
 
+SAME_PASSWORD = "Choose a new password that is different from your current one."
+
 
 def create_reset_link(session: Session, email: str) -> tuple[str, str] | None:
     """Returns the user's name and the link, or None if no account uses this email."""
@@ -42,5 +44,8 @@ def reset_password(session: Session, token: str, new_password: str) -> None:
 def change_password(session: Session, user: AppUser, current: str, new: str) -> None:
     if not verify_password(current, user.password_hash):
         raise AppError(400, "WRONG_PASSWORD", "The current password is not correct.")
+    # DECISIONS.md, 9 Dec 2026. Must match ChangePasswordCard.jsx.
+    if verify_password(new, user.password_hash):
+        raise AppError(400, "SAME_PASSWORD", SAME_PASSWORD, fields={"new_password": SAME_PASSWORD})
     user.password_hash = hash_password(new)
     session.commit()

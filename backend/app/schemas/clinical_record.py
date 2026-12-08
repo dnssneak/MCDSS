@@ -12,6 +12,7 @@ from pydantic import BaseModel, ValidationInfo, field_validator
 
 from app.core.display_ids import format_record_id
 from app.models import ClinicalRecord
+from app.schemas.fields import check_words
 
 MAX_TEXT = 2000
 
@@ -58,7 +59,7 @@ def _to_text(value: Any, missing: str | None = None) -> str | None:
         return None
     if len(text) > MAX_TEXT:
         raise ValueError(f"Use up to {MAX_TEXT} characters.")
-    return text
+    return check_words(text)
 
 
 class ClinicalRecordIn(BaseModel):

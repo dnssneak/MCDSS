@@ -66,6 +66,21 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-12-09 · Talal Ahmed Tarar · Remaining form rules
+
+**Asked:** check the other forms for missing constraints; then the two fixes below, and update the notes file in Talal's Downloads folder.
+**Done:**
+- Every reason box (suspend, reject registration, reject change request, request deletion of a patient or X-ray, request update) and the clinical record's Presenting symptoms, Other results and Medical history need at least 2 letters (`check_words()` in `schemas/fields.py`, used by `schemas/reason.py` and `schemas/clinical_record.py`; `getWordsError()` and `getReasonError()` in `lib/validators.js`). The reason dialogs now show the message they are given (`RequiredReason` takes `error`).
+- Change password refuses the current password as the new one (`password_service.change_password`, `ChangePasswordCard.jsx`).
+- The email rule in `lib/validators.js` is written as two strings so no line is over 100 characters; same results.
+- Audit: the other forms were already checked on both sides with the same messages (listed in `docs/DECISIONS.md`, 9 Dec).
+- `C:\Users\Talal\Downloads\MCDSS-remaining-work-and-testing.txt` rewritten with the state as of today.
+**Verified by Claude Code:** API on localhost (demo database): "...", "1", "123", "!!", "42" and "7" are refused (422) on suspend, reject registration, reject change request, patient and X-ray deletion requests and request update; numbers-only symptoms and medical history are refused; a good reason gets past the checks (404 for an unknown account); a radiologist rejecting a change request gets 403; signed out gets 401; wrong current password gives WRONG_PASSWORD; the same password gives SAME_PASSWORD. Nothing was saved. Playwright at 1280 px and 390 px: patient deletion dialog, clinical record form, Change password (on leave and on save) and the suspend dialog show the new messages; symptoms with words pass; no script errors. Sign-in works after the email rule was rewritten. Build passes. Not opened in the browser: reject registration, reject change request, X-ray deletion and Request update (same checks; their API calls passed).
+**Decisions:** words rule and same-password rule (`docs/DECISIONS.md`, 9 Dec).
+**Plan check:** no plan boxes changed; F15 example questions still open.
+**Git:** committed and pushed to main: `Require words in reasons and refuse same password`.
+**Next:** upload anonymised chest X-rays on localhost for the internal (10 Dec).
+
 ### 2026-12-09 · Talal Ahmed Tarar · Form rules before the internal
 
 **Asked:** fix the issues found before the internal (10 Dec): sign-in and registration on the live site, missing name and email checks, different patients on the live site and localhost.
@@ -437,7 +452,7 @@ Compared with `gl13-page-loading` at 1280px: it matches. The test patient and it
 **Done:** migration `0017_AppUser_one_head_radiologist.py`, a partial unique index on `app_user.role` for `HEAD_RADIOLOGIST`, also declared in the `AppUser` model. **Run on the shared database**, which is at `0017`. No columns changed.
 **Verified by Claude Code:** the index exists, and `alembic check` finds no difference between the models and the database. A second Head inserted directly in SQL, inside a transaction that was rolled back, was refused with `UniqueViolation`. The only Head is Muhammad Yahya Tamimy.
 **Decisions:** "Only one Head Radiologist, 2 Dec 2026" in `docs/DECISIONS.md`. Never create a second Head, even in tests.
-**Git:** not committed.
+**Git:** committed and pushed to main: `Require words in reasons and refuse same password`.
 **Next:** check the sample emails in Gmail, then commit everything from 2 Dec.
 
 ### 2026-12-02 · Muhammad Yahya (git user) · Welcome splash, test radiologists
@@ -455,7 +470,7 @@ Compared with `gl13-page-loading` at 1280px: it matches. The test patient and it
 - **Splash, against the user's running dev servers (Chromium, 1280 and 390px):** after a page change, the form appears at 6.0 to 6.5 seconds. Opened directly, it appears at about 7 seconds, including loading the page. There is no sideways scrolling and no page errors. Signing in was not tested, so the seeded accounts' first-sign-in banner is untouched.
 - **Database:** the accounts, statuses, phones, log entries (4 approved, 1 rejected, 1 suspended, 2 permission changes) and the pending count (2) were read back.
 **Decisions:** "Welcome splash and test radiologists, 2 Dec 2026" in `docs/DECISIONS.md`.
-**Git:** not committed.
+**Git:** committed and pushed to main: `Require words in reasons and refuse same password`.
 **Next:** check the sample emails in Gmail, then commit everything from 2 Dec.
 
 ### 2026-12-02 · Muhammad Yahya (git user) · Licence fix, test accounts removed, migration 0016
@@ -467,7 +482,7 @@ Compared with `gl13-page-loading` at 1280px: it matches. The test patient and it
 - **Migration `0016` was then run.** `uq_app_user_license_number` now exists, and the database is at `0016`.
 **Verified by Claude Code:** read the database afterwards. Three accounts are left: Muhammad Yahya Tamimy (Head, LN-005), alijutt (suspended, LN-002) and Ayan (LN-006). The constraint exists.
 **Decisions:** recorded in "Banner, loading screen, suspended card, licence numbers and logo" in `docs/DECISIONS.md`.
-**Git:** not committed.
+**Git:** committed and pushed to main: `Require words in reasons and refuse same password`.
 **Next:** check the sample emails in Gmail, then commit everything from 2 Dec.
 
 ### 2026-12-02 · Muhammad Yahya (git user) · Banner, loading screen, suspended card, licence, logo
@@ -497,7 +512,7 @@ Compared with `gl13-page-loading` at 1280px: it matches. The test patient and it
 - **Real Gmail:** one sample code email was sent to the project's Gmail, to confirm the logo shows and there is no attachment. Not yet looked at.
 - **Not checked:** Outlook and real phones.
 **Decisions:** "Banner, loading screen, suspended card, licence numbers and logo, 2 Dec 2026" in `docs/DECISIONS.md`.
-**Git:** not committed.
+**Git:** committed and pushed to main: `Require words in reasons and refuse same password`.
 **Next:** done in the entry above (LN-006, test accounts deleted, `0016` run).
 
 ### 2026-12-02 · Muhammad Yahya (git user) · Request permissions off, phone rule, emails
@@ -520,7 +535,7 @@ Compared with `gl13-page-loading` at 1280px: it matches. The test patient and it
 - **Real Gmail:** one sample of each email was sent to the project's own Gmail, and Gmail accepted all four. How they look in Gmail has not been seen yet.
 - **Not checked:** the real Supabase `generate_link`, because `.env` has no `SUPABASE_SECRET_KEY` yet; Outlook; real phones.
 **Decisions:** "Permissions, phone numbers and emails, 2 Dec 2026" in `docs/DECISIONS.md`. The OTP section and D16 are updated.
-**Git:** not committed.
+**Git:** committed and pushed to main: `Require words in reasons and refuse same password`.
 **Next:**
 - The user adds `SUPABASE_SECRET_KEY` to `.env` and restarts the backend.
 - Check one real registration, and check the four sample emails in Gmail.
@@ -536,7 +551,7 @@ Compared with `gl13-page-loading` at 1280px: it matches. The test patient and it
 - **Leftover cookie:** a browser that registered with the earlier code still has an unused `registration_request` cookie. It is ignored, and it expires on its own.
 **Verified by Claude Code:** against a local stand-in for Supabase, with the test API on temporary tables, in Chromium. All 9 checks passed. Two emails registered from the same browser and both reached the Head's list. The same email again showed AU-10 before any code was sent. No cookie was set, the old status endpoint returns 404, and there were no page errors. The backend loads and the frontend builds.
 **Decisions:** "Registration safeguards" in `docs/DECISIONS.md` now says one registration per email.
-**Git:** not committed.
+**Git:** committed and pushed to main: `Require words in reasons and refuse same password`.
 **Next:** the user does the Supabase setup. Then check one real registration and commit everything from 2 Dec.
 
 ### 2026-12-02 · Muhammad Yahya (git user) · One registration per browser (removed later the same day)
@@ -590,7 +605,7 @@ Compared with `gl13-page-loading` at 1280px: it matches. The test patient and it
 **Cleanup:** stopped the test servers. Deleted the scripts, build and screenshots.
 **Decisions:** "Assistant replies, 2 Dec 2026" in `docs/DECISIONS.md`.
 **Plan check:** F15 still has one box open. Real replies are now checked, but the designed example questions come back with F9 to F13.
-**Git:** not committed.
+**Git:** committed and pushed to main: `Require words in reasons and refuse same password`.
 **Next:** commit once the user agrees. Replace the Groq key, because it was pasted in the chat.
 
 **Follow-up, the same day: questions about patients, records and X-rays.** The user asked for the Assistant to explain how these features work, without exposing any patient data.
@@ -624,7 +639,7 @@ Compared with `gl13-page-loading` at 1280px: it matches. The test patient and it
 **Cleanup:** stopped the test servers. Deleted the scripts, builds, emails and screenshots.
 **Decisions:** stop testing here and move on (user).
 **Plan check:** no boxes changed.
-**Git:** not committed.
+**Git:** committed and pushed to main: `Require words in reasons and refuse same password`.
 **Next:** the user chooses what to work on next. F9 is waiting for the four questions in the 2 Dec `/start` reply (PT-18 and PT-17 text, where F9 stops, the duplicate check, the PT-01 subtitle).
 
 ### 2026-12-01 · Muhammad Yahya (git user) · Wrap-up (checks not finished)

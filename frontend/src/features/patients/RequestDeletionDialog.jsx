@@ -5,6 +5,7 @@ import { requestDeletion } from "../../api/patients.js";
 import ConfirmDialog from "../../components/ui/ConfirmDialog.jsx";
 import { useToast } from "../../components/ui/Toast.jsx";
 import useAction from "../../hooks/useAction.js";
+import { getReasonError } from "../../lib/validators.js";
 import RequiredReason from "./RequiredReason.jsx";
 
 const countOf = (count, one, many) => `${count} ${count === 1 ? one : many}`;
@@ -12,7 +13,7 @@ const countOf = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 export default function RequestDeletionDialog({ patient, onCancel, onSent }) {
   const showToast = useToast();
   const [reason, setReason] = useState("");
-  const [missing, setMissing] = useState(false);
+  const [reasonError, setReasonError] = useState();
   const { busy, error, run } = useAction(async () => {
     await requestDeletion(patient.display_id, reason);
     showToast("Request sent to the Head Radiologist", "The record changes after they approve.");
@@ -32,7 +33,11 @@ export default function RequestDeletionDialog({ patient, onCancel, onSent }) {
         text: "Check your connection and try again.",
       }}
       onCancel={onCancel}
-      onConfirm={() => (reason.trim() ? run() : setMissing(true))}
+      onConfirm={() => {
+        const problem = getReasonError(reason);
+        if (problem) setReasonError(problem);
+        else run();
+      }}
     >
       <div className="who-box">
         <b>{patient.patient_name}</b>
@@ -41,11 +46,11 @@ export default function RequestDeletionDialog({ patient, onCancel, onSent }) {
       </div>
       <RequiredReason
         value={reason}
-        missing={missing}
+        error={reasonError}
         disabled={busy}
         onChange={(value) => {
           setReason(value);
-          setMissing(false);
+          setReasonError(undefined);
         }}
       />
       <p className="muted">Nothing is deleted until the Head Radiologist approves.</p>

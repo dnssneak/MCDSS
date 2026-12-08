@@ -15,9 +15,14 @@ import { getMatchError } from "../../lib/validators.js";
 
 const EMPTY = { current_password: "", new_password: "", confirmation: "" };
 
+// Must match change_password() in backend/app/services/password_service.py.
+const SAME_PASSWORD = "Choose a new password that is different from your current one.";
+
 const validate = (values) => ({
   current_password: values.current_password ? undefined : "Enter your current password.",
-  new_password: getPasswordError(values.new_password),
+  new_password:
+    getPasswordError(values.new_password) ??
+    (values.new_password === values.current_password ? SAME_PASSWORD : undefined),
   confirmation: getMatchError(
     values.new_password,
     values.confirmation,
