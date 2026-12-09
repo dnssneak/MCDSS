@@ -45,7 +45,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 - Figure 5.3 needs `updateClinicalData()` back in `ClinicalRecord` (SRDS change 6 in `docs/DECISIONS.md`). Editing is built in F11; the diagram still needs the change before the viva.
 - Before the viva: figure 5.4.3 needs `recordActivity()` back, pointing to `ActivityLog`, and the UC-04 text needs to allow approving a rejected request. Neither blocks F4.
 - The user still needs to confirm that emails arrive in a real inbox (check spam too). The new HTML emails have not been sent for real. On the live site they cannot be sent at all (Render's free plan blocks email; left as it is, 9 Dec): Render Starter or an email service would fix it if the live site is needed.
-- **Before the internal (10 Dec):** upload anonymised chest X-rays on localhost for Ayesha Khan, Muhammad Imran and Saima Bibi. Talal's `.env` points at the demo database; the old one is `C:\Users\Talal\mcdss-dev.env`.
+- **Demo database (Talal, 9 Dec):** chest X-rays are uploaded for Ayesha Khan, Muhammad Imran and Saima Bibi. Talal keeps the extra data added on 9 Dec (radiologist Pakiza Hassan Khan, her patient with a record and an X-ray, a Head record on Imran Shah). After the internal, remove the stray X-ray XR-65756 on Tariq Mehmood: the Head first decides his waiting age request (the demo uses it), then Dr Sana Malik requests the X-ray's deletion and the Head approves. Talal's `.env` points at the demo database; the old one is `C:\Users\Talal\mcdss-dev.env`.
 - Everyone needs their own `JWT_SECRET` in `.env`, or the API will not start (see `.env.example`).
 - Other open decisions in `docs/DECISIONS.md` are asked when their feature is built.
 
@@ -65,6 +65,16 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-09 · Talal Ahmed Tarar · Wrap-up
+
+**Asked:** wrap up the session (F15 example questions, F12 upload dialog fix, demo X-rays).
+**Done:** status table and open questions updated; no code changed in this step.
+**Verified by Claude Code:** Playwright with touch at 320, 360, 390, 430 and 768 px, sideways 667x375, 844x390 and 932x430, and 1024, 1280 and 1440 px. The Assistant intro on localhost (demo database, nothing sent or logged), as Dr Sana Malik and the Head Radiologist: the designed text, the right third question for each role, chat box inside the screen, no sideways scrolling, no script errors (22 of 22; screenshots match `ch02-assistant`). The upload page on a second copy with the development database: chosen file shown without sideways scrolling, then a finished upload went to the Chest X-rays tab with the toast and no GL-08 (11 of 11); the test patient was deleted afterwards. A greyed Upload button in one screenshot was its 120 ms colour fade, not a fault. API checks for both changes are in the entries below. Repository: largest changed file 97 lines; no test files, fixtures, test setup or screenshots; the only images outside `docs/` are the logos; nothing outside Phase 1.
+**Decisions:** keep the extra demo data; remove XR-65756 only after the internal (Talal, 9 Dec).
+**Plan check:** every box in `docs/PHASE-1-PLAN.md` is ticked.
+**Git:** committed and pushed to main: `Add wrap-up notes`.
+**Next:** the internal on 10 Dec (localhost, `docs/DEMO.md`); keep one more NIH image for the live UC-07 upload. After it: remove XR-65756, replace the Groq key, SRDS updates before the viva.
 
 ### 2026-12-09 · Talal Ahmed Tarar · F12 upload dialog fix
 
