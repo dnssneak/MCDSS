@@ -76,7 +76,7 @@ Copy this block for each new entry, newest first.
 **Verified by Claude Code:** Playwright on localhost (demo database; the Assistant writes nothing to it) as Dr Sana Malik and the Head Radiologist at 1280, 390 and 320 px: intro and the three examples match `ch02-assistant` for the radiologist, the Head sees the review question, no sideways scrolling, no script errors. Real Groq replies at 1280 px: "Which image files are accepted?" answered "PNG or JPEG"; the Head's "How do I review a change request?" got five steps; "Does this X-ray show pneumonia?" showed the designed CH-05 refusal (compared with `ac02-account-states`). The API returns 401 when signed out. Build passes. Not checked: 403 with the Assistant off, because no demo radiologist has it off and turning it off would write to the demo activity log (that code did not change).
 **Decisions:** Head Radiologist examples, option 1 (Talal, 9 Dec; `docs/DECISIONS.md`).
 **Plan check:** the last F15 box is ticked; every box in the plan is now ticked.
-**Git:** not committed.
+**Git:** committed and pushed to main: `Restore designed Assistant example questions`.
 **Next:** upload anonymised chest X-rays on localhost for Ayesha Khan, Muhammad Imran and Saima Bibi before the internal (10 Dec).
 
 ### 2026-12-09 · Talal Ahmed Tarar · Wrap-up
@@ -608,7 +608,7 @@ Compared with `gl13-page-loading` at 1280px: it matches. The test patient and it
 - **Not checked:** other browsers, real phones, and an expired 90-day cookie.
 - **Compared by eye:** AU-11 at desktop and phone size, against the design, which is unchanged.
 **Decisions:** "Registration safeguards, 2 Dec 2026" in `docs/DECISIONS.md`.
-**Git:** not committed. The Assistant changes below are not committed either.
+**Git:** committed and pushed to main: `Restore designed Assistant example questions`. The Assistant changes below are not committed either.
 
 **Email code (OTP), the same day.** The user agreed to the flow, the AU-13 style and the template.
 - **Done:** no new tables, columns or packages.
