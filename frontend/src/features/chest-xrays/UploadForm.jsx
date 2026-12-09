@@ -18,6 +18,9 @@ export default function UploadForm({ patient }) {
   const input = useRef(null);
   const back = patientLink(patient, "", "xrays");
   const upload = useXrayUpload(patient.display_id, (xray) => {
+    // Some browsers report "all sent" together with the reply, so the page may not have
+    // re-rendered since "uploading": let go of GL-08 before moving on.
+    releaseUnsaved();
     showToast(
       "Chest X-ray uploaded and validated",
       `${xray.display_id} for ${patient.patient_name}`,
@@ -27,7 +30,7 @@ export default function UploadForm({ patient }) {
   const sending = upload.phase === "uploading" || upload.phase === "validating";
   // A chosen file not yet sent, or one being sent, would be lost by leaving. Once the server is
   // checking it (XR-05), it has arrived and leaving loses nothing.
-  useUnsavedChanges(["ready", "uploading", "failed"].includes(upload.phase));
+  const releaseUnsaved = useUnsavedChanges(["ready", "uploading", "failed"].includes(upload.phase));
 
   function handlePick(event) {
     const [file] = event.target.files;

@@ -3,7 +3,7 @@
 // browser's own "Leave site?" prompt, as browsers allow nothing else there (DECISIONS.md, F16).
 // Signing out or a session ending does not ask: the form is gone before the sign-in page opens,
 // and GL-03 and GL-12 already ask or warn.
-import { createContext, useContext, useEffect, useRef } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import { useBlocker } from "react-router";
 import Modal from "../ui/Modal.jsx";
 
@@ -60,14 +60,21 @@ export function UnsavedChangesProvider({ children }) {
 }
 
 // `unsaved`: the form has changes that are not saved and is not saving them now. While a form is
-// saving, it may move on to the next page without asking.
+// saving, it may move on to the next page without asking. The returned function lets go at once,
+// for a form whose save can finish before React renders again (the chest X-ray upload).
 export function useUnsavedChanges(unsaved) {
   const count = useContext(UnsavedChangesContext);
+  const held = useRef(false);
+  const release = useCallback(() => {
+    if (!held.current) return;
+    held.current = false;
+    count.current -= 1;
+  }, [count]);
   useEffect(() => {
     if (!unsaved) return undefined;
     count.current += 1;
-    return () => {
-      count.current -= 1;
-    };
-  }, [unsaved, count]);
+    held.current = true;
+    return release;
+  }, [unsaved, count, release]);
+  return release;
 }

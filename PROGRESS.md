@@ -24,7 +24,7 @@ The team works one person at a time. This file is committed together with the co
 | F9 | Patients: add, list, search, view | Done; name rule, Add patient without permission (9 Dec) | 2026-12-09 |
 | F10 | Patient change requests and Head approval | Done; reasons need words (9 Dec) | 2026-12-09 |
 | F11 | Clinical records | Done; text fields need words (9 Dec) | 2026-12-09 |
-| F12 | Chest X-ray upload and validation | Done; fake .png shown as damaged (9 Dec) | 2026-12-09 |
+| F12 | Chest X-ray upload and validation | Done; no GL-08 after a finished upload (9 Dec) | 2026-12-09 |
 | F13 | Chest X-ray list and viewer | Done | 2026-12-06 |
 | F14 | My profile | Done; name rule (9 Dec) | 2026-12-09 |
 | F15 | Assistant (chatbot) | Done; designed example questions and refusal back (9 Dec) | 2026-12-09 |
@@ -65,6 +65,18 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-09 · Talal Ahmed Tarar · F12 upload dialog fix
+
+**Asked:** after uploading a chest X-ray, "Leave without saving?" (GL-08) appeared; Stay left "Checking size and resolution" spinning, although the X-ray was saved. Check the demo uploads too.
+**Done:**
+- Cause: the guard was released only when the page redrew after "all bytes sent". When the browser reports that together with the server's reply, the page moved on first, so GL-08 asked, and Stay kept the finished upload's spinner. `useUnsavedChanges()` now returns a function that releases the guard at once (`components/layout/UnsavedChanges.jsx`); the upload form calls it before moving on (`chest-xrays/UploadForm.jsx`). GL-08 still asks for a chosen file not yet uploaded, while it is being sent, and after a failed upload (`docs/DECISIONS.md`, 6 Dec).
+- Demo database: X-rays checked on Ayesha Khan, Muhammad Imran and Saima Bibi (uploaded by Dr Sana Malik), plus one on Tariq Mehmood (12:22) and one on Pakiza Hassan Khan's patient. Talal keeps the extra data.
+**Verified by Claude Code:** on a second copy of the app on other ports with the development database (the demo data was not touched): the bug did not show in normal or throttled uploads, and showed every time when the browser was made to report "all sent" together with the reply (dialog, then the spinner after Stay, as Talal saw). After the fix: 7 uploads (normal, throttled and "together") went straight to the Chest X-rays tab with the toast. At 1280 and 390 px: a chosen file asks on Back and Stay keeps it; leaving while sending asks; a finished upload does not ask; Add patient with a name typed still asks; no script errors. Build passes. The test patient and its X-rays were deleted from the development database afterwards.
+**Decisions:** none.
+**Plan check:** no boxes changed.
+**Git:** committed and pushed to main: `Release upload guard before leaving after save`.
+**Next:** commit; optionally download a fourth image for the live UC-07 upload.
 
 ### 2026-12-09 · Talal Ahmed Tarar · F15 example questions
 
