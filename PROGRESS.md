@@ -27,7 +27,7 @@ The team works one person at a time. This file is committed together with the co
 | F12 | Chest X-ray upload and validation | Done; fake .png shown as damaged (9 Dec) | 2026-12-09 |
 | F13 | Chest X-ray list and viewer | Done | 2026-12-06 |
 | F14 | My profile | Done; name rule (9 Dec) | 2026-12-09 |
-| F15 | Assistant (chatbot) | Built; real Groq replies checked; guide updated for F9 to F13 | 2026-12-06 |
+| F15 | Assistant (chatbot) | Done; designed example questions and refusal back (9 Dec) | 2026-12-09 |
 | F16 | Global states and error pages | Done; GL-08 dialog and final desktop and phone check of every screen (6 Dec) | 2026-12-06 |
 | F17 | Hardening, seed data, deployment dry run | Done; demo script passed on localhost (9 Dec), demo database reset; live site cannot send email | 2026-12-09 |
 
@@ -47,7 +47,6 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 - The user still needs to confirm that emails arrive in a real inbox (check spam too). The new HTML emails have not been sent for real. On the live site they cannot be sent at all (Render's free plan blocks email; left as it is, 9 Dec): Render Starter or an email service would fix it if the live site is needed.
 - **Before the internal (10 Dec):** upload anonymised chest X-rays on localhost for Ayesha Khan, Muhammad Imran and Saima Bibi. Talal's `.env` points at the demo database; the old one is `C:\Users\Talal\mcdss-dev.env`.
 - Everyone needs their own `JWT_SECRET` in `.env`, or the API will not start (see `.env.example`).
-- **F15 example questions (postponed by Talal, 8 Dec):** put back the designed CH-03 intro and examples (`ch02-assistant`) and the CH-05 diagnosis refusal (`ac02-account-states`) in `features/assistant/Introduction.jsx` and `services/assistant_service.py`. Still to answer: what the Head Radiologist sees, since they cannot request changes. Options: (1, recommended) the first two designed questions plus "How do I review a change request?"; (2) the three designed questions for both roles.
 - Other open decisions in `docs/DECISIONS.md` are asked when their feature is built.
 
 ## Log
@@ -66,6 +65,19 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-09 · Talal Ahmed Tarar · F15 example questions
+
+**Asked:** put back the Assistant's designed example questions; Talal chose option 1 for the Head Radiologist.
+**Done:**
+- CH-03 intro and examples as designed (`features/assistant/Introduction.jsx`). The Head Radiologist sees the first two designed questions, then "How do I review a change request?".
+- CH-05 diagnosis refusal as designed (`services/assistant_service.py`).
+- `docs/DECISIONS.md` (Assistant, 30 Nov) updated with the new wording.
+**Verified by Claude Code:** Playwright on localhost (demo database; the Assistant writes nothing to it) as Dr Sana Malik and the Head Radiologist at 1280, 390 and 320 px: intro and the three examples match `ch02-assistant` for the radiologist, the Head sees the review question, no sideways scrolling, no script errors. Real Groq replies at 1280 px: "Which image files are accepted?" answered "PNG or JPEG"; the Head's "How do I review a change request?" got five steps; "Does this X-ray show pneumonia?" showed the designed CH-05 refusal (compared with `ac02-account-states`). The API returns 401 when signed out. Build passes. Not checked: 403 with the Assistant off, because no demo radiologist has it off and turning it off would write to the demo activity log (that code did not change).
+**Decisions:** Head Radiologist examples, option 1 (Talal, 9 Dec; `docs/DECISIONS.md`).
+**Plan check:** the last F15 box is ticked; every box in the plan is now ticked.
+**Git:** not committed.
+**Next:** upload anonymised chest X-rays on localhost for Ayesha Khan, Muhammad Imran and Saima Bibi before the internal (10 Dec).
 
 ### 2026-12-09 · Talal Ahmed Tarar · Wrap-up
 

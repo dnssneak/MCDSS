@@ -262,10 +262,11 @@ Decided by the person running the session (git user Muhammad Yahya). Where the d
 - **Assistant provider (D1):** Groq, using `openai/gpt-oss-120b` as recommended, behind a small adapter so it can be swapped. The API key is only in the server's `.env`.
 - **What the Assistant does:** it helps radiologists and the Head Radiologist understand, find and use MCDSS, including someone new to it. It can explain why a user cannot do something, such as a permission the Head Radiologist has turned off.
 - **What the Assistant never does:** it never asks for details about patients, chest X-rays or anything else related to a patient, and never answers messages that contain them. General questions about using the app are allowed. The text below the chat box stays as designed, with no added warning about patient details.
-- **Example questions:** for now, they are about finished features. The designed ones come back when their features are built. Until then:
-  - **Examples:** "What can I do in MCDSS?", "How do I change my password?" and "Why can't I use a feature?", for both roles.
-  - **Intro:** "Ask me how to do something in MCDSS, such as changing your password."
-  - **Diagnosis refusal:** "I can't comment on images or diagnoses. I can help you use MCDSS, for example how to change your password."
+- **Example questions (Talal, 9 Dec 2026, replaces the earlier stand-ins):** the designed CH-03 and CH-05 text is back, now that patients, clinical records and chest X-rays are built.
+  - **Intro:** "Ask me how to do something in MCDSS, such as adding a patient or uploading a chest X-ray."
+  - **Radiologist examples:** "How do I upload a chest X-ray?", "Which image files are accepted?" and "How do I request a change to a patient?"
+  - **Head Radiologist examples:** the first two, then "How do I review a change request?", because the Head Radiologist does not send change requests.
+  - **Diagnosis refusal:** "I can't comment on images or diagnoses. I can help you use MCDSS, for example how to view a chest X-ray or add a clinical record."
 - **Other refusals (not in the design):** "I can't help with messages that include patient details. Remove them and ask how to use MCDSS." and "I can only help you use MCDSS."
 - **Language:** English only.
 - **Memory:** explained to the user, who chose to keep the recent chat in the browser page. Each question is sent to the AI with:

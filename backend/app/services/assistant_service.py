@@ -23,10 +23,10 @@ REFUSALS = {
         "I can't help with messages that include patient details. "
         "Remove them and ask how to use MCDSS."
     ),
-    # CH-05, with an example of a feature that can be used now (DECISIONS.md).
+    # CH-05, as designed.
     ReplyKind.DIAGNOSIS: (
-        "I can't comment on images or diagnoses. "
-        "I can help you use MCDSS, for example how to change your password."
+        "I can't comment on images or diagnoses. I can help you use MCDSS, "
+        "for example how to view a chest X-ray or add a clinical record."
     ),
     ReplyKind.OFF_TOPIC: "I can only help you use MCDSS.",
 }

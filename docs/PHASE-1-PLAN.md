@@ -269,7 +269,7 @@ Team decision. Screens: CH-01 to CH-07. Provider: Groq. Purpose and limits: `doc
 - [x] Round teal button bottom-right on every signed-in page, none on auth pages; opens the solid teal chat box as designed.
 - [x] Intro with example questions (CH-03), typing indicator with Send disabled (CH-04).
 - [x] System prompt describes MCDSS, the user's role, their permissions and what is not available yet. MCDSS never adds patient data, and messages with a patient, X-ray or record ID are not sent. Other details a user types cannot be reliably detected (`docs/DECISIONS.md`).
-- [ ] Real replies checked with the Groq key, and the designed example questions put back when F9 to F13 are built.
+- [x] Real replies checked with the Groq key, and the designed example questions put back when F9 to F13 are built.
 - [x] Diagnosis or off-topic questions get a polite refusal (CH-05); provider errors show CH-06; over 500 characters shows CH-07.
 - [x] Key only on the server; per-user rate limit; nothing stored after sign-out.
 
